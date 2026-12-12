@@ -174,12 +174,39 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .sk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:12px;font-size:14px;font-weight:600}
 .sk svg{width:16px;height:16px;flex:none}
 .sk.off{color:var(--mut);font-weight:500}
-.realm{background:radial-gradient(120% 100% at 50% 0%,#3a0f52,#160220);border-radius:20px;padding:16px 10px 12px;color:#fff}
-.hexes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
-.hx{width:86px;text-align:center;font-size:12px;font-weight:600;line-height:1.2}
-.hx svg{width:72px;height:80px;display:block;margin:0 auto 2px}
-.hx.fog{opacity:.55}
-.realm p{text-align:center;margin:10px 0 0;font-size:14px;opacity:.9}
+.realm{background:radial-gradient(120% 100% at 50% 0%,#3a0f52,#160220);border-radius:20px;padding:14px 10px 12px;color:#fff}
+.rmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 4px;font-size:15px}
+.rmh b{font:900 22px Rubik,sans-serif;color:#ffb23f}
+.rmh small{opacity:.75;font-size:13px}
+.rbar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);margin:8px 4px 12px;overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9d2cf0,#ff3d6e,#ff9a1f)}
+.rmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rcol{display:grid;gap:8px;align-content:start}
+.rcol>.rg:only-child{height:100%}
+.rg{position:relative;border-radius:16px;padding:10px 8px 6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.rg::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.5px) 0 0/10px 10px;pointer-events:none}
+.rg.dark{filter:saturate(.55) brightness(.8)}
+.rgt{position:relative;display:flex;align-items:center;gap:6px;margin:0 2px 4px;font-size:12.5px;line-height:1.15}
+.rgt svg{width:16px;height:16px;flex:none;opacity:.9}
+.rgt b{flex:1;font-weight:800}
+.rgt em{font-style:normal;font-size:11.5px;opacity:.8;font-weight:700}
+.lx{position:relative;display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;color:#fff;padding:3px 2px;font:600 13px Inter,sans-serif;text-align:left;cursor:pointer;border-radius:10px}
+.lx:hover,.lx:focus-visible{background:rgba(255,255,255,.1)}
+.lx svg{flex:none}
+.lx span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.lx.fog span{opacity:.62}
+.lx .hm{font:800 9.5px Rubik,sans-serif;font-style:normal;background:#ffb23f;color:#2a0800;border-radius:99px;padding:2px 6px;letter-spacing:.03em}
+.keep{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(90deg,rgba(157,44,240,.35),rgba(255,61,110,.25));border:1px dashed rgba(255,178,63,.6)}
+.keep svg{width:44px;height:37px;flex:none}
+.keep b{display:block;font:800 15px Rubik,sans-serif}
+.keep small{display:block;font-size:12.5px;opacity:.85;line-height:1.3}
+.rnote{text-align:center;margin:10px 0 0;font-size:13px;opacity:.8}
+.rgh{font:800 12px Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.lxh{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px;color:#fff;margin-top:6px}
+.lxh small{opacity:.8;font-size:12.5px;font-weight:700}
+.lxh h3{font:900 24px Rubik,sans-serif;margin:2px 0 6px}
+.lxh .pill{font:800 11px Rubik,sans-serif;background:rgba(255,255,255,.18);padding:4px 9px;border-radius:99px}
+.lxt{font-size:16px;margin:14px 0 8px}
 .inv{display:grid;gap:8px;margin-top:10px}
 .iw{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px}
 .iw .cvm{width:44px;height:56px;border-radius:4px 8px 8px 4px}
@@ -474,6 +501,11 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  <a href="#live" data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></svg>Live</a>
 </div></nav>
 
+<div class="scrim" id="lxScrim"><div class="panel" role="dialog" aria-modal="true" aria-label="Landscape">
+ <div class="grab"></div>
+ <div class="ph"><h3>Landscape</h3><button class="x" id="lxClose" aria-label="Close">×</button></div>
+ <div id="lxBody"></div>
+</div></div>
 <div class="scrim" id="gScrim"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gTitle">
  <div class="grab"></div>
  <div class="ph"><h3 id="gTitle">Add a post</h3><button class="x" id="gClose" aria-label="Close">×</button></div>
@@ -575,7 +607,25 @@ const MILES=[[1,"First Post","You've started in public."],[5,"First Sale","A fan
 const COVERS=["linear-gradient(160deg,#ff4f5e,#9b1230)","linear-gradient(160deg,#00b39f,#04493f)","linear-gradient(160deg,#ffb000,#c24a00)","linear-gradient(160deg,#b03cff,#4a0d7a)","linear-gradient(160deg,#2a2a36,#0b0b11)","linear-gradient(160deg,#1fae4b,#0a4a20)"];
 const CRAFTS=["Author","Songwriter","Musician","Screenwriter","Filmmaker","Designer","Maker"];
 const SKILLS=["Short-form video","Long-form video","Live performance","Writing","Production","Selling","Collaboration"];
-const REALM=[["TikTok","TT","#ff2d55"],["YouTube","YT","#ff4f5e"],["Instagram","IG","#c13584"],["Facebook","FB","#3b5bff"],["Twitch","TW","#8a5cff"],["X","X","#2a2a36"],["Amazon KDP","KDP","#ff6a00"]];
+const REGIONS=[
+ {id:"coast",n:"Short-Video Coast",t:"Fast tides, huge crowds. Daily posts and quick hooks win here.",bg:"linear-gradient(160deg,#127186,#0a3644)",ic:"M2 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 4 3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 4 3"},
+ {id:"valley",n:"Video Valley",t:"Deep, fertile ground. Long videos keep growing for years.",bg:"linear-gradient(160deg,#2f7a3e,#163d1f)",ic:"M2 20l7-11 4 6 3-4 6 9z"},
+ {id:"arena",n:"Live Arena",t:"Real-time battles. Show up on schedule and the crowd shows up for you.",bg:"linear-gradient(160deg,#8f3214,#3e1208)",ic:"M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"},
+ {id:"square",n:"Town Square",t:"Talk, ideas and news. Voice and timing win attention.",bg:"linear-gradient(160deg,#545a72,#262938)",ic:"M4 21V10l8-6 8 6v11h-5v-6H9v6z"},
+ {id:"isles",n:"Sound Isles",t:"Where songs travel. Releases and playlists carry you.",bg:"linear-gradient(160deg,#2a47a0,#121c48)",ic:"M9 18V6l11-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"},
+ {id:"highlands",n:"Library Highlands",t:"A slow climb with lasting views. Books and stories sell for years.",bg:"linear-gradient(160deg,#6a4385,#2e1a3d)",ic:"M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zm16 0h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"},
+ {id:"bazaar",n:"Market Bazaar",t:"Where fans pay you directly: memberships, shops and digital goods.",bg:"linear-gradient(160deg,#9a6f12,#4a3006)",ic:"M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"}];
+const REALM=[
+ ["TikTok","TT","#ff2d55","coast"],["Instagram","IG","#c13584","coast"],["Snapchat","SN","#d4a800","coast"],
+ ["YouTube","YT","#ff4f5e","valley"],["Facebook","FB","#3b5bff","valley"],["Vimeo","VM","#1a9fd0","valley"],
+ ["Twitch","TW","#8a5cff","arena"],["Kick","KK","#2c9e10","arena"],
+ ["X","X","#111118","square"],["Threads","TH","#3a3a44","square"],["Bluesky","BS","#1185fe","square"],["LinkedIn","IN","#0a66c2","square"],["Reddit","RD","#ff4500","square"],["Pinterest","PN","#e60023","square"],
+ ["Spotify","SP","#1aa34a","isles"],["Apple Music","AM","#fa2d48","isles"],["SoundCloud","SC","#ff5500","isles"],["Bandcamp","BC","#1a96b8","isles"],
+ ["Amazon KDP","KDP","#ff6a00","highlands"],["Audible","AU","#e98a0c","highlands"],["Wattpad","WP","#e8450a","highlands"],["Substack","SS","#ff6719","highlands"],
+ ["Patreon","PT","#ff424d","bazaar"],["Etsy","ET","#f1641e","bazaar"],["Shopify","SH","#5e8e3e","bazaar"],["Gumroad","GR","#d96bc4","bazaar"],["Ko-fi","KF","#29abe0","bazaar"]];
+const RNAMES=REALM.map(r=>r[0]);
+const hexSvg=(c,g,on,home,sz)=>`<svg viewBox="0 0 72 80" width="${sz}" height="${Math.round(sz*80/72)}" aria-hidden="true">${on?`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="${c}"/><path d="M36 3l31 17.5v39L36 77z" fill="#000" opacity=".18"/>`:`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/>`}${home?`<path d="M24 12l5 5 7-8 7 8 5-5-2 11H26z" fill="#ffb23f"/>`:""}<text x="36" y="${home?54:50}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="${g.length>2?19:24}" fill="#fff">${on?g:"?"}</text></svg>`;
+const grpChk=(attr,sel)=>REGIONS.map(R=>`<div class="rgh">${esc(R.n)}</div>${chk(attr,REALM.filter(r=>r[3]===R.id).map(r=>r[0]),sel)}`).join("");
 const GUILDS=["Authors","Songwriters","Musicians","Screenwriters","Filmmakers","Designers","Makers"];
 const KRYPTO=["Perfectionism","Not enough time","Fear of selling","Staying consistent","Self-doubt","Starting, not launching"];
 const DEF={name:"Gregory Watton",handle:"@gvwatton",crafts:["Author","Songwriter","Screenwriter"],origin:"Veteran turned storyteller",home:"TikTok",realm:["TikTok","Instagram","Amazon KDP"],guild:"Authors",tribe:"",mentor:"",collab:"",brands:"",skills:["Writing"],voice:"",mission:"",audience:"",kryptonite:[],rest:[],claimed:[],onboarded:false,bio:"Veteran, lyricist and storyteller. Books, songs and FLY Apparel.",tipLink:"",tips:[5,10,20],products:[
@@ -691,7 +741,7 @@ function renderSheet(S){
  const sk=prof.skills||[];
  $("skills").innerHTML=SKILLS.map(s=>{const on=sk.includes(s);return `<div class="sk${on?"":" off"}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 7-7 7-7-7z" fill="${on?"var(--co)":"none"}" stroke="${on?"var(--co)":"currentColor"}" stroke-width="1.6"/></svg>${s}</div>`}).join("");
  const rl=prof.realm||[],home=prof.home||"";
- $("realm").innerHTML=`<div class="hexes">${REALM.map(([n,g,c])=>{const on=rl.includes(n)||home===n,h=home===n;return `<div class="hx${on?"":" fog"}"><svg viewBox="0 0 72 80" aria-hidden="true">${on?`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="${c}"/><path d="M36 3l31 17.5v39L36 77z" fill="#000" opacity=".18"/>`:`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="5 4"/>`}${h?`<path d="M24 14l5 5 7-8 7 8 5-5-2 11H26z" fill="#ff9a1f"/>`:""}<text x="36" y="${h?50:46}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="${g.length>2?15:18}" fill="#fff">${on?g:"?"}</text></svg>${esc(n)}${h?" · home":""}</div>`}).join("")}</div><p>${REALM.filter(([n])=>rl.includes(n)||home===n).length} of ${REALM.length} regions explored</p>`;
+ renderRealm();
  $("inv").innerHTML=works.length?works.map((p,i)=>`<div class="iw"><div class="cvm" style="background:${COVERS[i%COVERS.length]}"></div><div><b>${esc(p.t)}</b><small>${esc(p.k||"Work")}${p.p?" · $"+esc(p.p):""}${(prof.claimed||[]).includes(p.t)?" · claimed":""}</small></div>${labTag(p.h)}</div>`).join(""):`<div class="kvr"><div class="none">No market-ready works yet. Add them in Edit.</div></div>`;
  $("qmini").innerHTML=QUESTS.map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s];return `<div class="qm"><div>${q.l}</div><span>${c}/${q.n}</span><div class="bar"><i style="width:${c/q.n*100}%;background:${c>=q.n?"var(--gold)":s.c}"></i></div></div>`}).join("");
  $("party").innerHTML=`<div class="kvr"><small>Guild</small>${val(prof.guild,"Choose your guild")}</div><div class="kvr"><small>Tribe</small>${val(prof.tribe,"No tribe yet: tribes form as creators join")}</div><div class="kvr"><small>Mentor</small>${val(prof.mentor,"None yet")}</div><div class="kvr"><small>Collaborators</small>${val(prof.collab,"None yet")}</div><div class="kvr"><small>Paying fans</small><div>${S.fans}</div></div><div class="kvr"><small>Brand allies</small>${val(prof.brands,"None yet: brand deals unlock with your level")}</div>`;
@@ -710,9 +760,9 @@ let edSec=null;
 function openEdit(sec){
  if(sec==="inv"){location.hash="#store";setTimeout(()=>{editForm();$("edit").style.display="block";$("edit").scrollIntoView({behavior:"smooth"})},60);return}
  edSec=sec;const p=prof;let h="";
- if(sec==="identity"){$("edt").textContent="Edit character";h=`<label for="ei-n">Name</label><input id="ei-n" value="${esc(p.name)}"><label for="ei-h">Handle</label><input id="ei-h" value="${esc(p.handle)}"><label for="ei-o">Origin, in one line</label><input id="ei-o" value="${esc(p.origin)}" placeholder="e.g. Veteran turned storyteller"><label>Crafts: what you create</label>${chk("data-ecraft",CRAFTS,p.crafts)}<label for="ei-home">Home landscape</label><select class="fsel" id="ei-home">${opts(REALM.map(r=>r[0]),p.home)}</select>`}
+ if(sec==="identity"){$("edt").textContent="Edit character";h=`<label for="ei-n">Name</label><input id="ei-n" value="${esc(p.name)}"><label for="ei-h">Handle</label><input id="ei-h" value="${esc(p.handle)}"><label for="ei-o">Origin, in one line</label><input id="ei-o" value="${esc(p.origin)}" placeholder="e.g. Veteran turned storyteller"><label>Crafts: what you create</label>${chk("data-ecraft",CRAFTS,p.crafts)}<label for="ei-home">Home landscape</label><select class="fsel" id="ei-home">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),p.home)}</optgroup>`).join("")}</select>`}
  if(sec==="skills"){$("edt").textContent="Edit skills";h=`<p class="sub" style="margin-top:8px">Mark the skills you're proficient in. The rest you earn through quests.</p>${chk("data-eskill",SKILLS,p.skills)}`}
- if(sec==="realm"){$("edt").textContent="Edit realm map";h=`<p class="sub" style="margin-top:8px">Mark the landscapes you're active on. They light up on your map; verified connections come with platform integrations.</p>${chk("data-erealm",REALM.map(r=>r[0]),p.realm)}`}
+ if(sec==="realm"){$("edt").textContent="Edit realm map";h=`<p class="sub" style="margin-top:8px">Mark the landscapes you're active on. They light up on your map; verified connections come with platform integrations.</p>${grpChk("data-erealm",p.realm)}`}
  if(sec==="party"){$("edt").textContent="Edit party and allies";h=`<label for="ep-g">Guild</label><select class="fsel" id="ep-g">${opts(GUILDS,p.guild)}</select><label for="ep-t">Tribe</label><input id="ep-t" value="${esc(p.tribe)}"><label for="ep-m">Mentor</label><input id="ep-m" value="${esc(p.mentor)}"><label for="ep-c">Collaborators</label><input id="ep-c" value="${esc(p.collab)}" placeholder="Names, comma separated"><label for="ep-b">Brand allies</label><input id="ep-b" value="${esc(p.brands)}" placeholder="Brands you've partnered with">`}
  if(sec==="story"){$("edt").textContent="Edit personality";h=`<label for="es-v">Voice: my style</label><input id="es-v" value="${esc(p.voice)}" placeholder="e.g. Cinematic, emotional, hopeful"><label for="es-m">Mission: why I create</label><textarea id="es-m">${esc(p.mission)}</textarea><label for="es-a">Who I create for</label><input id="es-a" value="${esc(p.audience)}"><label>What slows me down</label>${chk("data-ekr",KRYPTO,p.kryptonite)}`}
  $("edForm").innerHTML=h+`<div class="row"><button class="btn" style="flex:1">Save</button><button type="button" class="btn alt" id="edCancel">Cancel</button></div>`;
@@ -738,8 +788,8 @@ const WSTEPS=[
   h:d=>`<label>Crafts</label>${chk("data-wcraft",CRAFTS,d.crafts)}<label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller"><label for="w-g">Guild</label><select class="fsel" id="w-g">${opts(GUILDS,d.guild)}</select>`,
   c:d=>{d.crafts=got("data-wcraft");d.origin=$("w-o").value.trim();d.guild=$("w-g").value}},
  {t:"Choose your landscapes",s:"Every platform is a landscape in the realm. Pick your home, then every place you're active.",
-  h:d=>`<label>Home landscape</label><div class="opts">${REALM.map(([n],i)=>`<label class="opt"><input type="radio" name="whome" value="${esc(n)}" id="wh-${i}" ${d.home===n?"checked":""}>${esc(n)}</label>`).join("")}</div><label>Also active on</label>${chk("data-wrealm",REALM.map(r=>r[0]),d.realm)}`,
-  c:d=>{const r=document.querySelector('input[name="whome"]:checked');if(r)d.home=r.value;d.realm=got("data-wrealm")}},
+  h:d=>`<label for="wh-sel">Home landscape</label><select class="fsel" id="wh-sel">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),d.home)}</optgroup>`).join("")}</select><label style="margin-top:14px">Also active on</label>${grpChk("data-wrealm",d.realm)}`,
+  c:d=>{const r=$("wh-sel");if(r)d.home=r.value;d.realm=got("data-wrealm")}},
  {t:"Pick your skills",s:"Choose up to three you're already proficient in. The rest you'll earn through quests.",
   h:d=>chk("data-wskill",SKILLS,d.skills),
   c:d=>{d.skills=got("data-wskill").slice(0,3)}},
@@ -882,10 +932,11 @@ function closeLog(){$("scrim").classList.remove("on")}
 $("acts").innerHTML=STATS.map(s=>`<div class="grp"><h4><span class="mi" style="${tint(s.c)}">${icon(s.k)}</span>${s.n}</h4><div class="acts">${ACTS.filter(a=>a.s===s.k).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`).join("");
 
 
-const GPLAT=["TikTok","YouTube","Instagram","Facebook","Twitch","X"];
+const GPLAT=["TikTok","YouTube","Instagram","Facebook","Twitch","X","Snapchat","Threads","Bluesky","LinkedIn","Reddit","Pinterest","Kick","Vimeo","Spotify","SoundCloud","Substack","Patreon"];
 const GCOL={TikTok:"#fe2c55",YouTube:"#ff0000",Instagram:"#d62976",Facebook:"#1877f2",Twitch:"#9146ff",X:"#888"};
 const GBG={TikTok:["linear-gradient(160deg,#25f4ee -30%,#16161c 45%,#fe2c55 140%)","linear-gradient(200deg,#fe2c55 -30%,#111 50%,#25f4ee 150%)"],YouTube:["linear-gradient(160deg,#ff5a4f,#8f0000)","linear-gradient(200deg,#ff7a45,#b30000 70%)"],Instagram:["linear-gradient(160deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5)","linear-gradient(200deg,#fa7e1e,#d62976 50%,#4f5bd5)"],Facebook:["linear-gradient(160deg,#4a90ff,#0b3d91)","linear-gradient(200deg,#6aa8ff,#123a7a)"],Twitch:["linear-gradient(160deg,#b388ff,#4b1fa8)","linear-gradient(200deg,#9146ff,#2a0d6b)"],X:["linear-gradient(160deg,#3a3a44,#000)","linear-gradient(200deg,#55555f,#0a0a0a)"]};
-const platOf=u=>{const h=(u.match(/^https:\/\/([^/?#]+)/i)||[])[1]||"";const m=[[/tiktok\.com$/,"TikTok"],[/(youtube\.com|youtu\.be)$/,"YouTube"],[/instagram\.com$/,"Instagram"],[/(facebook\.com|fb\.watch)$/,"Facebook"],[/twitch\.tv$/,"Twitch"],[/(x\.com|twitter\.com)$/,"X"]].find(([r])=>r.test(h.toLowerCase().replace(/^www\.|^m\.|^vm\./,"")));return m?m[1]:""};
+for(const [n,,c] of REALM){if(!GCOL[n])GCOL[n]=c;if(!GBG[n])GBG[n]=[`linear-gradient(160deg,${c},#120818 125%)`,`linear-gradient(200deg,${c},#0a0410 135%)`]}
+const platOf=u=>{const h=(u.match(/^https:\/\/([^/?#]+)/i)||[])[1]||"";const m=[[/tiktok\.com$/,"TikTok"],[/(youtube\.com|youtu\.be)$/,"YouTube"],[/instagram\.com$/,"Instagram"],[/(facebook\.com|fb\.watch)$/,"Facebook"],[/twitch\.tv$/,"Twitch"],[/(x\.com|twitter\.com)$/,"X"],[/snapchat\.com$/,"Snapchat"],[/threads\.(net|com)$/,"Threads"],[/bsky\.app$/,"Bluesky"],[/linkedin\.com$/,"LinkedIn"],[/reddit\.com$/,"Reddit"],[/(pinterest\.com|pin\.it)$/,"Pinterest"],[/kick\.com$/,"Kick"],[/vimeo\.com$/,"Vimeo"],[/spotify\.com$/,"Spotify"],[/soundcloud\.com$/,"SoundCloud"],[/substack\.com$/,"Substack"],[/patreon\.com$/,"Patreon"]].find(([r])=>r.test(h.toLowerCase().replace(/^(www|m|vm|open)\./,"")));return m?m[1]:""};
 const short=n=>n>=1e6?(Math.round(n/1e5)/10)+"M":n>=1e3?(Math.round(n/100)/10)+"K":String(n);
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const PHOTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>';
@@ -967,6 +1018,35 @@ function ovWake(){const o=$("ovl");o.classList.remove("quiet");clearTimeout(oQui
 function ovOpen(){if(!bList().length){toast("Pick at least one work");return}oIdx=0;$("ovl").classList.add("on");ovWake();oFirst=setTimeout(ovShow,4000);oTimer=setInterval(ovShow,bCfg().every*60000);if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
 function ovExit(){clearTimeout(oFirst);clearInterval(oTimer);clearTimeout(oHide);$("oBan").classList.remove("on");$("ovl").classList.remove("on","dark");if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 
+
+function renderRealm(){
+ const rl=prof.realm||[],home=prof.home,act=n=>rl.includes(n)||home===n;
+ const nOn=REALM.filter(r=>act(r[0])).length,rOn=REGIONS.filter(R=>REALM.some(r=>r[3]===R.id&&act(r[0]))).length;
+ const reg=id=>{const R=REGIONS.find(x=>x.id===id),ls=REALM.filter(r=>r[3]===id),k=ls.filter(r=>act(r[0])).length;
+  return `<div class="rg${k?"":" dark"}" style="background:${R.bg}"><div class="rgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><b>${esc(R.n)}</b><em>${k}/${ls.length}</em></div>${ls.map(([n,g,c])=>`<button class="lx${act(n)?"":" fog"}" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,28)}<span>${esc(n)}</span>${home===n?`<i class="hm">Home</i>`:""}</button>`).join("")}</div>`};
+ $("realm").innerHTML=`<div class="rmh"><div><b>${nOn}</b> of ${REALM.length} landscapes explored</div><small>${rOn} of ${REGIONS.length} regions</small></div><div class="rbar"><i style="width:${Math.round(nOn/REALM.length*100)}%"></i></div>
+ <div class="rmap"><div class="rcol">${reg("coast")}</div><div class="rcol">${reg("valley")}</div>
+ <div class="keep"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M6 38V16h6v-6h5v6h5V6h4v10h5v-6h5v6h6v22H30v-9a6 6 0 0 0-12 0v9z" fill="#ffb23f"/><path d="M22 6l2-4 2 4z" fill="#ff3d6e"/></svg><div><b>LevelUP Keep</b><small>The DM's keep. Work from every landscape is counted here.</small></div></div>
+ <div class="rcol">${reg("square")}</div><div class="rcol">${reg("arena")}${reg("isles")}</div>
+ <div class="rcol">${reg("highlands")}</div><div class="rcol">${reg("bazaar")}</div></div>
+ <p class="rnote">Tap a landscape to explore it, make it home or see its terrain.</p>`;
+}
+function openLand(n){
+ const r=REALM.find(x=>x[0]===n);if(!r)return;const R=REGIONS.find(x=>x.id===r[3]);
+ const rl=prof.realm||[],home=prof.home===n,on=home||rl.includes(n),posts=(prof.posts||[]).filter(p=>p.p===n).length;
+ $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}">${hexSvg(r[2],r[1],on,home,64)}<div><small>${esc(R.n)}</small><h3>${esc(n)}</h3><span class="pill">${home?"Home landscape":on?"Explored":"Unexplored"}</span></div></div><p class="lxt">${esc(R.t)}</p>${posts?`<p class="sub" style="margin:0 0 6px">${posts} post${posts===1?"":"s"} from ${esc(n)} in your gallery.</p>`:""}<div class="row">${on?(home?"":`<button class="btn gold" data-lhome="${esc(n)}">Make it home</button><button class="btn alt" data-lleave="${esc(n)}">Leave landscape</button>`):`<button class="btn gold" data-ljoin="${esc(n)}">Explore ${esc(n)}</button>`}</div>${home?`<p class="note">Your home landscape is where you build most. To move home, open another explored landscape and choose Make it home.</p>`:`<p class="note">Verified connections arrive with platform integrations. For now, the map shows where you say you're active.</p>`}`;
+ $("lxScrim").classList.add("on");
+}
+function setLand(n,act){
+ let rl=[...(prof.realm||[])];
+ if(act==="join"&&!rl.includes(n))rl.push(n);
+ if(act==="leave")rl=rl.filter(x=>x!==n);
+ const p={...prof,realm:rl};
+ if(act==="home"){p.home=n;if(!rl.includes(n))p.realm=[...rl,n]}
+ prof=p;$("lxScrim").classList.remove("on");saveProf();
+ toast(act==="join"?n+" explored":act==="home"?n+" is home now":"Left "+n);
+}
+
 function route(){const v=(location.hash||"#sheet").slice(1),ok=["sheet","quests","gallery","store","live"].includes(v)?v:"sheet";
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+ok));
  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok))}
@@ -996,6 +1076,11 @@ document.addEventListener("click",ev=>{
  else if(t.id==="cancel")$("edit").style.display="none";
  else if(t.id==="addp")$("plist").insertAdjacentHTML("beforeend",prow({t:"",k:"",p:"",u:""}));
  else if(t.hasAttribute("data-rm"))t.closest("[data-p]").remove();
+ else if(t.dataset.land)openLand(t.dataset.land);
+ else if(t.id==="lxClose")$("lxScrim").classList.remove("on");
+ else if(t.dataset.ljoin)setLand(t.dataset.ljoin,"join");
+ else if(t.dataset.lleave)setLand(t.dataset.lleave,"leave");
+ else if(t.dataset.lhome)setLand(t.dataset.lhome,"home");
  else if(t.id==="gAdd"||t.id==="gAdd2")openPostForm();
  else if(t.id==="gClose")$("gScrim").classList.remove("on");
  else if(t.dataset.gf){gFilter=t.dataset.gf;renderGallery()}
@@ -1008,13 +1093,14 @@ document.addEventListener("click",ev=>{
  else if(t.id==="ovBg"){$("ovl").classList.toggle("dark");ovWake()}
 });
 $("gScrim").addEventListener("click",e=>{if(e.target.id==="gScrim")$("gScrim").classList.remove("on")});
+$("lxScrim").addEventListener("click",e=>{if(e.target.id==="lxScrim")$("lxScrim").classList.remove("on")});
 $("bset").addEventListener("change",()=>{if($("b-e"))bSave()});
 $("bset").addEventListener("input",e=>{if(e.target.id==="b-c")bSave()});
 $("ovl").addEventListener("pointermove",ovWake);
 $("ovl").addEventListener("pointerdown",e=>{if(!e.target.closest("button,a"))ovWake()});
 $("scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeLog()});
 $("shScrim").addEventListener("click",e=>{if(e.target.id==="shScrim")$("shScrim").classList.remove("on")});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeLog();closeEdit();$("shScrim").classList.remove("on");$("gScrim").classList.remove("on");if($("ovl").classList.contains("on"))ovExit()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeLog();closeEdit();$("shScrim").classList.remove("on");$("gScrim").classList.remove("on");$("lxScrim").classList.remove("on");if($("ovl").classList.contains("on"))ovExit()}});
 $("edScrim").addEventListener("click",e=>{if(e.target.id==="edScrim")closeEdit()});
 $("edForm").addEventListener("submit",e=>{e.preventDefault();saveEdit()});
 $("wbody").addEventListener("submit",e=>e.preventDefault());
