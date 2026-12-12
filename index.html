@@ -175,6 +175,27 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .sk svg{width:16px;height:16px;flex:none}
 .sk.off{color:var(--mut);font-weight:500}
 .realm{background:radial-gradient(120% 100% at 50% 0%,#3a0f52,#160220);border-radius:20px;padding:14px 10px 12px;color:#fff}
+.rimg{position:relative;border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 1px rgba(255,214,140,.35),0 10px 24px rgba(0,0,0,.4);line-height:0}
+.rimg img{width:100%;height:auto;display:block}
+.rhit{position:absolute;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;border-radius:12px}
+.rhit:focus-visible{outline:2px solid #ffb23f}
+.rchip{position:absolute;left:50%;top:50%;transform:translate(-50%,42%);font:800 10.5px/1 Rubik,sans-serif;padding:3px 6px;border-radius:99px;background:rgba(22,6,32,.85);color:#fff;border:1px solid rgba(255,255,255,.4);white-space:nowrap}
+.rchip.on{background:#ffb23f;color:#2a0800;border-color:#fff}
+.rfog{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(40,24,60,.34),rgba(40,24,60,.18) 65%,transparent);pointer-events:none;backdrop-filter:grayscale(.8) brightness(.92);-webkit-backdrop-filter:grayscale(.8) brightness(.92);-webkit-mask:radial-gradient(closest-side,#000 50%,transparent);mask:radial-gradient(closest-side,#000 50%,transparent)}
+.rfull{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:10px;border:0;background:rgba(22,6,32,.78);color:#fff;display:grid;place-items:center;cursor:pointer}
+.rfull svg{width:18px;height:18px}
+.fmap{position:fixed;inset:0;z-index:40;background:#0b0410;display:none}
+.fmap.on{display:block}
+.fmScroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.rimg.big{width:1300px;max-width:none;margin:0;border-radius:0}
+@media (min-width:1300px){.rimg.big{width:100%}}
+.rimg.big .rchip{font-size:15px;padding:5px 10px}
+.fmx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(22,6,32,.85);color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:41}
+.rlist{display:grid;gap:6px}
+.rli{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
+.rli span{flex:1}
+.rli em{font-style:normal;font:800 12px Rubik,sans-serif;color:var(--co)}
+.rli svg{flex:none;background:#24102f;border-radius:10px;padding:3px 4px;box-sizing:content-box}
 .rmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 4px;font-size:15px}
 .rmh b{font:900 22px Rubik,sans-serif;color:#ffb23f}
 .rmh small{opacity:.75;font-size:13px}
@@ -501,9 +522,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  <a href="#live" data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></svg>Live</a>
 </div></nav>
 
+<div class="fmap" id="fmap" role="dialog" aria-modal="true" aria-label="The Seven Realms of LevelUP"><div class="fmScroll" id="fmScroll"><div class="rimg big" id="fmInner"></div></div><button class="fmx" id="fmClose" aria-label="Close map">×</button></div>
 <div class="scrim" id="lxScrim"><div class="panel" role="dialog" aria-modal="true" aria-label="Landscape">
  <div class="grab"></div>
- <div class="ph"><h3>Landscape</h3><button class="x" id="lxClose" aria-label="Close">×</button></div>
+ <div class="ph"><h3 id="lxT">Landscape</h3><button class="x" id="lxClose" aria-label="Close">×</button></div>
  <div id="lxBody"></div>
 </div></div>
 <div class="scrim" id="gScrim"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -624,6 +646,7 @@ const REALM=[
  ["Amazon KDP","KDP","#ff6a00","highlands"],["Audible","AU","#e98a0c","highlands"],["Wattpad","WP","#e8450a","highlands"],["Substack","SS","#ff6719","highlands"],
  ["Patreon","PT","#ff424d","bazaar"],["Etsy","ET","#f1641e","bazaar"],["Shopify","SH","#5e8e3e","bazaar"],["Gumroad","GR","#d96bc4","bazaar"],["Ko-fi","KF","#29abe0","bazaar"]];
 const RNAMES=REALM.map(r=>r[0]);
+const PINS={coast:[19,25,24,22],valley:[50.5,19,26,22],arena:[80,29,26,26],square:[23,52.5,26,22],keep:[50,55,24,22],isles:[87.5,61,22,30],highlands:[23,79.5,28,24],bazaar:[60,82,30,22]};
 const hexSvg=(c,g,on,home,sz)=>`<svg viewBox="0 0 72 80" width="${sz}" height="${Math.round(sz*80/72)}" aria-hidden="true">${on?`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="${c}"/><path d="M36 3l31 17.5v39L36 77z" fill="#000" opacity=".18"/>`:`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/>`}${home?`<path d="M24 12l5 5 7-8 7 8 5-5-2 11H26z" fill="#ffb23f"/>`:""}<text x="36" y="${home?54:50}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="${g.length>2?19:24}" fill="#fff">${on?g:"?"}</text></svg>`;
 const grpChk=(attr,sel)=>REGIONS.map(R=>`<div class="rgh">${esc(R.n)}</div>${chk(attr,REALM.filter(r=>r[3]===R.id).map(r=>r[0]),sel)}`).join("");
 const GUILDS=["Authors","Songwriters","Musicians","Screenwriters","Filmmakers","Designers","Makers"];
@@ -1024,14 +1047,26 @@ function renderRealm(){
  const nOn=REALM.filter(r=>act(r[0])).length,rOn=REGIONS.filter(R=>REALM.some(r=>r[3]===R.id&&act(r[0]))).length;
  const reg=id=>{const R=REGIONS.find(x=>x.id===id),ls=REALM.filter(r=>r[3]===id),k=ls.filter(r=>act(r[0])).length;
   return `<div class="rg${k?"":" dark"}" style="background:${R.bg}"><div class="rgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><b>${esc(R.n)}</b><em>${k}/${ls.length}</em></div>${ls.map(([n,g,c])=>`<button class="lx${act(n)?"":" fog"}" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,28)}<span>${esc(n)}</span>${home===n?`<i class="hm">Home</i>`:""}</button>`).join("")}</div>`};
- $("realm").innerHTML=`<div class="rmh"><div><b>${nOn}</b> of ${REALM.length} landscapes explored</div><small>${rOn} of ${REGIONS.length} regions</small></div><div class="rbar"><i style="width:${Math.round(nOn/REALM.length*100)}%"></i></div>
+ const pin=id=>{const P=PINS[id];if(id==="keep")return `<button class="rhit" data-region="keep" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="LevelUP Keep"></button>`;
+  const ls=REALM.filter(r=>r[3]===id),k=ls.filter(r=>act(r[0])).length,hm=ls.some(r=>r[0]===home),R=REGIONS.find(x=>x.id===id);
+  return `${k?"":`<i class="rfog" style="left:${P[0]}%;top:${P[1]-2}%;width:${P[2]*1.5}%;height:${P[3]*1.6}%"></i>`}<button class="rhit" data-region="${id}" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="${esc(R.n)}: ${k} of ${ls.length} explored"><span class="rchip${k?" on":""}">${hm?"★ ":""}${k}/${ls.length}</span></button>`};
+ const mapInner=`<img src="realm-map-1024.jpg" alt="Illustrated map of the Seven Realms of LevelUP: Short-Video Coast, Video Valley, Live Arena, Town Square, LevelUP Keep, Sound Isles, Library Highlands and Market Bazaar" width="1024" height="683">${["coast","valley","arena","square","keep","isles","highlands","bazaar"].map(pin).join("")}`;
+ $("realm").innerHTML=`<div class="rimg" id="rimg">${mapInner}<button class="rfull" id="rFull" aria-label="Open the full map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="rmh"><div><b>${nOn}</b> of ${REALM.length} landscapes explored</div><small>${rOn} of ${REGIONS.length} regions</small></div><div class="rbar"><i style="width:${Math.round(nOn/REALM.length*100)}%"></i></div>
  <div class="rmap"><div class="rcol">${reg("coast")}</div><div class="rcol">${reg("valley")}</div>
- <div class="keep"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M6 38V16h6v-6h5v6h5V6h4v10h5v-6h5v6h6v22H30v-9a6 6 0 0 0-12 0v9z" fill="#ffb23f"/><path d="M22 6l2-4 2 4z" fill="#ff3d6e"/></svg><div><b>LevelUP Keep</b><small>The DM's keep. Work from every landscape is counted here.</small></div></div>
  <div class="rcol">${reg("square")}</div><div class="rcol">${reg("arena")}${reg("isles")}</div>
  <div class="rcol">${reg("highlands")}</div><div class="rcol">${reg("bazaar")}</div></div>
- <p class="rnote">Tap a landscape to explore it, make it home or see its terrain.</p>`;
+ <p class="rnote">Tap a region on the map or a landscape below. Fog clears as you explore.</p>`;
+ $("fmInner").innerHTML=mapInner.replace("realm-map-1024.jpg","realm-map.jpg").replace('width="1024" height="683"','width="1536" height="1024"');
+}
+function openRegion(id){
+ $("lxT").textContent=id==="keep"?"The Keep":"Region";
+ if(id==="keep"){$("lxBody").innerHTML=`<div class="lxh" style="background:linear-gradient(160deg,#6b2a9a,#2a0a3a)"><svg viewBox="0 0 48 40" width="64" height="54" aria-hidden="true"><path d="M6 38V16h6v-6h5v6h5V6h4v10h5v-6h5v6h6v22H30v-9a6 6 0 0 0-12 0v9z" fill="#ffb23f"/><path d="M22 6l2-4 2 4z" fill="#ff3d6e"/></svg><div><small>The center of the realm</small><h3>LevelUP Keep</h3><span class="pill">The Dungeon Master</span></div></div><p class="lxt">The DM's keep. Work from every landscape is counted here: XP, quests, levels and your character sheet all live in the Keep.</p>`;$("lxScrim").classList.add("on");return}
+ const R=REGIONS.find(x=>x.id===id),rl=prof.realm||[],home=prof.home,act=n=>rl.includes(n)||home===n,ls=REALM.filter(r=>r[3]===id);
+ $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><div><small>Region</small><h3>${esc(R.n)}</h3><span class="pill">${ls.filter(r=>act(r[0])).length} of ${ls.length} explored</span></div></div><p class="lxt">${esc(R.t)}</p><div class="rlist">${ls.map(([n,g,c])=>`<button class="rli" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,30)}<span>${esc(n)}</span><em>${home===n?"Home":act(n)?"Explored":"Explore"}</em></button>`).join("")}</div>`;
+ $("lxScrim").classList.add("on");
 }
 function openLand(n){
+ $("lxT").textContent="Landscape";
  const r=REALM.find(x=>x[0]===n);if(!r)return;const R=REGIONS.find(x=>x.id===r[3]);
  const rl=prof.realm||[],home=prof.home===n,on=home||rl.includes(n),posts=(prof.posts||[]).filter(p=>p.p===n).length;
  $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}">${hexSvg(r[2],r[1],on,home,64)}<div><small>${esc(R.n)}</small><h3>${esc(n)}</h3><span class="pill">${home?"Home landscape":on?"Explored":"Unexplored"}</span></div></div><p class="lxt">${esc(R.t)}</p>${posts?`<p class="sub" style="margin:0 0 6px">${posts} post${posts===1?"":"s"} from ${esc(n)} in your gallery.</p>`:""}<div class="row">${on?(home?"":`<button class="btn gold" data-lhome="${esc(n)}">Make it home</button><button class="btn alt" data-lleave="${esc(n)}">Leave landscape</button>`):`<button class="btn gold" data-ljoin="${esc(n)}">Explore ${esc(n)}</button>`}</div>${home?`<p class="note">Your home landscape is where you build most. To move home, open another explored landscape and choose Make it home.</p>`:`<p class="note">Verified connections arrive with platform integrations. For now, the map shows where you say you're active.</p>`}`;
@@ -1076,7 +1111,10 @@ document.addEventListener("click",ev=>{
  else if(t.id==="cancel")$("edit").style.display="none";
  else if(t.id==="addp")$("plist").insertAdjacentHTML("beforeend",prow({t:"",k:"",p:"",u:""}));
  else if(t.hasAttribute("data-rm"))t.closest("[data-p]").remove();
- else if(t.dataset.land)openLand(t.dataset.land);
+ else if(t.dataset.region){$("fmap").classList.remove("on");openRegion(t.dataset.region)}
+ else if(t.id==="rFull"){$("fmap").classList.add("on");const s=$("fmScroll");requestAnimationFrame(()=>{s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2})}
+ else if(t.id==="fmClose")$("fmap").classList.remove("on");
+ else if(t.dataset.land){$("fmap").classList.remove("on");openLand(t.dataset.land)}
  else if(t.id==="lxClose")$("lxScrim").classList.remove("on");
  else if(t.dataset.ljoin)setLand(t.dataset.ljoin,"join");
  else if(t.dataset.lleave)setLand(t.dataset.lleave,"leave");
@@ -1100,7 +1138,7 @@ $("ovl").addEventListener("pointermove",ovWake);
 $("ovl").addEventListener("pointerdown",e=>{if(!e.target.closest("button,a"))ovWake()});
 $("scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeLog()});
 $("shScrim").addEventListener("click",e=>{if(e.target.id==="shScrim")$("shScrim").classList.remove("on")});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeLog();closeEdit();$("shScrim").classList.remove("on");$("gScrim").classList.remove("on");$("lxScrim").classList.remove("on");if($("ovl").classList.contains("on"))ovExit()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeLog();closeEdit();$("shScrim").classList.remove("on");$("gScrim").classList.remove("on");$("lxScrim").classList.remove("on");$("fmap").classList.remove("on");if($("ovl").classList.contains("on"))ovExit()}});
 $("edScrim").addEventListener("click",e=>{if(e.target.id==="edScrim")closeEdit()});
 $("edForm").addEventListener("submit",e=>{e.preventDefault();saveEdit()});
 $("wbody").addEventListener("submit",e=>e.preventDefault());
