@@ -529,7 +529,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  <a href="#live" data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></svg>Live</a>
 </div></nav>
 
-<div class="fmap" id="fmap" role="dialog" aria-modal="true" aria-label="The world of Levelus: the Seven Realms of LevelUP"><div class="fmScroll" id="fmScroll"><div class="rimg big" id="fmInner"></div></div><button class="fmx" id="fmClose" aria-label="Close map">×</button></div>
+<div class="fmap" id="fmap" role="dialog" aria-modal="true" aria-label="The 7 realms of Levelus"><div class="fmScroll" id="fmScroll"><div class="rimg big" id="fmInner"></div></div><button class="fmx" id="fmClose" aria-label="Close map">×</button></div>
 <div class="scrim" id="lxScrim"><div class="panel" role="dialog" aria-modal="true" aria-label="Landscape">
  <div class="grab"></div>
  <div class="ph"><h3 id="lxT">Landscape</h3><button class="x" id="lxClose" aria-label="Close">×</button></div>
@@ -875,7 +875,7 @@ const WSTEPS=[
   h:d=>`<label>Crafts</label>${chk("data-wcraft",CRAFTS,d.crafts)}<label style="margin-top:14px">Skills (up to three)</label>${chk("data-wskill",SKILLS,d.skills)}`,
   c:d=>{d.crafts=got("data-wcraft");d.skills=got("data-wskill").slice(0,3)}},
  {st:"Station 4 · The Cartographer's Table",t:"Choose your home realm",s:"Every platform is a landscape in Levelus. Pick your home, then everywhere you're active.",e:"Where does your road begin? Mark your home, and I'll light the lands you travel.",
-  h:d=>`<img class="wmap" src="realm-map-1024.jpg" alt="The Seven Realms of LevelUP" width="1024" height="683"><label for="wh-sel">Home landscape</label><select class="fsel" id="wh-sel">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),d.home)}</optgroup>`).join("")}</select><label style="margin-top:14px">Also active on</label>${grpChk("data-wrealm",d.realm)}`,
+  h:d=>`<img class="wmap" src="realm-map-1024.jpg" alt="The 7 realms of Levelus" width="1024" height="683"><label for="wh-sel">Home landscape</label><select class="fsel" id="wh-sel">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),d.home)}</optgroup>`).join("")}</select><label style="margin-top:14px">Also active on</label>${grpChk("data-wrealm",d.realm)}`,
   c:d=>{const r=$("wh-sel");if(r)d.home=r.value;d.realm=got("data-wrealm")}},
  {st:"Station 5 · The Quest Board",t:"Set your quest",s:"Your goals help the Dungeon Master choose quests that fit you.",e:"Pin your ambition to the board, traveler. The Dungeon Master reads every notice.",
   h:d=>`<label for="w-m">Mission: why I create</label><textarea id="w-m">${esc(d.mission)}</textarea><label for="w-a">Who I create for</label><input id="w-a" value="${esc(d.audience)}"><label>What slows me down</label>${chk("data-wkr",KRYPTO,d.kryptonite)}`,
@@ -1111,7 +1111,7 @@ function renderRealm(){
  const pin=id=>{const P=PINS[id];if(id==="keep")return `<button class="rhit" data-region="keep" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="LevelUP Keep"></button>`;
   const ls=REALM.filter(r=>r[3]===id),k=ls.filter(r=>act(r[0])).length,hm=ls.some(r=>r[0]===home),R=REGIONS.find(x=>x.id===id);
   return `${k?"":`<i class="rfog" style="left:${P[0]}%;top:${P[1]-2}%;width:${P[2]*1.5}%;height:${P[3]*1.6}%"></i>`}<button class="rhit" data-region="${id}" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="${esc(R.n)}: ${k} of ${ls.length} explored"><span class="rchip${k?" on":""}">${hm?"★ ":""}${k}/${ls.length}</span></button>`};
- const mapInner=`<img src="realm-map-1024.jpg" alt="Illustrated map of the Seven Realms of LevelUP: Short-Video Coast, Video Valley, Live Arena, Town Square, LevelUP Keep, Sound Isles, Library Highlands and Market Bazaar" width="1024" height="683">${["coast","valley","arena","square","keep","isles","highlands","bazaar"].map(pin).join("")}`;
+ const mapInner=`<img src="realm-map-1024.jpg" alt="Illustrated map of the 7 realms of Levelus: Short-Video Coast, Video Valley, Live Arena, Town Square, LevelUP Keep, Sound Isles, Library Highlands and Market Bazaar" width="1024" height="683">${["coast","valley","arena","square","keep","isles","highlands","bazaar"].map(pin).join("")}`;
  $("realm").innerHTML=`<div class="rimg" id="rimg">${mapInner}<button class="rfull" id="rFull" aria-label="Open the full map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="rmh"><div><b>${nOn}</b> of ${REALM.length} landscapes explored</div><small>${rOn} of ${REGIONS.length} regions</small></div><div class="rbar"><i style="width:${Math.round(nOn/REALM.length*100)}%"></i></div>
  <div class="rmap"><div class="rcol">${reg("coast")}</div><div class="rcol">${reg("valley")}</div>
  <div class="rcol">${reg("square")}</div><div class="rcol">${reg("arena")}${reg("isles")}</div>
