@@ -175,6 +175,12 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .sk svg{width:16px;height:16px;flex:none}
 .sk.off{color:var(--mut);font-weight:500}
 .realm{background:radial-gradient(120% 100% at 50% 0%,#3a0f52,#160220);border-radius:20px;padding:14px 10px 12px;color:#fff}
+.eld{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:12px 14px;border-radius:18px;color:#fff;background:linear-gradient(90deg,rgba(26,4,36,.92),rgba(26,4,36,.7)),url(tavern.jpg) center 35%/cover;box-shadow:0 0 0 1px rgba(255,197,107,.35)}
+.eld>span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#6b2a9a,#2a0a3a);color:#ffc56b;flex:none;box-shadow:0 0 0 2px rgba(255,197,107,.6)}
+.eld>span svg{width:20px;height:20px}
+.eld small{display:block;font:800 10.5px Rubik,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#ffc56b}
+.eld p{margin:3px 0 0;font-style:italic;font-size:14.5px;line-height:1.4}
+.eld>div{flex:1;min-width:0}
 .rimg{position:relative;border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 1px rgba(255,214,140,.35),0 10px 24px rgba(0,0,0,.4);line-height:0}
 .rimg img{width:100%;height:auto;display:block}
 .rhit{position:absolute;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;border-radius:12px}
@@ -249,6 +255,7 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 </style>
  <section class="view" id="v-sheet">
   <div id="setupCard"></div>
+  <div id="eldrin"></div>
   <div class="secnav" id="secnav"><button data-jump="s-stats">Stats</button><button data-jump="s-vitals">Vitals</button><button data-jump="s-skills">Skills</button><button data-jump="s-realm">Realm</button><button data-jump="s-inv">Inventory</button><button data-jump="s-quests">Quests</button><button data-jump="s-party">Party</button><button data-jump="s-story">Story</button><button data-jump="s-log">Log</button></div>
   <div class="sh" id="s-stats" style="margin-top:8px"><h2>Core stats</h2><small style="color:var(--mut);font-size:13px">score · modifier · dots</small></div>
   <div class="stats" id="stats"></div>
@@ -564,7 +571,42 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .wsteps{display:flex;gap:6px;margin-bottom:14px}
 .wsteps i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.25)}
 .wsteps i.on{background:var(--gold)}
+.wtop{background:linear-gradient(180deg,rgba(26,4,36,.55),rgba(26,4,36,.82) 70%,#1a0424),url(tavern.jpg) center 62%/cover;min-height:190px}
+.wiz.first .wtop{min-height:360px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(26,4,36,0) 30%,rgba(26,4,36,.85) 75%,#1a0424),url(tavern.jpg) center top/cover}
+.wiz.first .wtop .in{width:100%}
+.wst{margin:0 0 4px!important;font:800 12px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffc56b;opacity:1!important}
+.weld{margin-top:12px!important;font-style:italic;font-size:15px;line-height:1.45;border-left:3px solid #ffb23f;padding-left:10px}
+.weld b{display:block;font:800 11px Rubik,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#ffc56b;margin-bottom:2px}
 .wtop h3{font-size:clamp(26px,7vw,34px);font-weight:900}
+.wiz.first .wtop h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,9vw,44px);color:#ffd88a;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.tvn p{margin:14px 0}
+.ekeep{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.ekeep span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#6b2a9a,#2a0a3a);color:#ffc56b;flex:none}
+.ekeep span svg{width:22px;height:22px}
+.ekeep b{display:block}
+.ekeep small{color:var(--mut);font-size:13px}
+.stations{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.stations li{display:flex;align-items:center;gap:10px;font-weight:600}
+.stations b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a0800;font:800 13px Rubik,sans-serif;flex:none}
+.clsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.clsc{position:relative;display:grid;justify-items:start;gap:2px;text-align:left;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.clsc .ci{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#6b2a9a,#2a0a3a);color:#ffc56b;margin-bottom:6px}
+.clsc .ci svg{width:20px;height:20px}
+.clsc b{font:800 16px Rubik,sans-serif}
+.clsc small{color:var(--mut);font-size:12.5px;line-height:1.3}
+.clsc em{position:absolute;top:10px;right:10px;font:800 11px Rubik,sans-serif;font-style:normal;background:var(--gold);color:#2a0800;border-radius:99px;padding:3px 8px}
+.clsc em:empty{display:none}
+.clsc.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
+.wmap{width:100%;height:auto;border-radius:14px;margin:8px 0 4px;display:block}
+.gbook{margin-top:10px;padding:18px 16px;border-radius:16px;background:linear-gradient(160deg,#f7ecd2,#ead7ab);color:#3a2410;box-shadow:inset 0 0 30px rgba(120,80,20,.25)}
+.gbook>small{font:800 11px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a5a1a}
+.gbook>b{display:block;font:700 28px Georgia,serif;margin-top:4px}
+.gbook>i{display:block;margin-bottom:10px}
+.gbook dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 14px;font-size:14px}
+.gbook dt{font-weight:700;color:#8a5a1a}
+.gbook dd{margin:0}
+.gbook label{color:#8a5a1a}
+.sig{font:italic 26px "Snell Roundhand","Segoe Script","Brush Script MT",cursive!important;background:transparent!important;border:0!important;border-bottom:2px solid #8a5a1a!important;border-radius:0!important;color:#3a2410!important;padding:4px 2px!important}
 .wtop p{margin:6px 0 0;opacity:.9}
 .wbody{flex:1;width:100%;max-width:600px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left,0px)) 24px}
 .wfoot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
@@ -583,7 +625,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .sumc small{color:var(--mut);display:block;font-size:13px}
 </style>
 <div class="wiz" id="wiz" role="dialog" aria-modal="true" aria-labelledby="wt">
- <div class="wtop"><div class="in"><div class="wsteps" id="wsteps"></div><h3 id="wt">Create your character</h3><p id="wsub"></p></div></div>
+ <div class="wtop"><div class="in"><div class="wsteps" id="wsteps"></div><p class="wst" id="wst"></p><h3 id="wt">Create your character</h3><p id="wsub"></p><p class="weld" id="weld"></p></div></div>
  <form class="wbody" id="wbody"></form>
  <div class="wfoot"><div class="in"><button type="button" class="btn alt" id="wBack">Back</button><button type="button" class="btn gold" id="wNext">Next</button></div><div style="text-align:center;margin-top:6px"><button type="button" class="ed" id="wSkip" style="border:0">Set up later</button></div></div>
 </div>
@@ -649,9 +691,21 @@ const RNAMES=REALM.map(r=>r[0]);
 const PINS={coast:[19,25,24,22],valley:[50.5,19,26,22],arena:[80,29,26,26],square:[23,52.5,26,22],keep:[50,55,24,22],isles:[87.5,61,22,30],highlands:[23,79.5,28,24],bazaar:[60,82,30,22]};
 const hexSvg=(c,g,on,home,sz)=>`<svg viewBox="0 0 72 80" width="${sz}" height="${Math.round(sz*80/72)}" aria-hidden="true">${on?`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="${c}"/><path d="M36 3l31 17.5v39L36 77z" fill="#000" opacity=".18"/>`:`<path d="M36 3l31 17.5v39L36 77 5 59.5v-39z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/>`}${home?`<path d="M24 12l5 5 7-8 7 8 5-5-2 11H26z" fill="#ffb23f"/>`:""}<text x="36" y="${home?54:50}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="${g.length>2?19:24}" fill="#fff">${on?g:"?"}</text></svg>`;
 const grpChk=(attr,sel)=>REGIONS.map(R=>`<div class="rgh">${esc(R.n)}</div>${chk(attr,REALM.filter(r=>r[3]===R.id).map(r=>r[0]),sel)}`).join("");
+const CLASSES=[
+ ["Maker","Multidisciplinary creators and builders","M20 4c-6 1-11 6-13 13l-2 3M20 4c-1 5-4 9-9 11M9 15l-3-1"],
+ ["Bard","Musicians, singers and songwriters","M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"],
+ ["Scribe","Authors, poets and screenwriters","M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zm16 0h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"],
+ ["Illusionist","Filmmakers, animators and visual artists","M3 7h12v10H3zM15 10l6-3v10l-6-3"],
+ ["Herald","Influencers and social media personalities","M3 10v4h4l8 4V6L7 10zM18 9a4 4 0 0 1 0 6"],
+ ["Merchant","Entrepreneurs and product creators","M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"],
+ ["Sage","Educators, researchers and thought leaders","M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"],
+ ["Performer","Actors, comedians and livestreamers","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],
+ ["Architect","Developers, designers and world builders","M12 3L5 21M12 3l7 18M7.5 15h9M12 3v3"],
+ ["Diplomat","Community builders and collaborators","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c3 0 8 1 8 5"]];
+const clsIc=n=>{const c=CLASSES.find(x=>x[0]===n);return c?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${c[2]}"/></svg>`:""};
 const GUILDS=["Authors","Songwriters","Musicians","Screenwriters","Filmmakers","Designers","Makers"];
 const KRYPTO=["Perfectionism","Not enough time","Fear of selling","Staying consistent","Self-doubt","Starting, not launching"];
-const DEF={name:"Gregory Watton",handle:"@gvwatton",crafts:["Author","Songwriter","Screenwriter"],origin:"Veteran turned storyteller",home:"TikTok",realm:["TikTok","Instagram","Amazon KDP"],guild:"Authors",tribe:"",mentor:"",collab:"",brands:"",skills:["Writing"],voice:"",mission:"",audience:"",kryptonite:[],rest:[],claimed:[],onboarded:false,bio:"Veteran, lyricist and storyteller. Books, songs and FLY Apparel.",tipLink:"",tips:[5,10,20],products:[
+const DEF={name:"Gregory Watton",handle:"@gvwatton",crafts:["Author","Songwriter","Screenwriter"],origin:"Veteran turned storyteller",home:"TikTok",realm:["TikTok","Instagram","Amazon KDP"],guild:"Authors",classes:["Maker","Scribe","Bard"],tribe:"",mentor:"",collab:"",brands:"",skills:["Writing"],voice:"",mission:"",audience:"",kryptonite:[],rest:[],claimed:[],onboarded:false,bio:"Veteran, lyricist and storyteller. Books, songs and FLY Apparel.",tipLink:"",tips:[5,10,20],products:[
  {t:"Fall. Rise. Heal. Fly.",k:"Book",p:"15.99",u:""},{t:"The Listening Wood",k:"Book",p:"14.99",u:""},
  {t:"SUPERFAMOUS",k:"Book",p:"18.99",u:""},{t:"THE IMAGINARIES",k:"Hardcover",p:"",u:""}]};
 
@@ -699,7 +753,8 @@ function render(){
  $("hdl").textContent=(prof.crafts||[]).join(" · ")||prof.handle||"";
  $("org").textContent=prof.origin||"";
  const top=S.total?STATS.reduce((a,b)=>S.st[b.k]>S.st[a.k]?b:a):null;
- $("cls").innerHTML=top?`<i style="color:${top.c}">${icon(top.k)}</i>${top.cls} class`:`<i style="color:var(--co)">${icon("craft")}</i>Rookie`;
+ const cl=(prof.classes||[]).filter(n=>CLASSES.some(c=>c[0]===n));
+ $("cls").innerHTML=cl.length?`<i style="color:var(--co)">${clsIc(cl[0])}</i>${esc(cl.join(" · "))}`:top?`<i style="color:${top.c}">${icon(top.k)}</i>${top.cls} class`:`<i style="color:var(--co)">${icon("craft")}</i>Rookie`;
  $("lvl").textContent=L;
  $("arc").style.strokeDashoffset=326.7*(1-pct);
  $("xpfill").style.width=Math.max(pct*100,S.total?3:0).toFixed(1)+"%";
@@ -725,7 +780,10 @@ function render(){
  const B=[["First Post",has("post"),"P"],["First Live",has("live","livesale"),"L"],["First Release",has("release"),"R"],["First Tip",has("tip"),"T"],["First Sale",has("sale","livesale"),"$"],["3-Day Streak",S.best>=3,"3"],["7-Day Streak",S.best>=7,"7"],["30-Day Streak",S.best>=30,"30"],["Level 5",L>=5,"5"],["Level 10",L>=10,"10"],["Full Quest Week",S.fullWeek,"Q"],["Market Ready · 5 works",(S.cnt.release||0)>=5,"F"],["Prolific · 10 works",(S.cnt.release||0)>=10,"F+"]];
  const won=B.filter(b=>b[1]).length;B.sort((a,b)=>b[1]-a[1]);
  $("bcount").textContent=won+" of "+B.length;
- SH={L,cls:top?top.cls:"Rookie",won,rel,cur:S.cur,pct,total:S.total,hi,ranks};
+ {const first=(prof.name||"Traveler").split(" ")[0],today=S.days.has(dk(Date.now())),wk=["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"],nw=n=>n<13?wk[n]:String(n);
+  const line=!prof.onboarded?"Welcome, traveler. The quill is waiting whenever you are.":today?(S.cur>=3?`${first}! ${S.cur} days running. The bards have started writing songs about you.`:`Good work today, ${first}. Rest well; the road's still there tomorrow.`):rel?`${first}! ${nw(rel)} work${rel===1?"":"s"} bear${rel===1?"s":""} your name now. When you first walked in, you carried nothing but a quill and a head full of stories. One quest today?`:`The fire's warm, ${first}, but your quill is dry today. Pick a quest from the board?`;
+  $("eldrin").innerHTML=`<div class="eld"><span>${clsIc("Maker")}</span><div><small>Eldrin Quillkeeper · The Gilded Quill</small><p>“${esc(line)}”</p></div>${prof.onboarded?"":`<button class="btn gold sm" id="eldGo">Visit the tavern</button>`}</div>`;}
+ SH={L,cls:(prof.classes||[]).length?prof.classes.join(" / "):top?top.cls:"Rookie",won,rel,cur:S.cur,pct,total:S.total,hi,ranks};
  $("badges").innerHTML=B.map(([n,on,g])=>`<div class="bdg${on?"":" off"}"><svg viewBox="0 0 66 72" aria-hidden="true">${on?`<path d="M33 2l29 16.5v35L33 70 4 53.5v-35z" fill="#ff6a00"/><path d="M33 2l29 16.5v35L33 70z" fill="#ff9a1f"/><path d="M33 11l21 12v26L33 61 12 49V23z" fill="#9d2cf0"/><path d="M33 11l21 12v26L33 61z" fill="#5e1292"/>`:`<path d="M33 2l29 16.5v35L33 70 4 53.5v-35z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity=".6"/>`}<text x="33" y="${g.length>1?43:44}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="${g.length>1?19:23}" fill="${on?"#fff":"currentColor"}">${g}</text></svg>${n}</div>`).join("");
 
  renderSheet(S);
@@ -783,7 +841,7 @@ let edSec=null;
 function openEdit(sec){
  if(sec==="inv"){location.hash="#store";setTimeout(()=>{editForm();$("edit").style.display="block";$("edit").scrollIntoView({behavior:"smooth"})},60);return}
  edSec=sec;const p=prof;let h="";
- if(sec==="identity"){$("edt").textContent="Edit character";h=`<label for="ei-n">Name</label><input id="ei-n" value="${esc(p.name)}"><label for="ei-h">Handle</label><input id="ei-h" value="${esc(p.handle)}"><label for="ei-o">Origin, in one line</label><input id="ei-o" value="${esc(p.origin)}" placeholder="e.g. Veteran turned storyteller"><label>Crafts: what you create</label>${chk("data-ecraft",CRAFTS,p.crafts)}<label for="ei-home">Home landscape</label><select class="fsel" id="ei-home">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),p.home)}</optgroup>`).join("")}</select>`}
+ if(sec==="identity"){$("edt").textContent="Edit character";h=`<label for="ei-n">Name</label><input id="ei-n" value="${esc(p.name)}"><label for="ei-h">Handle</label><input id="ei-h" value="${esc(p.handle)}"><label for="ei-o">Origin, in one line</label><input id="ei-o" value="${esc(p.origin)}" placeholder="e.g. Veteran turned storyteller"><label>Class (up to three, your first is your main class)</label>${chk("data-ecls",CLASSES.map(c=>c[0]),p.classes)}<label>Crafts: what you create</label>${chk("data-ecraft",CRAFTS,p.crafts)}<label for="ei-home">Home landscape</label><select class="fsel" id="ei-home">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),p.home)}</optgroup>`).join("")}</select>`}
  if(sec==="skills"){$("edt").textContent="Edit skills";h=`<p class="sub" style="margin-top:8px">Mark the skills you're proficient in. The rest you earn through quests.</p>${chk("data-eskill",SKILLS,p.skills)}`}
  if(sec==="realm"){$("edt").textContent="Edit realm map";h=`<p class="sub" style="margin-top:8px">Mark the landscapes you're active on. They light up on your map; verified connections come with platform integrations.</p>${grpChk("data-erealm",p.realm)}`}
  if(sec==="party"){$("edt").textContent="Edit party and allies";h=`<label for="ep-g">Guild</label><select class="fsel" id="ep-g">${opts(GUILDS,p.guild)}</select><label for="ep-t">Tribe</label><input id="ep-t" value="${esc(p.tribe)}"><label for="ep-m">Mentor</label><input id="ep-m" value="${esc(p.mentor)}"><label for="ep-c">Collaborators</label><input id="ep-c" value="${esc(p.collab)}" placeholder="Names, comma separated"><label for="ep-b">Brand allies</label><input id="ep-b" value="${esc(p.brands)}" placeholder="Brands you've partnered with">`}
@@ -793,7 +851,7 @@ function openEdit(sec){
 }
 function saveEdit(){
  const v=id=>$(id).value.trim();let c={};
- if(edSec==="identity")c={name:v("ei-n")||"Creator",handle:v("ei-h"),origin:v("ei-o"),crafts:got("data-ecraft"),home:$("ei-home").value};
+ if(edSec==="identity")c={name:v("ei-n")||"Creator",handle:v("ei-h"),origin:v("ei-o"),crafts:got("data-ecraft"),classes:(()=>{const g=got("data-ecls"),old=(prof.classes||[]).filter(x=>g.includes(x));return [...old,...g.filter(x=>!old.includes(x))].slice(0,3)})(),home:$("ei-home").value};
  if(edSec==="skills")c={skills:got("data-eskill")};
  if(edSec==="realm")c={realm:got("data-erealm")};
  if(edSec==="party")c={guild:$("ep-g").value,tribe:v("ep-t"),mentor:v("ep-m"),collab:v("ep-c"),brands:v("ep-b")};
@@ -804,33 +862,36 @@ function closeEdit(){$("edScrim").classList.remove("on")}
 
 let W=null,wizShown=false;
 const WSTEPS=[
- {t:"Create your character",s:"Your character sheet is your creative career, played as a game. You can change anything later.",
-  h:d=>`<label for="w-n">Name</label><input id="w-n" value="${esc(d.name)}" autocomplete="name"><label for="w-h">Handle</label><input id="w-h" value="${esc(d.handle)}" placeholder="@yourname">`,
-  c:d=>{d.name=$("w-n").value.trim()||"Creator";d.handle=$("w-h").value.trim()}},
- {t:"What do you create?",s:"Your crafts are your character's lineage. Pick every one that fits.",
-  h:d=>`<label>Crafts</label>${chk("data-wcraft",CRAFTS,d.crafts)}<label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller"><label for="w-g">Guild</label><select class="fsel" id="w-g">${opts(GUILDS,d.guild)}</select>`,
-  c:d=>{d.crafts=got("data-wcraft");d.origin=$("w-o").value.trim();d.guild=$("w-g").value}},
- {t:"Choose your landscapes",s:"Every platform is a landscape in the realm. Pick your home, then every place you're active.",
-  h:d=>`<label for="wh-sel">Home landscape</label><select class="fsel" id="wh-sel">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),d.home)}</optgroup>`).join("")}</select><label style="margin-top:14px">Also active on</label>${grpChk("data-wrealm",d.realm)}`,
+ {st:"The Gilded Quill · Character Tavern",t:"Welcome, traveler",s:"Every legend begins with a name. Every adventure begins with a choice.",e:"Before the world discovers who you are, perhaps you should decide who you wish to become.",welcome:1,
+  h:()=>`<div class="tvn"><p>Inside the walls of LevelUP Keep, a fire crackles. Musicians play in the corner. The tavern keeper slides an enchanted book across the counter.</p><div class="ekeep"><span>${clsIc("Maker")}</span><div><b>Eldrin Quillkeeper</b><small>Tavern keeper · your guide and mentor</small></div></div><ol class="stations">${["The Book of Origins","The Hall of Callings","The Skill Forge","The Cartographer's Table","The Quest Board","The Trophy Case","The Gilded Quill"].map((n,i)=>`<li><b>${i+1}</b>${n}</li>`).join("")}</ol><p class="note">Seven stations, a few minutes. Everything stays editable from your sheet.</p></div>`,
+  c:()=>{}},
+ {st:"Station 1 · The Book of Origins",t:"Write your origin",s:"Choose a name, your handle and the line that opens your story.",e:"Every hero's book starts blank. What name shall I write on the first page?",
+  h:d=>`<label for="w-n">Name</label><input id="w-n" value="${esc(d.name)}" autocomplete="name"><label for="w-h">Handle</label><input id="w-h" value="${esc(d.handle)}" placeholder="@yourname"><label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller">`,
+  c:d=>{d.name=$("w-n").value.trim()||"Creator";d.handle=$("w-h").value.trim();d.origin=$("w-o").value.trim()}},
+ {st:"Station 2 · The Hall of Callings",t:"Choose your class",s:"Pick up to three. Your first pick is your main class; more makes you multiclass.",e:"Ten callings hang on these walls. Most legends answer more than one.",
+  h:d=>`<div class="clsg" id="clsg">${CLASSES.map(([n,ds])=>{const k=(d.classes||[]).indexOf(n);return `<button type="button" class="clsc${k>=0?" on":""}" data-wcls="${n}" aria-pressed="${k>=0}"><span class="ci">${clsIc(n)}</span><b>${n}</b><small>${ds}</small><em>${k>=0?(k?k+1:"Main"):""}</em></button>`}).join("")}</div><label for="w-g" style="margin-top:16px">Guild</label><select class="fsel" id="w-g">${opts(GUILDS,d.guild)}</select>`,
+  c:d=>{d.guild=$("w-g").value}},
+ {st:"Station 3 · The Skill Forge",t:"Forge your specialties",s:"Your crafts are what you make. Your skills are what you're already good at.",e:"The forge only works with honest metal. Pick the skills you truly have; the rest you'll earn on quests.",
+  h:d=>`<label>Crafts</label>${chk("data-wcraft",CRAFTS,d.crafts)}<label style="margin-top:14px">Skills (up to three)</label>${chk("data-wskill",SKILLS,d.skills)}`,
+  c:d=>{d.crafts=got("data-wcraft");d.skills=got("data-wskill").slice(0,3)}},
+ {st:"Station 4 · The Cartographer's Table",t:"Choose your home realm",s:"Every platform is a landscape in the realm. Pick your home, then everywhere you're active.",e:"Where does your road begin? Mark your home, and I'll light the lands you travel.",
+  h:d=>`<img class="wmap" src="realm-map-1024.jpg" alt="The Seven Realms of LevelUP" width="1024" height="683"><label for="wh-sel">Home landscape</label><select class="fsel" id="wh-sel">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),d.home)}</optgroup>`).join("")}</select><label style="margin-top:14px">Also active on</label>${grpChk("data-wrealm",d.realm)}`,
   c:d=>{const r=$("wh-sel");if(r)d.home=r.value;d.realm=got("data-wrealm")}},
- {t:"Pick your skills",s:"Choose up to three you're already proficient in. The rest you'll earn through quests.",
-  h:d=>chk("data-wskill",SKILLS,d.skills),
-  c:d=>{d.skills=got("data-wskill").slice(0,3)}},
- {t:"Why do you create?",s:"Your story helps the Dungeon Master choose quests that fit you.",
+ {st:"Station 5 · The Quest Board",t:"Set your quest",s:"Your goals help the Dungeon Master choose quests that fit you.",e:"Pin your ambition to the board, traveler. The Dungeon Master reads every notice.",
   h:d=>`<label for="w-m">Mission: why I create</label><textarea id="w-m">${esc(d.mission)}</textarea><label for="w-a">Who I create for</label><input id="w-a" value="${esc(d.audience)}"><label>What slows me down</label>${chk("data-wkr",KRYPTO,d.kryptonite)}`,
   c:d=>{d.mission=$("w-m").value.trim();d.audience=$("w-a").value.trim();d.kryptonite=got("data-wkr")}},
- {t:"Claim your market-ready work",s:"Work you've already launched counts. Each claimed release earns +150 XP.",
+ {st:"Station 6 · The Trophy Case",t:"Claim your market-ready work",s:"Work you've already launched counts. Each claimed release earns +150 XP.",e:"Set your finished treasures on the shelf. The realm should know what you've already made.",
   h:d=>`${(d.products||[]).map((p,i)=>(d.claimed||[]).includes(p.t)?"":`<div class="claim"><input type="checkbox" data-wclaim="${i}" id="wc-${i}" checked aria-label="Claim ${esc(p.t)}"><label for="wc-${i}" style="margin:0;font-weight:600">${esc(p.t)}<small style="display:block;color:var(--mut);font-weight:400">${esc(p.k||"Work")}</small></label><select data-wlab="${i}" aria-label="Label for ${esc(p.t)}"><option value="human" ${p.h==="human"?"selected":""}>Human-made</option><option value="assisted" ${p.h==="assisted"?"selected":""}>AI-assisted</option></select></div>`).join("")}<label for="w-nt">Add another market-ready work</label><div class="f2" style="grid-template-columns:minmax(0,1fr) 130px"><input id="w-nt" placeholder="Title"><select class="fsel" id="w-nl" aria-label="Label"><option value="human">Human-made</option><option value="assisted">AI-assisted</option></select></div><input id="w-nk" placeholder="Type: book, song, film, merch" style="margin-top:8px"><p class="note">Labels follow the Human Spark policy: AI-assisted means a human leads and AI helps.</p>`,
   c:d=>{document.querySelectorAll("[data-wlab]").forEach(s=>{const p=d.products[+s.dataset.wlab];if(p)p.h=s.value});W.claims=[...document.querySelectorAll("[data-wclaim]:checked")].map(i=>d.products[+i.dataset.wclaim].t);const nt=$("w-nt").value.trim();if(nt){d.products=[...(d.products||[]),{t:nt,k:$("w-nk").value.trim(),p:"",u:"",h:$("w-nl").value}];W.claims.push(nt)}}},
- {t:"Your character is ready",s:"Here's who's entering the realm.",
-  h:d=>`<div class="sumc"><div><small>Name</small>${esc(d.name)} ${esc(d.handle)}</div><div><small>Crafts</small>${esc((d.crafts||[]).join(" · ")||"None picked")}</div><div><small>Origin</small>${esc(d.origin||"Not set")}</div><div><small>Guild</small>${esc(d.guild||"None")}</div><div><small>Home landscape</small>${esc(d.home||"None")}</div><div><small>Skills</small>${esc((d.skills||[]).join(", ")||"None yet")}</div><div><small>Claiming</small>${(W.claims||[]).length} market-ready work${(W.claims||[]).length===1?"":"s"} · +${(W.claims||[]).length*150} XP</div></div><p class="note">Everything stays editable from your sheet.</p>`,
+ {st:"Station 7 · The Gilded Quill",t:"Sign the guestbook",s:"Sign your name and your adventure begins.",e:"One last thing. Every legend in this tavern signed the book. Your turn.",
+  h:d=>`<div class="gbook"><small>A page from the guestbook</small><b>${esc(d.name)}</b><i>“${esc(d.origin||"A new traveler")}”</i><dl><dt>Class</dt><dd>${esc((d.classes||[]).join(" / ")||"Not chosen")}</dd><dt>Crafts</dt><dd>${esc((d.crafts||[]).join(" · ")||"None picked")}</dd><dt>Home</dt><dd>${esc(d.home||"None")}${(()=>{const r=REALM.find(x=>x[0]===d.home),R=r&&REGIONS.find(x=>x.id===r[3]);return R?", on the "+esc(R.n):""})()}</dd><dt>Skills</dt><dd>${esc((d.skills||[]).join(", ")||"None yet")}</dd><dt>Guild</dt><dd>${esc(d.guild||"None")}</dd><dt>Trophies</dt><dd>${(W.claims||[]).length} claimed · +${(W.claims||[]).length*150} XP</dd></dl><label for="w-sig">Sign here</label><input id="w-sig" class="sig" value="${esc(d.name)}" autocomplete="off"></div>`,
   c:()=>{}}];
 function openWiz(){W={i:0,d:structuredClone(prof),claims:[]};$("wiz").classList.add("on");drawWiz()}
 function drawWiz(){
- const st=WSTEPS[W.i];$("wt").textContent=st.t;$("wsub").textContent=st.s;
+ const st=WSTEPS[W.i];$("wt").textContent=st.t;$("wsub").textContent=st.s;$("wst").textContent=st.st;$("weld").innerHTML=`<b>Eldrin</b>“${esc(st.e)}”`;$("wiz").classList.toggle("first",!!st.welcome);
  $("wsteps").innerHTML=WSTEPS.map((_,i)=>`<i class="${i<=W.i?"on":""}"></i>`).join("");
  $("wbody").innerHTML=st.h(W.d);$("wBack").style.visibility=W.i?"visible":"hidden";
- $("wNext").textContent=W.i===WSTEPS.length-1?"Enter the realm":"Next";$("wiz").scrollTop=0;
+ $("wNext").textContent=W.i===WSTEPS.length-1?"Sign and begin":W.i===0?"Enter the tavern":"Next";$("wiz").scrollTop=0;
 }
 function wizStep(dir){
  WSTEPS[W.i].c(W.d);
@@ -840,7 +901,7 @@ function wizStep(dir){
 function completeWiz(){
  const d=W.d;d.onboarded=true;d.claimed=[...(d.claimed||[])];
  (W.claims||[]).forEach((t,i)=>{if(d.claimed.includes(t))return;d.claimed.push(t);pending.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),a:"release",ts:Date.now(),note:t+" (claimed at setup)"})});
- prof=d;$("wiz").classList.remove("on");W=null;saveProf();flush();scrollTo(0,0);toast("Your character is ready");
+ prof=d;$("wiz").classList.remove("on");W=null;saveProf();flush();scrollTo(0,0);toast("Signed. Your adventure begins");
 }
 function maybeWiz(){if(profReady&&!prof.onboarded&&!wizShown){wizShown=true;openWiz()}}
 
@@ -1114,6 +1175,8 @@ document.addEventListener("click",ev=>{
  else if(t.dataset.region){$("fmap").classList.remove("on");openRegion(t.dataset.region)}
  else if(t.id==="rFull"){$("fmap").classList.add("on");const s=$("fmScroll");requestAnimationFrame(()=>{s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2})}
  else if(t.id==="fmClose")$("fmap").classList.remove("on");
+ else if(t.dataset.wcls&&W){const n=t.dataset.wcls,c=[...(W.d.classes||[])],k=c.indexOf(n);if(k>=0)c.splice(k,1);else if(c.length<3)c.push(n);else{toast("Up to three classes");return}W.d.classes=c;document.querySelectorAll("[data-wcls]").forEach(b=>{const j=c.indexOf(b.dataset.wcls);b.classList.toggle("on",j>=0);b.setAttribute("aria-pressed",j>=0);b.querySelector("em").textContent=j>=0?(j?j+1:"Main"):""})}
+ else if(t.id==="eldGo")openWiz();
  else if(t.dataset.land){$("fmap").classList.remove("on");openLand(t.dataset.land)}
  else if(t.id==="lxClose")$("lxScrim").classList.remove("on");
  else if(t.dataset.ljoin)setLand(t.dataset.ljoin,"join");
