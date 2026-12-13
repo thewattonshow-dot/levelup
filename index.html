@@ -201,6 +201,8 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .rhit{position:absolute;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;border-radius:12px}
 .rhit:focus-visible{outline:2px solid #ffb23f}
 .rchip{position:absolute;left:50%;top:50%;transform:translate(-50%,42%);font:800 10.5px/1 Rubik,sans-serif;padding:3px 6px;border-radius:99px;background:rgba(22,6,32,.85);color:#fff;border:1px solid rgba(255,255,255,.4);white-space:nowrap}
+.rcr svg{width:13px;height:11px;vertical-align:-1px;margin-right:3px}
+.rimg.big .rcr svg{width:18px;height:15px}
 .rchip.on{background:#ffb23f;color:#2a0800;border-color:#fff}
 .rfog{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(40,24,60,.34),rgba(40,24,60,.18) 65%,transparent);pointer-events:none;backdrop-filter:grayscale(.8) brightness(.92);-webkit-backdrop-filter:grayscale(.8) brightness(.92);-webkit-mask:radial-gradient(closest-side,#000 50%,transparent);mask:radial-gradient(closest-side,#000 50%,transparent)}
 .rfull{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:10px;border:0;background:rgba(22,6,32,.78);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -242,6 +244,22 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .keep svg{width:44px;height:37px;flex:none}
 .keep b{display:block;font:800 15px Rubik,sans-serif}
 .keep small{display:block;font-size:12.5px;opacity:.85;line-height:1.3}
+.kgh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 4px 8px}
+.kgh h3{font:900 18px Rubik,sans-serif;margin:0}
+.kgh small{opacity:.8;font-size:13px}
+.kgs{display:grid;gap:8px}
+.kg{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:0;color:#fff;text-align:left;cursor:pointer;font:600 13px Inter,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.kg svg{width:34px;height:28px;flex:none}
+.kg div{flex:1;min-width:0}
+.kg b{display:block;font:800 15px Rubik,sans-serif}
+.kg small{display:block;opacity:.85;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kg .kr{text-align:right;flex:none}
+.kg .kr b{font:900 18px Rubik,sans-serif;color:#ffb23f}
+.kg .kr small{opacity:.8}
+.kgnone{font-size:13px;opacity:.8;padding:4px}
+.ksub{display:flex;gap:8px;align-items:end;margin:4px 0 2px}
+.ksub div{flex:1}
+.ksub input{width:100%}
 .rnote{text-align:center;margin:10px 0 0;font-size:13px;opacity:.8}
 .rgh{font:800 12px Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
 .lxh{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px;color:#fff;margin-top:6px}
@@ -1125,6 +1143,14 @@ function ovOpen(){if(!bList().length){toast("Pick at least one work");return}oId
 function ovExit(){clearTimeout(oFirst);clearInterval(oTimer);clearTimeout(oHide);$("oBan").classList.remove("on");$("ovl").classList.remove("on","dark");if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 
 
+const KRANK=[[0,"Outpost"],[100,"Village"],[1000,"Town"],[10000,"City"],[100000,"Capital"],[1000000,"Empire"]];
+const CROWN='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 6 8l9 8 5-12 5 12 9-8 3 18z" fill="#ffb23f" stroke="#2a0800" stroke-width="1.5" stroke-linejoin="round"/><rect x="3" y="26" width="34" height="4" rx="1.5" fill="#ff9a1f"/><circle cx="20" cy="18" r="2.6" fill="#ff3d6e"/></svg>';
+const subjOf=n=>Math.max(0,+((prof.subjects||{})[n])||0);
+const kRank=v=>KRANK.filter(r=>v>=r[0]).pop()[1];
+const fmtN=v=>v>=1e6?(v/1e6).toFixed(v<1e7?1:0).replace(/\.0$/,"")+"M":v>=1e3?(v/1e3).toFixed(v<1e4?1:0).replace(/\.0$/,"")+"K":String(v);
+function kingdoms(){const rl=prof.realm||[],act=n=>rl.includes(n)||prof.home===n;
+ return REGIONS.map(R=>{const ls=REALM.filter(r=>r[3]===R.id&&act(r[0])).map(r=>r[0]);if(!ls.length)return null;const v=ls.reduce((a,n)=>a+subjOf(n),0);return {R,ls,v,rank:kRank(v)}}).filter(Boolean)}
+function kName(R){const f=(prof.name||"").split(" ")[0];return f?`${f}'s ${R.n}`:R.n}
 function renderRealm(){
  const rl=prof.realm||[],home=prof.home,act=n=>rl.includes(n)||home===n;
  const nOn=REALM.filter(r=>act(r[0])).length,rOn=REGIONS.filter(R=>REALM.some(r=>r[3]===R.id&&act(r[0]))).length;
@@ -1132,28 +1158,35 @@ function renderRealm(){
   return `<div class="rg${k?"":" dark"}" style="background:${R.bg}"><div class="rgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><b>${esc(R.n)}</b><em>${k}/${ls.length}</em></div>${ls.map(([n,g,c])=>`<button class="lx${act(n)?"":" fog"}" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,28)}<span>${esc(n)}</span>${home===n?`<i class="hm">Home</i>`:""}</button>`).join("")}</div>`};
  const pin=id=>{const P=PINS[id];if(id==="keep")return `<button class="rhit" data-region="keep" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="Levelus Keep"></button>`;
   const ls=REALM.filter(r=>r[3]===id),k=ls.filter(r=>act(r[0])).length,hm=ls.some(r=>r[0]===home),R=REGIONS.find(x=>x.id===id);
-  return `${k?"":`<i class="rfog" style="left:${P[0]}%;top:${P[1]-2}%;width:${P[2]*1.5}%;height:${P[3]*1.6}%"></i>`}<button class="rhit" data-region="${id}" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="${esc(R.n)}: ${k} of ${ls.length} explored"><span class="rchip${k?" on":""}">${hm?"★ ":""}${k}/${ls.length}</span></button>`};
+  return `${k?"":`<i class="rfog" style="left:${P[0]}%;top:${P[1]-2}%;width:${P[2]*1.5}%;height:${P[3]*1.6}%"></i>`}<button class="rhit" data-region="${id}" style="left:${P[0]-P[2]/2}%;top:${P[1]-P[3]/2}%;width:${P[2]}%;height:${P[3]}%" aria-label="${esc(R.n)}: ${k} of ${ls.length} explored"><span class="rchip${k?" on":""}">${k?`<i class="rcr">${CROWN}</i>`:""}${hm?"★ ":""}${k}/${ls.length}</span></button>`};
  const mapInner=`<img src="realm-map-1024.jpg" alt="Illustrated map of the 7 realms of Levelus: Short-Video Coast, Video Valley, Live Arena, Town Square, Levelus Keep, Sound Isles, Library Highlands and Market Bazaar" width="1024" height="683">${["coast","valley","arena","square","keep","isles","highlands","bazaar"].map(pin).join("")}`;
  $("realm").innerHTML=`<div class="rimg" id="rimg">${mapInner}<button class="rfull" id="rFull" aria-label="Open the full map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="rmh"><div><b>${nOn}</b> of ${REALM.length} landscapes explored</div><small>${rOn} of ${REGIONS.length} regions</small></div><div class="rbar"><i style="width:${Math.round(nOn/REALM.length*100)}%"></i></div>
  <div class="rmap"><div class="rcol">${reg("coast")}</div><div class="rcol">${reg("valley")}</div>
  <div class="rcol">${reg("square")}</div><div class="rcol">${reg("arena")}${reg("isles")}</div>
  <div class="rcol">${reg("highlands")}</div><div class="rcol">${reg("bazaar")}</div></div>
- <p class="rnote">Tap a region on the map or a landscape below. Fog clears as you explore.</p>`;
+ <p class="rnote">Tap a region on the map or a landscape below. Fog clears as you explore.</p>${(()=>{const K=kingdoms(),tot=K.reduce((a,k)=>a+k.v,0);return `<div class="kgh"><h3>Your kingdoms</h3><small>${K.length} of ${REGIONS.length} realms · ${fmtN(tot)} subject${tot===1?"":"s"}</small></div>${K.length?`<div class="kgs">${K.map(k=>`<button class="kg" data-region="${k.R.id}" style="background:${k.R.bg}">${CROWN}<div><b>${esc(kName(k.R))}</b><small>${k.ls.map(esc).join(" · ")}</small></div><div class="kr"><b>${fmtN(k.v)}</b><small>${k.rank}</small></div></button>`).join("")}</div>`:`<p class="kgnone">Light up a realm to found your first kingdom.</p>`}<p class="rnote">Every realm you light up becomes your kingdom. Your followers there are its subjects. Add them on each landscape.</p>`})()}`;
  $("fmInner").innerHTML=mapInner.replace("realm-map-1024.jpg","realm-map.jpg").replace('width="1024" height="683"','width="1536" height="1024"');
 }
 function openRegion(id){
  $("lxT").textContent=id==="keep"?"The Keep":"Region";
  if(id==="keep"){$("lxBody").innerHTML=`<div class="lxh" style="background:linear-gradient(160deg,#6b2a9a,#2a0a3a)"><svg viewBox="0 0 48 40" width="64" height="54" aria-hidden="true"><path d="M6 38V16h6v-6h5v6h5V6h4v10h5v-6h5v6h6v22H30v-9a6 6 0 0 0-12 0v9z" fill="#ffb23f"/><path d="M22 6l2-4 2 4z" fill="#ff3d6e"/></svg><div><small>The center of Levelus</small><h3>Levelus Keep</h3><span class="pill">Home of Permythian</span></div></div><p class="lxt">Permythian, the Eternal Oracle, keeps watch here as Dungeon Master. Work from every landscape is counted in the Keep: XP, quests, levels, your character sheet and the Chronicles of Levelus.</p>`;$("lxScrim").classList.add("on");return}
  const R=REGIONS.find(x=>x.id===id),rl=prof.realm||[],home=prof.home,act=n=>rl.includes(n)||home===n,ls=REALM.filter(r=>r[3]===id);
- $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><div><small>Region</small><h3>${esc(R.n)}</h3><span class="pill">${ls.filter(r=>act(r[0])).length} of ${ls.length} explored</span></div></div><p class="lxt">${esc(R.t)}</p><div class="rlist">${ls.map(([n,g,c])=>`<button class="rli" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,30)}<span>${esc(n)}</span><em>${home===n?"Home":act(n)?"Explored":"Explore"}</em></button>`).join("")}</div>`;
+ $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><div><small>Region</small><h3>${esc(R.n)}</h3><span class="pill">${ls.filter(r=>act(r[0])).length} of ${ls.length} explored</span></div></div>${(()=>{const k=kingdoms().find(x=>x.R.id===id);return k?`<div class="kg" style="background:linear-gradient(90deg,#3a1450,#24102f);cursor:default;margin-top:8px">${CROWN}<div><b>${esc(kName(R))}</b><small>Your kingdom in this realm</small></div><div class="kr"><b>${fmtN(k.v)}</b><small>${k.rank} · subjects</small></div></div>`:""})()}<p class="lxt">${esc(R.t)}</p><div class="rlist">${ls.map(([n,g,c])=>`<button class="rli" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,30)}<span>${esc(n)}</span><em>${act(n)?(subjOf(n)?fmtN(subjOf(n))+" subjects":home===n?"Home":"Explored"):"Explore"}</em></button>`).join("")}</div>`;
  $("lxScrim").classList.add("on");
 }
 function openLand(n){
  $("lxT").textContent="Landscape";
  const r=REALM.find(x=>x[0]===n);if(!r)return;const R=REGIONS.find(x=>x.id===r[3]);
  const rl=prof.realm||[],home=prof.home===n,on=home||rl.includes(n),posts=(prof.posts||[]).filter(p=>p.p===n).length;
- $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}">${hexSvg(r[2],r[1],on,home,64)}<div><small>${esc(R.n)}</small><h3>${esc(n)}</h3><span class="pill">${home?"Home landscape":on?"Explored":"Unexplored"}</span></div></div><p class="lxt">${esc(R.t)}</p>${posts?`<p class="sub" style="margin:0 0 6px">${posts} post${posts===1?"":"s"} from ${esc(n)} in your gallery.</p>`:""}<div class="row">${on?(home?"":`<button class="btn gold" data-lhome="${esc(n)}">Make it home</button><button class="btn alt" data-lleave="${esc(n)}">Leave landscape</button>`):`<button class="btn gold" data-ljoin="${esc(n)}">Explore ${esc(n)}</button>`}</div>${home?`<p class="note">Your home landscape is where you build most. To move home, open another explored landscape and choose Make it home.</p>`:`<p class="note">Verified connections arrive with platform integrations. For now, the map shows where you say you're active.</p>`}`;
+ $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}">${hexSvg(r[2],r[1],on,home,64)}<div><small>${esc(R.n)}</small><h3>${esc(n)}</h3><span class="pill">${home?"Home landscape":on?"Explored":"Unexplored"}</span></div></div><p class="lxt">${esc(R.t)}</p>${posts?`<p class="sub" style="margin:0 0 6px">${posts} post${posts===1?"":"s"} from ${esc(n)} in your gallery.</p>`:""}${on?`<div class="ksub"><div><label for="lxSub">Subjects here: your followers on ${esc(n)}</label><input id="lxSub" type="number" inputmode="numeric" min="0" step="1" value="${subjOf(n)||""}" placeholder="0"></div><button class="btn gold" data-lsub="${esc(n)}">Save</button></div>`:""}<div class="row">${on?(home?"":`<button class="btn gold" data-lhome="${esc(n)}">Make it home</button><button class="btn alt" data-lleave="${esc(n)}">Leave landscape</button>`):`<button class="btn gold" data-ljoin="${esc(n)}">Explore ${esc(n)}</button>`}</div>${home?`<p class="note">Your home landscape is where you build most. To move home, open another explored landscape and choose Make it home.</p>`:`<p class="note">Verified connections arrive with platform integrations. For now, the map shows where you say you're active${on?", and subject counts are what you enter":""}.</p>`}`;
  $("lxScrim").classList.add("on");
+}
+function setSubj(n){
+ const v=Math.max(0,Math.floor(+$("lxSub").value||0)),r=REALM.find(x=>x[0]===n),before=kingdoms().find(k=>k.R.id===r[3]);
+ const p={...prof,subjects:{...(prof.subjects||{}),[n]:v}},cr={...(prof.crowns||{})};prof=p;
+ const k=kingdoms().find(x=>x.R.id===r[3]);if(k&&k.v>=10000&&!cr[r[3]])cr[r[3]]=Date.now();prof={...prof,crowns:cr};
+ $("lxScrim").classList.remove("on");saveProf();
+ toast(k&&before&&k.rank!==before.rank&&k.v>before.v?`${k.R.n} is now a ${k.rank}`:`${fmtN(v)} subjects on ${n}`);
 }
 function setLand(n,act){
  let rl=[...(prof.realm||[])];
@@ -1184,6 +1217,7 @@ function chronicle(S,L){
  if(S.best>=30)R.push({id:"streak30",ts:Date.now(),t:"The Thirty-Day Vow",tag:"Streak",s:`Thirty days without a break in the chain. In Levelus, that's how legends are made.`});
  const regs=REGIONS.filter(G=>REALM.some(r=>r[3]===G.id&&((prof.realm||[]).includes(r[0])||prof.home===r[0])));
  if(regs.length>=3)R.push({id:"explorer",ts:Date.now(),t:"Walker of Realms",tag:"Explorer",s:`${first} has traveled ${regs.length} of the seven realms: ${regs.map(G=>G.n).join(", ")}.`});
+ for(const [rid,ts] of Object.entries(prof.crowns||{})){const k=kingdoms().find(x=>x.R.id===rid);if(k)R.push({id:"crown-"+rid,ts,t:"The Crowning of "+k.R.n,tag:"Kingdom",s:`${first}'s kingdom on the ${k.R.n} grew past ten thousand subjects and became a City. Permythian set a crown on the map where the fog used to be.`})}
  for(const lv of [5,10,20])if(L>=lv)R.push({id:"lv"+lv,ts:Date.now(),t:lv===PUB_LV?"A Name Worth Telling":`Level ${lv}`,tag:"Level "+lv,s:lv===PUB_LV?`${first} reached Level ${lv}. From today Permythian publishes ${first}'s story in the Chronicles of Levelus, for every player in the world to read.`:`${first} reached Level ${lv}${cl?` as a ${cl}`:""}.`});
  return R.sort((a,b)=>b.ts-a.ts);
 }
@@ -1234,6 +1268,7 @@ document.addEventListener("click",ev=>{
  else if(t.dataset.ljoin)setLand(t.dataset.ljoin,"join");
  else if(t.dataset.lleave)setLand(t.dataset.lleave,"leave");
  else if(t.dataset.lhome)setLand(t.dataset.lhome,"home");
+ else if(t.dataset.lsub)setSubj(t.dataset.lsub);
  else if(t.id==="gAdd"||t.id==="gAdd2")openPostForm();
  else if(t.id==="gClose")$("gScrim").classList.remove("on");
  else if(t.dataset.gf){gFilter=t.dataset.gf;renderGallery()}
