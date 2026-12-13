@@ -263,6 +263,27 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .ksw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 .ksw button.on{border-color:#ffb23f;box-shadow:0 0 0 2px #2a0800}
 .ksw button.realm{width:auto;padding:0 12px;border-radius:18px;font:800 11px Rubik,sans-serif;color:#fff}
+.dg{position:relative;flex:none;width:36px;height:32px;display:grid;place-items:center;font-size:27px;line-height:1}
+.dg.won>span{filter:grayscale(1) brightness(.8);opacity:.75}
+.dg i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:17px}
+.lairbox .dg{width:52px;height:46px;font-size:40px}
+.lairbox .dg i{font-size:24px}
+.lairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lair{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;border:0;color:#fff;text-align:left;cursor:pointer;font:600 12.5px Inter,sans-serif;background:linear-gradient(160deg,#3a0d12,#14060a);box-shadow:inset 0 0 0 1px rgba(255,90,60,.35)}
+.lair.won{background:linear-gradient(160deg,#4a3a10,#1c1406);box-shadow:inset 0 0 0 1px rgba(255,178,63,.55)}
+.lair svg{width:34px;height:30px;flex:none}
+.lair div{min-width:0}
+.lair b{display:block;font:800 13px Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lair small{display:block;opacity:.85;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lairbox{margin:10px 0 4px;padding:12px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#3a0d12,#14060a)}
+.lairbox.won{background:linear-gradient(160deg,#4a3a10,#1c1406)}
+.lairbox .lh{display:flex;gap:12px;align-items:center}
+.lairbox .lh svg{width:52px;height:46px;flex:none}
+.lairbox h4{font:900 17px Rubik,sans-serif;margin:0}
+.lairbox p{margin:6px 0 0;font-size:13.5px;opacity:.9;line-height:1.4}
+.lairbox label{display:block;font:700 13px Inter,sans-serif;margin:10px 0 6px}
+.lairbox input{width:100%}
+.lairbox ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
 .kgnone{font-size:13px;opacity:.8;padding:4px}
 .ksub{display:flex;gap:8px;align-items:end;margin:4px 0 2px}
 .ksub div{flex:1}
@@ -707,7 +728,8 @@ const ACTS=[
  {id:"collab",s:"community",x:40,l:"Collab or helped a creator"},
  {id:"tip",s:"commerce",x:50,l:"Got a tip",m:1},
  {id:"sale",s:"commerce",x:80,l:"Made a sale",m:1},
- {id:"livesale",s:"commerce",x:100,l:"Sold while live",m:1}];
+ {id:"livesale",s:"commerce",x:100,l:"Sold while live",m:1},
+ {id:"deal",s:"commerce",x:200,l:"Landed a brand deal",d:"conquer a realm's dragon",m:1}];
 const AC=Object.fromEntries(ACTS.map(a=>[a.id,a]));
 const QUESTS=[
  {l:"Go live twice",a:["live","livesale"],n:2,x:150,s:"consistency"},
@@ -1153,6 +1175,9 @@ function ovExit(){clearTimeout(oFirst);clearInterval(oTimer);clearTimeout(oHide)
 const KRANK=[[0,"Outpost"],[100,"Village"],[1000,"Town"],[10000,"City"],[100000,"Capital"],[1000000,"Empire"]];
 const CROWN='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 6 8l9 8 5-12 5 12 9-8 3 18z" fill="#ffb23f" stroke="#2a0800" stroke-width="1.5" stroke-linejoin="round"/><rect x="3" y="26" width="34" height="4" rx="1.5" fill="#ff9a1f"/><circle cx="20" cy="18" r="2.6" fill="#ff3d6e"/></svg>';
 const KCOL=[["Royal","#6b2a9a"],["Crimson","#a3142f"],["Ember","#c2410c"],["Gold","#a87a0b"],["Emerald","#13704a"],["Ocean","#0e5a8a"],["Midnight","#1e2a6b"],["Obsidian","#2a2a33"]];
+const DRAGONS={coast:["Riptide","the Tide Wyrm"],valley:["Thornback","the Valley Wyrm"],arena:["Cinderjaw","the Arena Drake"],square:["Murmur","the Rumor Wyrm"],isles:["Echo","the Siren Drake"],highlands:["Vellum","the Ink Wyrm"],bazaar:["Goldhoard","the Bazaar Dragon"]};
+const dragonSvg=won=>`<span class="dg${won?" won":""}" aria-hidden="true"><span>\u{1F409}</span>${won?"<i>\u2694\uFE0F</i>":""}</span>`;
+const dealsIn=id=>allLog().filter(e=>e.a==="deal"&&e.realm===id);
 const kSet=id=>(prof.kingdoms||{})[id]||{};
 const kBg=R=>{const c=kSet(R.id).color;return c?`linear-gradient(160deg,${c},#160620)`:R.bg};
 const subjOf=n=>Math.max(0,+((prof.subjects||{})[n])||0);
@@ -1174,14 +1199,14 @@ function renderRealm(){
  <div class="rmap"><div class="rcol">${reg("coast")}</div><div class="rcol">${reg("valley")}</div>
  <div class="rcol">${reg("square")}</div><div class="rcol">${reg("arena")}${reg("isles")}</div>
  <div class="rcol">${reg("highlands")}</div><div class="rcol">${reg("bazaar")}</div></div>
- <p class="rnote">Tap a region on the map or a landscape below. Fog clears as you explore.</p>${(()=>{const K=kingdoms(),tot=K.reduce((a,k)=>a+k.v,0);return `<div class="kgh"><h3>Your kingdoms</h3><small>${K.length} of ${REGIONS.length} realms · ${fmtN(tot)} subject${tot===1?"":"s"}</small></div>${K.length?`<div class="kgs">${K.map(k=>`<button class="kg" data-region="${k.R.id}" style="background:${kBg(k.R)}">${CROWN}<div><b>${esc(kName(k.R))}</b><small>${k.ls.map(esc).join(" · ")}</small></div><div class="kr"><b>${fmtN(k.v)}</b><small>${k.rank}</small></div></button>`).join("")}</div>`:`<p class="kgnone">Light up a realm to found your first kingdom.</p>`}<p class="rnote">Every realm you light up becomes your kingdom. Your followers there are its subjects. Add them on each landscape.</p>`})()}`;
+ <p class="rnote">Tap a region on the map or a landscape below. Fog clears as you explore.</p>${(()=>{const K=kingdoms(),tot=K.reduce((a,k)=>a+k.v,0);return `<div class="kgh"><h3>Your kingdoms</h3><small>${K.length} of ${REGIONS.length} realms · ${fmtN(tot)} subject${tot===1?"":"s"}</small></div>${K.length?`<div class="kgs">${K.map(k=>`<button class="kg" data-region="${k.R.id}" style="background:${kBg(k.R)}">${CROWN}<div><b>${esc(kName(k.R))}</b><small>${k.ls.map(esc).join(" · ")}</small></div><div class="kr"><b>${fmtN(k.v)}</b><small>${k.rank}</small></div></button>`).join("")}</div>`:`<p class="kgnone">Light up a realm to found your first kingdom.</p>`}<p class="rnote">Every realm you light up becomes your kingdom. Your followers there are its subjects. Add them on each landscape.</p>${(()=>{const won=REGIONS.filter(R=>dealsIn(R.id).length).length;return `<div class="kgh"><h3>Dragon lairs</h3><small>${won} of ${REGIONS.length} dragons conquered</small></div><div class="lairs">${REGIONS.map(R=>{const d=dealsIn(R.id),D=DRAGONS[R.id];return `<button class="lair${d.length?" won":""}" data-region="${R.id}">${dragonSvg(d.length)}<div><b>${D[0]}</b><small>${d.length?`Conquered · ${esc(d[0].note||"brand deal")}${d.length>1?` +${d.length-1}`:""}`:`Guards ${esc(R.n)}`}</small></div></button>`}).join("")}</div><p class="rnote">Brands and sponsors wait in each realm's lair. Land a brand deal there and its dragon is conquered.</p>`})()}`})()}`;
  $("fmInner").innerHTML=mapInner.replace("realm-map-1024.jpg","realm-map.jpg").replace('width="1024" height="683"','width="1536" height="1024"');
 }
 function openRegion(id){
  $("lxT").textContent=id==="keep"?"The Keep":"Region";
  if(id==="keep"){$("lxBody").innerHTML=`<div class="lxh" style="background:linear-gradient(160deg,#6b2a9a,#2a0a3a)"><svg viewBox="0 0 48 40" width="64" height="54" aria-hidden="true"><path d="M6 38V16h6v-6h5v6h5V6h4v10h5v-6h5v6h6v22H30v-9a6 6 0 0 0-12 0v9z" fill="#ffb23f"/><path d="M22 6l2-4 2 4z" fill="#ff3d6e"/></svg><div><small>The center of Levelus</small><h3>Levelus Keep</h3><span class="pill">Home of Permythian</span></div></div><p class="lxt">Permythian, the Eternal Oracle, keeps watch here as Dungeon Master. Work from every landscape is counted in the Keep: XP, quests, levels, your character sheet and the Chronicles of Levelus.</p>`;$("lxScrim").classList.add("on");return}
  const R=REGIONS.find(x=>x.id===id),rl=prof.realm||[],home=prof.home,act=n=>rl.includes(n)||home===n,ls=REALM.filter(r=>r[3]===id);
- $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><div><small>Region</small><h3>${esc(R.n)}</h3><span class="pill">${ls.filter(r=>act(r[0])).length} of ${ls.length} explored</span></div></div>${(()=>{const k=kingdoms().find(x=>x.R.id===id);const ks=kSet(id);return k?`<div class="kg" id="kPrev" style="background:${kBg(R)};cursor:default;margin-top:8px">${CROWN}<div><b id="kPrevN">${esc(kName(R))}</b><small>Your kingdom in this realm</small></div><div class="kr"><b>${fmtN(k.v)}</b><small>${k.rank} · subjects</small></div></div><details class="kedit"><summary style="cursor:pointer;font:800 14px Rubik,sans-serif">Name your kingdom and fly a banner</summary><div style="margin-top:12px"><label for="kN">Kingdom name</label><input id="kN" maxlength="40" value="${esc(ks.name||"")}" placeholder="${esc(kName({...R,id:"_"}))}"><label>Banner color</label><div class="ksw"><button class="realm${ks.color?"":" on"}" data-kcol="" style="background:${R.bg}" aria-label="Realm colors" title="Realm colors">Realm</button>${KCOL.map(([n,c])=>`<button data-kcol="${c}" class="${ks.color===c?"on":""}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</div><button class="btn gold" data-ksave="${id}">Raise the banner</button></div></details>`:""})()}<p class="lxt">${esc(R.t)}</p><div class="rlist">${ls.map(([n,g,c])=>`<button class="rli" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,30)}<span>${esc(n)}</span><em>${act(n)?(subjOf(n)?fmtN(subjOf(n))+" subjects":home===n?"Home":"Explored"):"Explore"}</em></button>`).join("")}</div>`;
+ $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${R.ic}"/></svg><div><small>Region</small><h3>${esc(R.n)}</h3><span class="pill">${ls.filter(r=>act(r[0])).length} of ${ls.length} explored</span></div></div>${(()=>{const k=kingdoms().find(x=>x.R.id===id);const ks=kSet(id);return k?`<div class="kg" id="kPrev" style="background:${kBg(R)};cursor:default;margin-top:8px">${CROWN}<div><b id="kPrevN">${esc(kName(R))}</b><small>Your kingdom in this realm</small></div><div class="kr"><b>${fmtN(k.v)}</b><small>${k.rank} · subjects</small></div></div><details class="kedit"><summary style="cursor:pointer;font:800 14px Rubik,sans-serif">Name your kingdom and fly a banner</summary><div style="margin-top:12px"><label for="kN">Kingdom name</label><input id="kN" maxlength="40" value="${esc(ks.name||"")}" placeholder="${esc(kName({...R,id:"_"}))}"><label>Banner color</label><div class="ksw"><button class="realm${ks.color?"":" on"}" data-kcol="" style="background:${R.bg}" aria-label="Realm colors" title="Realm colors">Realm</button>${KCOL.map(([n,c])=>`<button data-kcol="${c}" class="${ks.color===c?"on":""}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</div><button class="btn gold" data-ksave="${id}">Raise the banner</button></div></details>`:""})()}${(()=>{const D=DRAGONS[id],d=dealsIn(id),k=kingdoms().find(x=>x.R.id===id);return `<div class="lairbox${d.length?" won":""}"><div class="lh">${dragonSvg(d.length)}<div><h4>The lair of ${D[0]}</h4><small style="opacity:.85">${D[0]}, ${D[1]}${d.length?" · Conquered":" · Guarding the lair"}</small></div></div>${d.length?`<p>${D[0]} no longer guards the lair. Brands won here:</p><ul>${d.map(e=>`<li>${esc(e.note||"Brand deal")}${e.amt?` · $${e.amt.toLocaleString("en-US")}`:""} · ${new Date(e.ts).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</li>`).join("")}</ul>`:`<p>Brands and sponsors for the ${esc(R.n)} wait inside. Land a brand deal here to conquer ${D[0]}.</p>`}${k?`<label for="dlB">${d.length?"Land another deal":"Brand or sponsor"}</label><input id="dlB" maxlength="60" placeholder="e.g. Audible"><label for="dlA">Deal value (optional)</label><input id="dlA" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0.00"><div class="row" style="margin-top:10px"><button class="btn gold" data-deal="${id}">${d.length?"Add the deal":"Conquer "+D[0]}</button></div>`:`<p><b>Found a kingdom in this realm first.</b> Explore one of its landscapes, then come back to face ${D[0]}.</p>`}</div>`})()}<p class="lxt">${esc(R.t)}</p><div class="rlist">${ls.map(([n,g,c])=>`<button class="rli" data-land="${esc(n)}">${hexSvg(c,g,act(n),home===n,30)}<span>${esc(n)}</span><em>${act(n)?(subjOf(n)?fmtN(subjOf(n))+" subjects":home===n?"Home":"Explored"):"Explore"}</em></button>`).join("")}</div>`;
  $("lxScrim").classList.add("on");
 }
 function openLand(n){
@@ -1190,6 +1215,12 @@ function openLand(n){
  const rl=prof.realm||[],home=prof.home===n,on=home||rl.includes(n),posts=(prof.posts||[]).filter(p=>p.p===n).length;
  $("lxBody").innerHTML=`<div class="lxh" style="background:${R.bg}">${hexSvg(r[2],r[1],on,home,64)}<div><small>${esc(R.n)}</small><h3>${esc(n)}</h3><span class="pill">${home?"Home landscape":on?"Explored":"Unexplored"}</span></div></div><p class="lxt">${esc(R.t)}</p>${posts?`<p class="sub" style="margin:0 0 6px">${posts} post${posts===1?"":"s"} from ${esc(n)} in your gallery.</p>`:""}${on?`<div class="ksub"><div><label for="lxSub">Subjects here: your followers on ${esc(n)}</label><input id="lxSub" type="number" inputmode="numeric" min="0" step="1" value="${subjOf(n)||""}" placeholder="0"></div><button class="btn gold" data-lsub="${esc(n)}">Save</button></div>`:""}<div class="row">${on?(home?"":`<button class="btn gold" data-lhome="${esc(n)}">Make it home</button><button class="btn alt" data-lleave="${esc(n)}">Leave landscape</button>`):`<button class="btn gold" data-ljoin="${esc(n)}">Explore ${esc(n)}</button>`}</div>${home?`<p class="note">Your home landscape is where you build most. To move home, open another explored landscape and choose Make it home.</p>`:`<p class="note">Verified connections arrive with platform integrations. For now, the map shows where you say you're active${on?", and subject counts are what you enter":""}.</p>`}`;
  $("lxScrim").classList.add("on");
+}
+function landDeal(id){
+ const b=$("dlB").value.trim().slice(0,60);if(!b){toast("Name the brand or sponsor");$("dlB").focus();return}
+ const first=!dealsIn(id).length,e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),a:"deal",ts:Date.now(),realm:id,note:b},amt=parseFloat($("dlA").value);if(amt>0)e.amt=Math.round(amt*100)/100;
+ pending.push(e);cache();$("lxScrim").classList.remove("on");render();flush();
+ toast(first?`${DRAGONS[id][0]} is conquered. ${b} joins you.`:`${b} added to the lair`,true);
 }
 function setSubj(n){
  const v=Math.max(0,Math.floor(+$("lxSub").value||0)),r=REALM.find(x=>x[0]===n),before=kingdoms().find(k=>k.R.id===r[3]);
@@ -1228,6 +1259,7 @@ function chronicle(S,L){
  const regs=REGIONS.filter(G=>REALM.some(r=>r[3]===G.id&&((prof.realm||[]).includes(r[0])||prof.home===r[0])));
  if(regs.length>=3)R.push({id:"explorer",ts:Date.now(),t:"Walker of Realms",tag:"Explorer",s:`${first} has traveled ${regs.length} of the seven realms: ${regs.map(G=>G.n).join(", ")}.`});
  for(const [rid,ts] of Object.entries(prof.crowns||{})){const k=kingdoms().find(x=>x.R.id===rid);if(k)R.push({id:"crown-"+rid,ts,t:"The Crowning of "+k.R.n,tag:"Kingdom",s:`${kName(k.R)}, ${first}'s kingdom on the ${k.R.n}, grew past ten thousand subjects and became a City. Permythian set a crown on the map where the fog used to be.`})}
+ for(const G of REGIONS){const d=dealsIn(G.id);if(d.length){const D=DRAGONS[G.id];R.push({id:"dragon-"+G.id,ts:d[0].ts,t:"The Fall of "+D[0],tag:"Brand deal",s:`For as long as anyone could remember, ${D[0]}, ${D[1]}, guarded the lair of the ${G.n}. Then ${first} walked in and came out with \u0001${d[0].note||"a brand deal"}\u0002. The dragon guards nothing now.`})}}
  for(const lv of [5,10,20])if(L>=lv)R.push({id:"lv"+lv,ts:Date.now(),t:lv===PUB_LV?"A Name Worth Telling":`Level ${lv}`,tag:"Level "+lv,s:lv===PUB_LV?`${first} reached Level ${lv}. From today Permythian publishes ${first}'s story in the Chronicles of Levelus, for every player in the world to read.`:`${first} reached Level ${lv}${cl?` as a ${cl}`:""}.`});
  return R.sort((a,b)=>b.ts-a.ts);
 }
@@ -1259,6 +1291,8 @@ document.addEventListener("click",ev=>{
  else if(t.id==="shClose")$("shScrim").classList.remove("on");
  else if(t.id==="shSave")saveShare();
  else if(t.id==="shCopy")copyCap();
+ else if(t.dataset.a==="deal"){closeLog();const K=kingdoms();if(!K.length){toast("Found a kingdom first: explore a landscape");return}openRegion((K.find(k=>!dealsIn(k.R.id).length)||K[0]).R.id);setTimeout(()=>{const b=$("dlB");if(b){b.scrollIntoView({block:"center"});b.focus()}},250)}
+ else if(t.dataset.deal)landDeal(t.dataset.deal);
  else if(t.dataset.a)add(t.dataset.a);
  else if(t.dataset.quick){$("ld").value=dk(Date.now());$("la").value="";$("ln").value="";add(t.dataset.quick)}
  else if(t.dataset.del)del(t.dataset.del);
