@@ -799,7 +799,7 @@ function render(){
  $("bcount").textContent=won+" of "+B.length;
  {const first=(prof.name||"Traveler").split(" ")[0],today=S.days.has(dk(Date.now())),wk=["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"],nw=n=>n<13?wk[n]:String(n);
   const line=!prof.onboarded?"Welcome, traveler. The quill is waiting whenever you are.":today?(S.cur>=3?`${first}! ${S.cur} days running. The bards have started writing songs about you.`:`Good work today, ${first}. Rest well; the road's still there tomorrow.`):rel?`${first}! ${nw(rel)} work${rel===1?"":"s"} bear${rel===1?"s":""} your name now. When you first walked in, you carried nothing but a quill and a head full of stories. One quest today?`:`The fire's warm, ${first}, but your quill is dry today. Pick a quest from the board?`;
-  $("eldrin").innerHTML=`<div class="eld"><span>${clsIc("Maker")}</span><div><small>Eldrin Quillkeeper · The Gilded Quill</small><p>“${esc(line)}”</p></div>${prof.onboarded?"":`<button class="btn gold sm" id="eldGo">Visit the tavern</button>`}</div>`;}
+  $("eldrin").innerHTML=`<div class="eld"><span>${clsIc("Maker")}</span><div><small>Permythian · The Gilded Quill</small><p>“${esc(line)}”</p></div>${prof.onboarded?"":`<button class="btn gold sm" id="eldGo">Visit the tavern</button>`}</div>`;}
  SH={L,cls:(prof.classes||[]).length?prof.classes.join(" / "):top?top.cls:"Rookie",won,rel,cur:S.cur,pct,total:S.total,hi,ranks};
  $("badges").innerHTML=B.map(([n,on,g])=>`<div class="bdg${on?"":" off"}"><svg viewBox="0 0 66 72" aria-hidden="true">${on?`<path d="M33 2l29 16.5v35L33 70 4 53.5v-35z" fill="#ff6a00"/><path d="M33 2l29 16.5v35L33 70z" fill="#ff9a1f"/><path d="M33 11l21 12v26L33 61 12 49V23z" fill="#9d2cf0"/><path d="M33 11l21 12v26L33 61z" fill="#5e1292"/>`:`<path d="M33 2l29 16.5v35L33 70 4 53.5v-35z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity=".6"/>`}<text x="33" y="${g.length>1?43:44}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="${g.length>1?19:23}" fill="${on?"#fff":"currentColor"}">${g}</text></svg>${n}</div>`).join("");
 
@@ -880,7 +880,7 @@ function closeEdit(){$("edScrim").classList.remove("on")}
 let W=null,wizShown=false;
 const WSTEPS=[
  {st:"The Gilded Quill · Character Tavern",t:"Welcome, traveler",s:"Every legend begins with a name. Every adventure begins with a choice.",e:"Before the world discovers who you are, perhaps you should decide who you wish to become.",welcome:1,
-  h:()=>`<div class="tvn"><p>In the world of Levelus, inside the walls of LevelUP Keep, a fire crackles. Musicians play in the corner. The tavern keeper slides an enchanted book across the counter.</p><div class="ekeep"><span>${clsIc("Maker")}</span><div><b>Eldrin Quillkeeper</b><small>Tavern keeper · your guide and mentor</small></div></div><ol class="stations">${["The Book of Origins","The Hall of Callings","The Skill Forge","The Cartographer's Table","The Quest Board","The Trophy Case","The Gilded Quill"].map((n,i)=>`<li><b>${i+1}</b>${n}</li>`).join("")}</ol><p class="note">Seven stations, a few minutes. Everything stays editable from your sheet.</p></div>`,
+  h:()=>`<div class="tvn"><p>In the world of Levelus, inside the walls of LevelUP Keep, a fire crackles. Musicians play in the corner. The tavern keeper slides an enchanted book across the counter.</p><div class="ekeep"><span>${clsIc("Maker")}</span><div><b>Permythian</b><small>Tavern keeper · your guide and mentor</small></div></div><ol class="stations">${["The Book of Origins","The Hall of Callings","The Skill Forge","The Cartographer's Table","The Quest Board","The Trophy Case","The Gilded Quill"].map((n,i)=>`<li><b>${i+1}</b>${n}</li>`).join("")}</ol><p class="note">Seven stations, a few minutes. Everything stays editable from your sheet.</p></div>`,
   c:()=>{}},
  {st:"Station 1 · The Book of Origins",t:"Write your origin",s:"Choose a name, your handle and the line that opens your story.",e:"Every hero's book starts blank. What name shall I write on the first page?",
   h:d=>`<label for="w-n">Name</label><input id="w-n" value="${esc(d.name)}" autocomplete="name"><label for="w-h">Handle</label><input id="w-h" value="${esc(d.handle)}" placeholder="@yourname"><label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller">`,
@@ -905,7 +905,7 @@ const WSTEPS=[
   c:()=>{}}];
 function openWiz(){W={i:0,d:structuredClone(prof),claims:[]};$("wiz").classList.add("on");drawWiz()}
 function drawWiz(){
- const st=WSTEPS[W.i];$("wt").textContent=st.t;$("wsub").textContent=st.s;$("wst").textContent=st.st;$("weld").innerHTML=`<b>Eldrin</b>“${esc(st.e)}”`;$("wiz").classList.toggle("first",!!st.welcome);
+ const st=WSTEPS[W.i];$("wt").textContent=st.t;$("wsub").textContent=st.s;$("wst").textContent=st.st;$("weld").innerHTML=`<b>Permythian</b>“${esc(st.e)}”`;$("wiz").classList.toggle("first",!!st.welcome);
  $("wsteps").innerHTML=WSTEPS.map((_,i)=>`<i class="${i<=W.i?"on":""}"></i>`).join("");
  $("wbody").innerHTML=st.h(W.d);$("wBack").style.visibility=W.i?"visible":"hidden";
  $("wNext").textContent=W.i===WSTEPS.length-1?"Sign and begin":W.i===0?"Enter the tavern":"Next";$("wiz").scrollTop=0;
@@ -1170,7 +1170,7 @@ function chronicle(S,L){
  if(prof.onboarded)R.push({id:"signing",ts:prof.signedAt||(log[0]&&log[0].ts)||Date.now(),t:"The Signing",tag:"Origin",
   s:`On a night the fire burned low, ${nm} walked into the Gilded Quill and signed the guestbook${cl?` as a ${cl}`:""}. ${prof.origin?`The first page reads: “${prof.origin}.” `:""}${prof.home?`They named ${prof.home}${homeR?` on the ${homeR}`:""} as home.`:""}`});
  const rel=log.filter(e=>e.a==="release");
- if(rel[0]){const w=title(rel[0]);R.push({id:"first-launch",ts:rel[0].ts,t:"The First Launch",tag:"Launch",s:`${w?`${first} carried ${w} to market`:`${first} launched a first market-ready work`}. The Keep marked the day in gold, and Eldrin poured a round for the whole tavern.`})}
+ if(rel[0]){const w=title(rel[0]);R.push({id:"first-launch",ts:rel[0].ts,t:"The First Launch",tag:"Launch",s:`${w?`${first} carried ${w} to market`:`${first} launched a first market-ready work`}. The Keep marked the day in gold, and Permythian poured a round for the whole tavern.`})}
  if(rel[4]){const w=title(rel[4]);R.push({id:"market-ready",ts:rel[4].ts,t:"Five Works Bear the Name",tag:"Market Ready",s:`${w?`With ${w}, `:""}${first} reached five market-ready works and earned the Market Ready badge. Few who sign the guestbook make it this far.`})}
  if(rel[9])R.push({id:"prolific",ts:rel[9].ts,t:"The Prolific",tag:"Prolific",s:`Ten works. The shelves of the Library Highlands now carry a row in ${first}'s name.`});
  const paid=log.find(e=>e.a==="sale"||e.a==="tip"||e.a==="livesale");
