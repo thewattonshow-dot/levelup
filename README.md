@@ -1,4 +1,4 @@
-# LevelUP Creator Studio
+# Levelus
 
 Your creator career as a character sheet. Level up by launching.
 
