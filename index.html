@@ -81,7 +81,7 @@ button{cursor:pointer}
   </div>
   <div class="hero">
    <div class="ring"><svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="52" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="10"/><circle id="arc" cx="59" cy="59" r="52" fill="none" stroke="#ff9a1f" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1s"/></svg><div class="ava" id="ava">GW</div><div class="lvb">LV <span id="lvl">1</span></div></div>
-   <div class="who"><h1 id="nm">Gregory Watton</h1><div class="cls" id="cls"></div><div class="hd" id="hdl"></div><div class="org" id="org"></div><button class="hedit" data-edit="identity">Edit character</button></div>
+   <div class="who"><h1 id="nm">Gregory Watton</h1><div class="ttl" id="ttl"></div><div class="cls" id="cls"></div><div class="hd" id="hdl"></div><div class="org" id="org"></div><button class="hedit" data-edit="identity">Edit character</button></div>
   </div>
   <div class="xp"><div class="xpbar"><i id="xpfill"></i></div><div class="xprow"><span><b id="xpnow">0</b> / <span id="xpnext">100</span> XP</span><span id="xpto">100 XP to Level 2</span></div></div>
   <div class="chips" id="chips"></div>
@@ -378,7 +378,9 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .mile small{display:block;color:var(--mut);font-size:13px}
 </style>
  <section class="view" id="v-quests">
-  <h2 style="margin-top:0">Weekly quests <small id="wk"></small></h2>
+  <h2 style="margin-top:0">Story quests</h2>
+  <div id="story-q"></div>
+  <h2>Weekly quests <small id="wk"></small></h2>
   <div class="qs" id="quests"></div>
   <h2>90-day proof <small id="pday"></small></h2>
   <div class="proof" id="proof"></div>
@@ -681,6 +683,18 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .stw b{display:block;font:800 15px Rubik,sans-serif}
 .stw small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .stw p{margin:8px 0 0;font:italic 15px/1.45 Georgia,serif}
+.ttl{font:italic 600 15px Georgia,serif;color:#fdb913;margin:-2px 0 2px}
+.sq{padding:14px 16px;border-radius:18px;margin-bottom:10px;color:#f4ecfb;background:linear-gradient(160deg,#3a1656,#160620);box-shadow:inset 0 0 0 1px rgba(253,185,19,.35)}
+.sq.done{background:linear-gradient(160deg,#4a3a10,#1c1406)}
+.sqk{display:block;font-size:11.5px;opacity:.8;letter-spacing:.02em}
+.sq h3{font:900 19px Rubik,sans-serif;margin:4px 0 6px}
+.sqi{font:italic 15px/1.45 Georgia,serif;margin:0 0 10px;opacity:.95}
+.sqs{margin:0 0 10px;padding-left:22px;font-size:14px;line-height:1.7}
+.sqs label{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.4 Inter,sans-serif;margin:0 0 6px;color:inherit}
+.sqs input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:#fdb913}
+.sqr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.sqr b{color:#fdb913}
+.sqr .btn[disabled]{opacity:.45}
 .shint{margin:0 0 10px;color:var(--mut);font-size:13.5px}
 .shd{padding:12px 14px;border-radius:16px;margin-bottom:8px;color:#efe6f7;background:linear-gradient(160deg,#241433,#0d0614);box-shadow:inset 0 0 0 1px rgba(160,120,200,.25)}
 .shd.won{background:linear-gradient(160deg,#4a3a10,#1c1406);box-shadow:inset 0 0 0 1px rgba(255,178,63,.5)}
@@ -764,14 +778,18 @@ const ACTS=[
  {id:"fans",s:"charisma",x:25,l:"Fans engaged",d:"comments, shares"},
  {id:"return",s:"charisma",x:30,l:"A fan came back"},
  {id:"draft",s:"craft",x:60,l:"Completed a draft",d:"chapter, song, video"},
- {id:"release",s:"craft",x:150,l:"Launched a market-ready work",d:"book, song, film, product"},
+ {id:"release",s:"craft",x:150,l:"Launched a market-ready work",d:"book, song, film, product · one reward per work"},
  {id:"thank",s:"community",x:15,l:"Thanked a fan by name"},
  {id:"collab",s:"community",x:40,l:"Collab or helped a creator"},
  {id:"tip",s:"commerce",x:50,l:"Got a tip",m:1},
  {id:"sale",s:"commerce",x:80,l:"Made a sale",m:1},
  {id:"livesale",s:"commerce",x:100,l:"Sold while live",m:1},
- {id:"deal",s:"commerce",x:200,l:"Landed a brand deal",d:"conquer a realm's dragon",m:1}];
+ {id:"deal",s:"commerce",x:200,l:"Landed a brand deal",d:"conquer a realm's dragon",m:1},
+ {id:"quest",s:"craft",x:250,l:"Completed a story quest",hide:1}];
 const AC=Object.fromEntries(ACTS.map(a=>[a.id,a]));
+const RANKS=[[1,"Wanderer"],[6,"Initiate"],[11,"Apprentice"],[21,"Adventurer"],[31,"Artisan"],[41,"Expert"],[51,"Master"],[61,"Champion"],[71,"Legendary"],[81,"Mythic"],[91,"Ascendant"],[100,"Realm Shaper"]];
+const rankOf=L=>RANKS.filter(r=>L>=r[0]).pop()[1];
+const STORYQ=[{id:"unfinished-song",t:"The Unfinished Song",giver:"Permythian",cls:"Bard",diff:"Intermediate",dur:"Seven days",intro:"Somewhere within your inventory lies a melody abandoned before its final note. Return to it. Discover what it was trying to become.",steps:["Retrieve an unfinished song from your inventory","Complete the remaining lyrics","Record a demonstration","Share the recording privately or publicly","Reflect on what you accomplished"],xp:250,title:"Keeper of Forgotten Melodies"}];
 const QUESTS=[
  {l:"Go live twice",a:["live","livesale"],n:2,x:150,s:"consistency"},
  {l:"Complete one chapter or song draft",a:["draft"],n:1,x:200,s:"craft"},
@@ -810,9 +828,13 @@ const CLASSES=[
  ["Herald","Influencers and social media personalities","M3 10v4h4l8 4V6L7 10zM18 9a4 4 0 0 1 0 6"],
  ["Merchant","Entrepreneurs and product creators","M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"],
  ["Sage","Educators, researchers and thought leaders","M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"],
- ["Performer","Actors, comedians and livestreamers","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],
- ["Architect","Developers, designers and world builders","M12 3L5 21M12 3l7 18M7.5 15h9M12 3v3"],
- ["Diplomat","Community builders and collaborators","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c3 0 8 1 8 5"]];
+ ["Performer","Actors, cosplayers and livestreamers","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],
+ ["Architect","Designers and world builders","M12 3L5 21M12 3l7 18M7.5 15h9M12 3v3"],
+ ["Diplomat","Community builders and collaborators","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m0-5c3 0 8 1 8 5"],
+ ["Artificer","Developers, engineers and inventors","M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"],
+ ["Alchemist","Remixers and experimental creators","M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"],
+ ["Summoner","Producers, casting directors and recruiters","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.8-3.1 1.8.7-3.5-2.6-2.4 3.5-.4z"],
+ ["Jester","Comedians, entertainers and meme makers","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"]];
 const IDENTS=[
  ["Adventurer","Explorer","Explore and discover","Discovery and exploration","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3.5 5.5-2 5-5 2 2-5z"],
  ["Creator","Creator","Create and launch your work","Completed, market-ready work","M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"],
@@ -874,7 +896,7 @@ function compute(){
  const log=allLog(),logDays=new Set(log.map(e=>dk(e.ts))),rest=new Set(prof.rest||[]),days=new Set([...logDays,...rest]),memo={};
  const streakAt=k=>{if(memo[k]!=null)return memo[k];let d=fromKey(k),n=0;while(days.has(dk(d))){n++;d.setDate(d.getDate()-1)}return memo[k]=n};
  const st=Object.fromEntries(STATS.map(s=>[s.k,0])),gain={},cnt={},dayXP={};let total=0,cash=0,fans=0;
- for(const e of log){const a=AC[e.a],k=dk(e.ts),m=mult(streakAt(k)),g=Math.round(a.x*m);gain[e.id]={g,m};st[a.s]+=g;total+=g;dayXP[k]=(dayXP[k]||0)+g;cnt[e.a]=(cnt[e.a]||0)+1;if(a.m){fans++;cash+=Number(e.amt)||0}}
+ const seenWork=new Set();for(const e of log){const a=AC[e.a],k=dk(e.ts),m=mult(streakAt(k)),wk=(e.a==="release"||e.a==="quest")&&(e.note||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),dup=!!wk&&seenWork.has(e.a+":"+wk);if(wk)seenWork.add(e.a+":"+wk);const g=dup?0:Math.round(a.x*m);gain[e.id]={g,m,dup};st[a.s]+=g;total+=g;dayXP[k]=(dayXP[k]||0)+g;cnt[e.a]=(cnt[e.a]||0)+1;if(a.m){fans++;cash+=Number(e.amt)||0}}
  const weeks={};for(const e of log){const w=dk(monday(e.ts));(weeks[w]=weeks[w]||[]).push(e.a)}
  let fullWeek=false;
  for(const w in weeks){let all=true;for(const q of QUESTS){const c=weeks[w].filter(a=>q.a.includes(a)).length;if(c>=q.n){st[q.s]+=q.x;total+=q.x}else all=false}if(all)fullWeek=true}
@@ -891,7 +913,7 @@ function render(){
  $("nm").textContent=prof.name||"Creator";
  $("ava").textContent=initials(prof.name);
  $("hdl").textContent=(prof.crafts||[]).join(" · ")||prof.handle||"";
- $("org").textContent=prof.origin||"";
+ $("org").textContent=prof.origin||"";$("ttl").textContent=prof.title||"";$("ttl").style.display=prof.title?"":"none";
  const top=S.total?STATS.reduce((a,b)=>S.st[b.k]>S.st[a.k]?b:a):null;
  const cl=(prof.classes||[]).filter(n=>CLASSES.some(c=>c[0]===n));
  $("cls").innerHTML=cl.length?`<i style="color:var(--co)">${clsIc(cl[0])}</i>${esc(cl.join(" · "))}`:top?`<i style="color:${top.c}">${icon(top.k)}</i>${top.cls} class`:`<i style="color:var(--co)">${icon("craft")}</i>Rookie`;
@@ -901,7 +923,7 @@ function render(){
  $("xpnow").textContent=fmt(S.total);$("xpnext").textContent=fmt(hi);
  $("xpto").textContent=fmt(hi-S.total)+" XP to Level "+(L+1);
  const m=mult(S.cur);
- $("chips").innerHTML=(S.cur?`<span class="chip${m>1?" g":""}">${S.cur}-day streak${m>1?" · ×"+m+" XP":""}</span>`:`<span class="chip">Start a streak today</span>`)+(S.fans?`<span class="chip">${S.fans} paying fan${S.fans>1?"s":""}</span>`:"")+(S.cash?`<span class="chip">${money(S.cash)} earned</span>`:"");
+ $("chips").innerHTML=`<span class="chip g">${rankOf(L)}</span>`+(S.cur?`<span class="chip${m>1?" g":""}">${S.cur}-day streak${m>1?" · ×"+m+" XP":""}</span>`:`<span class="chip">Start a streak today</span>`)+(S.fans?`<span class="chip">${S.fans} paying fan${S.fans>1?"s":""}</span>`:"")+(S.cash?`<span class="chip">${money(S.cash)} earned</span>`:"");
  if(lastLevel!=null&&L>lastLevel){toast("LEVEL UP! Level "+L,true);$("band").classList.remove("flash");void $("band").offsetWidth;$("band").classList.add("flash");setTimeout(()=>openShare(true),1400)}
  lastLevel=L;
  const rel=S.cnt.release||0,dr=S.cnt.draft||0,goal=rel<5?5:rel<10?10:Math.ceil((rel+1)/10)*10;
@@ -933,7 +955,7 @@ function render(){
  const ws=monday(Date.now()),we=new Date(ws);we.setDate(we.getDate()+6);
  const f=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
  $("wk").textContent=f(ws)+" to "+f(we);
- $("quests").innerHTML=QUESTS.map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
+ renderStory();$("quests").innerHTML=QUESTS.map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
 
  const lives=(S.cnt.live||0)+(S.cnt.livesale||0);
  const day=S.first?Math.min(90,Math.floor((Date.now()-S.first)/864e5)+1):0;
@@ -981,7 +1003,7 @@ let edSec=null;
 function openEdit(sec){
  if(sec==="inv"){location.hash="#store";setTimeout(()=>{editForm();$("edit").style.display="block";$("edit").scrollIntoView({behavior:"smooth"})},60);return}
  edSec=sec;const p=prof;let h="";
- if(sec==="identity"){$("edt").textContent="Edit character";h=`<label for="ei-n">Name</label><input id="ei-n" value="${esc(p.name)}"><label for="ei-h">Handle</label><input id="ei-h" value="${esc(p.handle)}"><label for="ei-o">Origin, in one line</label><input id="ei-o" value="${esc(p.origin)}" placeholder="e.g. Veteran turned storyteller"><label>Paths (up to three, your first is your main path)</label>${chk("data-eid",IDENTS.map(c=>c[0]),idsOf(p))}<label>Class (up to three, your first is your main class)</label>${chk("data-ecls",CLASSES.map(c=>c[0]),p.classes)}<label>Crafts: what you create</label>${chk("data-ecraft",CRAFTS,p.crafts)}<label for="ei-home">Home domain</label><select class="fsel" id="ei-home">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),p.home)}</optgroup>`).join("")}</select>`}
+ if(sec==="identity"){$("edt").textContent="Edit character";h=`<label for="ei-n">Name</label><input id="ei-n" value="${esc(p.name)}"><label for="ei-h">Handle</label><input id="ei-h" value="${esc(p.handle)}"><label for="ei-o">Origin, in one line</label><input id="ei-o" value="${esc(p.origin)}" placeholder="e.g. Veteran turned storyteller"><label for="ei-t">Title</label><input id="ei-t" maxlength="40" value="${esc(p.title||"")}" placeholder="e.g. The Wingmaker"><label>Paths (up to three, your first is your main path)</label>${chk("data-eid",IDENTS.map(c=>c[0]),idsOf(p))}<label>Class (up to three, your first is your main class)</label>${chk("data-ecls",CLASSES.map(c=>c[0]),p.classes)}<label>Crafts: what you create</label>${chk("data-ecraft",CRAFTS,p.crafts)}<label for="ei-home">Home domain</label><select class="fsel" id="ei-home">${REGIONS.map(R=>`<optgroup label="${esc(R.n)}">${opts(REALM.filter(r=>r[3]===R.id).map(r=>r[0]),p.home)}</optgroup>`).join("")}</select>`}
  if(sec==="skills"){$("edt").textContent="Edit skills";h=`<p class="sub" style="margin-top:8px">Mark the skills you're proficient in. The rest you earn through quests.</p>${chk("data-eskill",SKILLS,p.skills)}`}
  if(sec==="realm"){$("edt").textContent="Edit realm map";h=`<p class="sub" style="margin-top:8px">Mark the domains you're active on. They light up on your map; verified connections come with platform integrations.</p>${grpChk("data-erealm",p.realm)}`}
  if(sec==="party"){$("edt").textContent="Edit party and allies";h=`<label for="ep-g">Guild</label><select class="fsel" id="ep-g">${opts(GUILDS,p.guild)}</select><label for="ep-t">Tribe</label><input id="ep-t" value="${esc(p.tribe)}"><label for="ep-m">Mentor</label><input id="ep-m" value="${esc(p.mentor)}"><label for="ep-c">Collaborators</label><input id="ep-c" value="${esc(p.collab)}" placeholder="Names, comma separated"><label for="ep-b">Brand allies</label><input id="ep-b" value="${esc(p.brands)}" placeholder="Brands you've partnered with">`}
@@ -991,7 +1013,7 @@ function openEdit(sec){
 }
 function saveEdit(){
  const v=id=>$(id).value.trim();let c={};
- if(edSec==="identity")c={name:v("ei-n")||"Creator",handle:v("ei-h"),origin:v("ei-o"),crafts:got("data-ecraft"),idents:(()=>{const g=got("data-eid"),old=idsOf(prof).filter(x=>g.includes(x)),r=[...old,...g.filter(x=>!old.includes(x))].slice(0,3);return r.length?r:["Creator"]})(),classes:(()=>{const g=got("data-ecls"),old=(prof.classes||[]).filter(x=>g.includes(x));return [...old,...g.filter(x=>!old.includes(x))].slice(0,3)})(),home:$("ei-home").value};
+ if(edSec==="identity")c={name:v("ei-n")||"Creator",handle:v("ei-h"),origin:v("ei-o"),title:v("ei-t").slice(0,40),crafts:got("data-ecraft"),idents:(()=>{const g=got("data-eid"),old=idsOf(prof).filter(x=>g.includes(x)),r=[...old,...g.filter(x=>!old.includes(x))].slice(0,3);return r.length?r:["Creator"]})(),classes:(()=>{const g=got("data-ecls"),old=(prof.classes||[]).filter(x=>g.includes(x));return [...old,...g.filter(x=>!old.includes(x))].slice(0,3)})(),home:$("ei-home").value};
  if(edSec==="skills")c={skills:got("data-eskill")};
  if(edSec==="realm")c={realm:got("data-erealm")};
  if(edSec==="party")c={guild:$("ep-g").value,tribe:v("ep-t"),mentor:v("ep-m"),collab:v("ep-c"),brands:v("ep-b")};
@@ -1006,12 +1028,12 @@ const WSTEPS=[
   h:()=>`<div class="tvn"><div class="pspeech"><p>Somewhere within you exists a world that has yet to be born. Characters who have yet to draw their first breath. Adventures waiting for someone courageous enough to imagine them.</p><p>Here, your imagination is the beginning of all things.</p><p>I am Permythian, Dungeon Master of Levelus Keep. I have been here since before there was a here.</p><p>And now that you have arrived, there is much to be done. Welcome, Creator, to the seven realms of Levelus.</p><p class="ask">Shall we begin?</p></div><div class="ekeep"><span class="pav"><img src="permythian.jpg" alt=""></span><div><b>Permythian</b><small>The Eternal Oracle · Dungeon Master of Levelus Keep</small></div></div><p class="note">Permythian is Levelus's AI guide. He stays in character, and he will always tell you the truth.</p></div>`,
   c:()=>{}},
  {stn:1,st:"The Book of Origins",t:"Write your origin",s:"Choose a name, your handle and the line that opens your story.",e:"Every story I keep begins with a name. Tell me yours, and I shall write it on the first page.",
-  h:d=>`<label for="w-n">Name</label><input id="w-n" value="${esc(d.name)}" autocomplete="name"><label for="w-h">Handle</label><input id="w-h" value="${esc(d.handle)}" placeholder="@yourname"><label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller">`,
-  c:d=>{d.name=$("w-n").value.trim()||"Creator";d.handle=$("w-h").value.trim();d.origin=$("w-o").value.trim()}},
+  h:d=>`<label for="w-n">Name</label><input id="w-n" value="${esc(d.name)}" autocomplete="name"><label for="w-h">Handle</label><input id="w-h" value="${esc(d.handle)}" placeholder="@yourname"><label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller"><label for="w-t">Your title (optional)</label><input id="w-t" maxlength="40" value="${esc(d.title||"")}" placeholder="e.g. The Wingmaker">`,
+  c:d=>{d.name=$("w-n").value.trim()||"Creator";d.handle=$("w-h").value.trim();d.origin=$("w-o").value.trim();d.title=$("w-t").value.trim().slice(0,40)}},
  {stn:1,st:"The Crossroads",t:"Choose your path",s:"Pick up to three. Your first is your main path, and you can change them any time.",e:"Every soul has a story. Tell me which road you walk today.",
   h:d=>`<div class="pspeech"><p>Some come to create. Some come to discover. Some come to teach, while others come to learn. Some seek fortune. Others seek friendship. And some have yet to discover what it is they seek.</p><p>Whatever has brought you here, know this. There are no insignificant characters in Levelus. Every soul has a story. Every choice writes a chapter. Every journey has the potential to become a legend.</p><p class="ask">Now tell me, traveler… who will you become?</p></div><div class="clsg" id="idg">${IDENTS.map(([n,r,a])=>{const k=idsOf(d).indexOf(n),on=(d.idents||[]).length?k>=0:n==="Creator";return `<button type="button" class="clsc${on?" on":""}" data-wid="${n}" aria-pressed="${on}"><span class="ci">${idIc(n)}</span><b>${n}</b><small>${a}</small><em>${on?(k>0?k+1:"Main"):""}</em></button>`}).join("")}</div><label for="w-g" style="margin-top:16px">Your guild</label><select class="fsel" id="w-g">${opts(GUILDS,GUILDS.includes(d.guild)?d.guild:PGUILD[idsOf(d)[0]])}</select>`,
   c:d=>{if(!(d.idents||[]).length)d.idents=["Creator"];d.guild=$("w-g").value}},
- {cr:1,stn:1,st:"The Hall of Callings",t:"Choose your class",s:"Pick up to three. Your first pick is your main class; more makes you multiclass.",e:"Ten callings hang upon these walls. The greatest legends rarely answer only one.",
+ {cr:1,stn:1,st:"The Hall of Callings",t:"Choose your class",s:"Pick up to three. Your first pick is your main class; more makes you multiclass.",e:"Fourteen callings hang upon these walls. The greatest legends rarely answer only one.",
   h:d=>`<div class="clsg" id="clsg">${CLASSES.map(([n,ds])=>{const k=(d.classes||[]).indexOf(n);return `<button type="button" class="clsc${k>=0?" on":""}" data-wcls="${n}" aria-pressed="${k>=0}"><span class="ci">${clsIc(n)}</span><b>${n}</b><small>${ds}</small><em>${k>=0?(k?k+1:"Main"):""}</em></button>`}).join("")}</div>`,
   c:()=>{}},
  {cr:1,stn:1,st:"The Skill Forge",t:"Forge your specialties",s:"Your crafts are what you make. Your skills are what you're already good at.",e:"The forge only works with honest metal. Pick the skills you truly have; the rest you'll earn on quests.",
@@ -1030,7 +1052,7 @@ const WSTEPS=[
   h:d=>`<div class="clsg" id="cmpg">${COMPANIONS.map(([n,sy,ds,em])=>`<button type="button" class="clsc${d.companion===n?" on":""}" data-wcomp="${n}" aria-pressed="${d.companion===n}"><span class="ci cem">${em}</span><b>${n}</b><small>${sy}: ${ds.charAt(0).toLowerCase()+ds.slice(1)}</small><em>${d.companion===n?"Chosen":""}</em></button>`).join("")}</div><label for="w-cn" style="margin-top:16px">Its name (optional)</label><input id="w-cn" maxlength="24" value="${esc(d.compName||"")}" placeholder="e.g. Ember"><p class="sub" style="margin-top:8px">Your companion never gets sick, sad or lost when you need time away. It only waits for you.</p>`,
   c:d=>{d.compName=$("w-cn").value.trim().slice(0,24)}},
  {stn:1,st:"The Gilded Quill",t:"Sign the guestbook",s:"Sign your name and your adventure begins.",e:"Every legend I have ever known signed this book. Now it is your turn.",
-  h:d=>`<div class="pspeech" style="margin-bottom:14px"><p>Of all the worlds I have witnessed, one truth has remained unchanged. Every legend was once an unknown traveler. Every masterpiece was once an unfinished thought.</p><p class="ask">And now, dear traveler, the quill is yours. What shall we write together?</p></div><div class="gbook"><small>A page from the guestbook</small><b>${esc(d.name)}</b><i>“${esc(d.origin||"A new traveler")}”</i><dl><dt>Path</dt><dd>${esc(idsOf(d).join(" / "))}</dd>${d.companion?`<dt>Companion</dt><dd>${esc(d.compName?d.compName+" the "+d.companion:"The "+d.companion)}</dd>`:""}${isCreator(d)?`<dt>Class</dt><dd>${esc((d.classes||[]).join(" / ")||"Not chosen")}</dd><dt>Crafts</dt><dd>${esc((d.crafts||[]).join(" · ")||"None picked")}</dd>`:""}<dt>Home</dt><dd>${esc(d.home||"None")}${(()=>{const r=REALM.find(x=>x[0]===d.home),R=r&&REGIONS.find(x=>x.id===r[3]);return R?", on the "+esc(R.n):""})()}</dd><dt>Guild</dt><dd>${esc(d.guild||"None")}</dd>${isCreator(d)?`<dt>Skills</dt><dd>${esc((d.skills||[]).join(", ")||"None yet")}</dd><dt>Trophies</dt><dd>${(W.claims||[]).length} claimed · +${(W.claims||[]).length*150} XP</dd>`:""}</dl><label for="w-sig">Sign here</label><input id="w-sig" class="sig" value="${esc(d.name)}" autocomplete="off"></div>`,
+  h:d=>`<div class="pspeech" style="margin-bottom:14px"><p>Of all the worlds I have witnessed, one truth has remained unchanged. Every legend was once an unknown traveler. Every masterpiece was once an unfinished thought.</p><p class="ask">And now, dear traveler, the quill is yours. What shall we write together?</p></div><div class="gbook"><small>A page from the guestbook</small><b>${esc(d.name)}</b><i>“${esc(d.origin||"A new traveler")}”</i><dl>${d.title?`<dt>Title</dt><dd>${esc(d.title)}</dd>`:""}<dt>Path</dt><dd>${esc(idsOf(d).join(" / "))}</dd>${d.companion?`<dt>Companion</dt><dd>${esc(d.compName?d.compName+" the "+d.companion:"The "+d.companion)}</dd>`:""}${isCreator(d)?`<dt>Class</dt><dd>${esc((d.classes||[]).join(" / ")||"Not chosen")}</dd><dt>Crafts</dt><dd>${esc((d.crafts||[]).join(" · ")||"None picked")}</dd>`:""}<dt>Home</dt><dd>${esc(d.home||"None")}${(()=>{const r=REALM.find(x=>x[0]===d.home),R=r&&REGIONS.find(x=>x.id===r[3]);return R?", on the "+esc(R.n):""})()}</dd><dt>Guild</dt><dd>${esc(d.guild||"None")}</dd>${isCreator(d)?`<dt>Skills</dt><dd>${esc((d.skills||[]).join(", ")||"None yet")}</dd><dt>Trophies</dt><dd>${(W.claims||[]).length} claimed · +${(W.claims||[]).length*150} XP</dd>`:""}</dl><label for="w-sig">Sign here</label><input id="w-sig" class="sig" value="${esc(d.name)}" autocomplete="off"></div>`,
   c:()=>{}}];
 function openWiz(){W={i:0,d:structuredClone(prof),claims:[]};$("wiz").classList.add("on");drawWiz()}
 function drawWiz(){
@@ -1159,7 +1181,7 @@ let tt;
 function toast(msg,up){const t=$("toast");t.textContent=msg;t.className="toast on"+(up?" up":"");clearTimeout(tt);tt=setTimeout(()=>t.className="toast"+(up?" up":""),up?2800:1900)}
 function openLog(){$("ld").value=dk(Date.now());$("ld").max=dk(Date.now());$("la").value="";$("ln").value="";$("scrim").classList.add("on");setTimeout(()=>$("close").focus(),50)}
 function closeLog(){$("scrim").classList.remove("on")}
-$("acts").innerHTML=STATS.map(s=>`<div class="grp"><h4><span class="mi" style="${tint(s.c)}">${icon(s.k)}</span>${s.n}</h4><div class="acts">${ACTS.filter(a=>a.s===s.k).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`).join("");
+$("acts").innerHTML=STATS.map(s=>`<div class="grp"><h4><span class="mi" style="${tint(s.c)}">${icon(s.k)}</span>${s.n}</h4><div class="acts">${ACTS.filter(a=>a.s===s.k&&!a.hide).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`).join("");
 
 
 const GPLAT=["TikTok","YouTube","Instagram","Facebook","Twitch","X","Snapchat","Threads","Bluesky","LinkedIn","Reddit","Pinterest","Kick","Vimeo","Spotify","SoundCloud","Substack","Patreon"];
@@ -1340,12 +1362,18 @@ function chronicle(S,L){
  const regs=REGIONS.filter(G=>REALM.some(r=>r[3]===G.id&&((prof.realm||[]).includes(r[0])||prof.home===r[0])));
  if(regs.length>=3)R.push({id:"explorer",ts:Date.now(),t:"Walker of Realms",tag:"Explorer",s:`${first} has traveled ${regs.length} of the seven realms: ${regs.map(G=>G.n).join(", ")}.`});
  for(const [rid,ts] of Object.entries(prof.crowns||{})){const k=kingdoms().find(x=>x.R.id===rid);if(k)R.push({id:"crown-"+rid,ts,t:"The Crowning of "+k.R.n,tag:"Kingdom",s:`${kName(k.R)}, ${first}'s kingdom on the ${k.R.n}, grew past ten thousand subjects and became a City. Permythian set a crown on the map where the fog used to be.`})}
+ for(const Q of STORYQ){const st=(prof.sq||{})[Q.id];if(st&&st.done)R.push({id:"sq-"+Q.id,ts:st.done,t:Q.t,tag:"Story quest",s:`Permythian set ${first} a quest: return to a melody abandoned before its final note. ${first} took it up, wrote the rest, recorded it, and let it be heard. The realm remembers ${first} now as \u0001${Q.title}\u0002.`})}
  for(const k of (prof.kryptonite||[])){const x=shadowState(k);if(x&&x.at)R.push({id:"shadow-"+k,ts:x.at,t:"The Banishing of "+x.D[0],tag:"Shadow",s:`${x.D[0]}, ${x.D[1]}, had fed on ${first}'s ${k.toLowerCase()} for longer than anyone remembered. Then ${first} did what the Shadow said could not be done: ${x.D[2].charAt(0).toLowerCase()+x.D[2].slice(1)}. The Shadow is gone, and the road ahead is clear.`})}
  for(const G of REGIONS){const d=dealsIn(G.id);if(d.length){const D=DRAGONS[G.id];R.push({id:"dragon-"+G.id,ts:d[0].ts,t:"The Fall of "+D[0],tag:"Brand deal",s:`For as long as anyone could remember, ${D[0]}, ${D[1]}, guarded the lair of the ${G.n}. Then ${first} walked in and came out with \u0001${d[0].note||"a brand deal"}\u0002. The dragon guards nothing now.${trialOf(G.id)&&trialOf(G.id).at?" Because "+first+" had already passed its trial, the realm granted "+first+" Dragon's Favor.":""}`})}}
  for(const G of REGIONS){const t=trialOf(G.id),D=DRAGONS[G.id];if(t&&t.at&&kingdoms().some(k=>k.R.id===G.id))R.push({id:"wake-"+G.id,ts:t.at,t:"The Waking of "+D[0],tag:"Trial",s:`${D[0]}, ${D[1]}, had slept for an age in the ${G.n}. Then ${first} passed its trial: ${t.t.charAt(0).toLowerCase()+t.t.slice(1)}. The dragon opened one eye, and the doors of its lair swung open.`})}
  for(const lv of [5,10,20])if(L>=lv)R.push({id:"lv"+lv,ts:Date.now(),t:lv===PUB_LV?"A Name Worth Telling":`Level ${lv}`,tag:"Level "+lv,s:lv===PUB_LV?`${first} reached Level ${lv}. From today Permythian publishes ${first}'s story in the Chronicles of Levelus, for every player in the world to read.`:`${first} reached Level ${lv}${cl?` as a ${cl}`:""}.`});
  return R.sort((a,b)=>b.ts-a.ts);
 }
+function renderStory(){
+ const sq=prof.sq||{};
+ $("story-q").innerHTML=STORYQ.map(Q=>{const st=sq[Q.id]||{},steps=st.steps||[],done=!!st.done,acc=!!st.acc,n=steps.filter(Boolean).length;return `<div class="sq${done?" done":""}"><small class="sqk">Quest giver: ${Q.giver} · ${Q.cls} · ${Q.diff} · ${Q.dur}</small><h3>${esc(Q.t)}</h3><p class="sqi">“${esc(Q.intro)}”</p>${acc?`<ol class="sqs">${Q.steps.map((t,i)=>`<li><label><input type="checkbox" data-sqs="${Q.id}:${i}" ${steps[i]?"checked":""} ${done?"disabled":""}> ${esc(t)}</label></li>`).join("")}</ol>`:""}<div class="sqr"><span>+${Q.xp} XP · Title: ${esc(Q.title)}</span>${done?`<b>Complete · ${new Date(st.done).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b>`:acc?`<button class="btn gold sm" data-sqdone="${Q.id}" ${n<Q.steps.length?"disabled":""}>Complete quest</button>`:`<button class="btn gold sm" data-sqacc="${Q.id}">Accept quest</button>`}</div></div>`}).join("");
+}
+function sqSave(id,patch){prof={...prof,sq:{...(prof.sq||{}),[id]:{...((prof.sq||{})[id]||{}),...patch}}};saveProf()}
 function renderShadows(){
  const ks=(prof.kryptonite||[]).filter(k=>SHADOWS[k]);
  $("shadows").innerHTML=ks.length?`<p class="shint">The Shadows of the Unfinished feed on what slows you down. Face them on your own time: a rest day never feeds a Shadow.</p>${ks.map(k=>{const x=shadowState(k),D=x.D,won=!!x.at;return `<div class="shd${won?" won":""}"><div class="shh"><b>${esc(D[0])}</b><span>${won?"Banished":esc(D[1])}</span></div><small>Born of: ${esc(k.toLowerCase())}</small><p>${won?`Banished on ${new Date(x.at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}. Permythian wrote it into your Chronicle.`:`Quest: ${esc(D[2])}.`}</p><div class="shb"><i style="width:${x.n/x.need*100}%"></i></div><small>${x.n} of ${x.need}</small></div>`}).join("")}`:`<p class="shint">No Shadows named yet. Edit and choose what slows you down, and each one becomes a Shadow you can banish.</p>`;
@@ -1402,6 +1430,8 @@ document.addEventListener("click",ev=>{
  else if(t.dataset.lleave)setLand(t.dataset.lleave,"leave");
  else if(t.dataset.lhome)setLand(t.dataset.lhome,"home");
  else if(t.dataset.lsub)setSubj(t.dataset.lsub);
+ else if(t.dataset.sqacc){sqSave(t.dataset.sqacc,{acc:Date.now(),steps:[]});toast("Quest accepted. Permythian will remember.")}
+ else if(t.dataset.sqdone){const id=t.dataset.sqdone,Q=STORYQ.find(q=>q.id===id);if((prof.sq||{})[id]?.done)return;sqSave(id,{done:Date.now()});prof={...prof,titles:[...new Set([...(prof.titles||[]),Q.title])]};saveProf();pending.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),a:"quest",ts:Date.now(),note:Q.t});cache();render();flush();toast(`Quest complete. You are now ${Q.title}.`,true)}
  else if(t.dataset.kcol!==undefined){document.querySelectorAll("[data-kcol]").forEach(b=>b.classList.toggle("on",b===t));const c=t.dataset.kcol,p=$("kPrev");if(p)p.style.background=c?`linear-gradient(160deg,${c},#160620)`:t.style.background}
  else if(t.dataset.ksave){const id=t.dataset.ksave,sel=document.querySelector("[data-kcol].on"),nm=$("kN").value.trim().slice(0,40);prof={...prof,kingdoms:{...(prof.kingdoms||{}),[id]:{name:nm,color:sel?sel.dataset.kcol:""}}};$("lxScrim").classList.remove("on");saveProf();toast(`${kName(REGIONS.find(R=>R.id===id))} flies its banner`)}
  else if(t.id==="gAdd"||t.id==="gAdd2")openPostForm();
@@ -1420,6 +1450,7 @@ $("lxScrim").addEventListener("click",e=>{if(e.target.id==="lxScrim")$("lxScrim"
 $("bset").addEventListener("change",()=>{if($("b-e"))bSave()});
 $("bset").addEventListener("input",e=>{if(e.target.id==="b-c")bSave()});
 document.addEventListener("change",e=>{if(e.target.id==="w-g"&&W)W.gTouched=true});
+addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.sqs){const [id,i]=t.dataset.sqs.split(":"),st=(prof.sq||{})[id]||{},steps=[...(st.steps||[])];steps[+i]=t.checked;sqSave(id,{steps})}});
 document.addEventListener("input",e=>{if(e.target.id==="kN"){const p=$("kPrevN");if(p)p.textContent=e.target.value.trim()||e.target.placeholder}});
 $("ovl").addEventListener("pointermove",ovWake);
 $("ovl").addEventListener("pointerdown",e=>{if(!e.target.closest("button,a"))ovWake()});
