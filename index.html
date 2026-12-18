@@ -428,7 +428,9 @@ textarea{min-height:76px;resize:vertical}
  </section>
 
  <section class="view" id="v-store">
-  <h2 style="margin-top:0">Your page <small>as fans see it</small></h2>
+  <h2 style="margin-top:0">Raise the Banner <small>crowdfunding</small></h2>
+  <div id="camp"></div>
+  <h2>Your page <small>as fans see it</small></h2>
   <div class="fan" id="fan"></div>
   <div class="row"><button class="btn alt" id="editBtn">Edit page and products</button></div>
   <form id="edit" class="feed" style="display:none;margin-top:14px;padding:4px 14px 16px"></form>
@@ -470,6 +472,32 @@ textarea{min-height:76px;resize:vertical}
 .gprod a,.gprod span.b{font:800 13px Rubik,sans-serif;border-radius:10px;padding:9px 12px;background:var(--gold);color:#2a0800;text-decoration:none}
 .gprod span.b{background:var(--line);color:var(--mut)}
 .fanG{margin-top:8px}
+.bnr{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin:10px 0 18px}
+.bnr .cbh{padding:18px 16px 16px;color:#fff;background:linear-gradient(160deg,#5b1fa8,#160620);position:relative}
+.bnr .cbh small{font:800 11px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdb913}
+.bnr .cbh h3{font:900 22px Georgia,serif;margin:4px 0 2px}
+.bnr .cbh p{opacity:.85;font-size:14px;margin:0}
+.bnr .cbd{padding:14px 16px 16px}
+.bnr .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.bnr .bar i{display:block;height:100%;background:linear-gradient(90deg,#fdb913,#ff7a00);border-radius:99px}
+.bnr .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.bnr .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px;text-align:center}
+.bnr .nums b{display:block;font:900 20px Rubik,sans-serif}
+.bnr .nums small{color:var(--mut);font-size:12px}
+.bnr .st{display:inline-block;font:800 12px Rubik,sans-serif;border-radius:99px;padding:5px 10px;margin:8px 0;background:var(--line);color:var(--ink)}
+.bnr .st.ok{background:#1f9d55;color:#fff}.bnr .st.bad{background:#c0392b;color:#fff}.bnr .st.g{background:var(--gold);color:#2a0800}
+.bnr .tier{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.bnr .tier .amt{font:900 16px Rubik,sans-serif;color:var(--co)}
+.bnr .tier small{color:var(--mut);display:block;font-size:13px}
+.bnr .tier em{display:block;font-style:normal;color:var(--mut);font-size:12px}
+.bnr .note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.bnr .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bnr label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.bnr input,.bnr select{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bnr .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bnr .pl{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px dashed var(--line)}
+.bnr .pl span{color:var(--mut)}
+.chip.bad{background:#c0392b;color:#fff}
 </style>
 <style>
 .stage{position:relative;overflow:hidden;border-radius:22px;padding:20px 16px;color:#fff;background:radial-gradient(120% 90% at 80% 0%,#ff2d55 0%,#7a1240 45%,#15070f 100%)}
@@ -786,6 +814,8 @@ const ACTS=[
  {id:"livesale",s:"commerce",x:100,l:"Sold while live",m:1},
  {id:"deal",s:"commerce",x:200,l:"Landed a brand deal",d:"conquer a realm's dragon",m:1},
  {id:"quest",s:"craft",x:250,l:"Completed a story quest",hide:1},
+ {id:"funded",s:"commerce",x:300,l:"Banner campaign funded",hide:1,cash:1},
+ {id:"delivered",s:"craft",x:250,l:"Banner campaign delivered",hide:1},
  {id:"discover",s:"community",x:10,l:"Discovered a new creator",ev:1},
  {id:"back",s:"commerce",x:40,l:"Backed a creator",d:"tip, subscription or purchase",ev:1},
  {id:"recommend",s:"charisma",x:20,l:"Recommended a work",d:"shared it with a note",ev:1},
@@ -793,7 +823,8 @@ const ACTS=[
  {id:"joinlive",s:"consistency",x:10,l:"Joined a live",ev:1},
  {id:"learn",s:"craft",x:30,l:"Learned something",d:"lesson, tutorial or course",ev:1},
  {id:"helped",s:"community",x:25,l:"Helped someone in a community",ev:1},
- {id:"event",s:"community",x:20,l:"Attended an event",d:"show, premiere or meetup",ev:1}];
+ {id:"event",s:"community",x:20,l:"Attended an event",d:"show, premiere or meetup",ev:1},
+ {id:"pledge",s:"commerce",x:40,l:"Pledged to a banner",d:"a creator's crowdfunding campaign",ev:1}];
 const AC=Object.fromEntries(ACTS.map(a=>[a.id,a]));
 const RANKS=[[1,"Wanderer"],[6,"Initiate"],[11,"Apprentice"],[21,"Adventurer"],[31,"Artisan"],[41,"Expert"],[51,"Master"],[61,"Champion"],[71,"Legendary"],[81,"Mythic"],[91,"Ascendant"],[100,"Realm Shaper"]];
 const rankOf=L=>RANKS.filter(r=>L>=r[0]).pop()[1];
@@ -909,7 +940,7 @@ function compute(){
  const log=allLog(),logDays=new Set(log.map(e=>dk(e.ts))),rest=new Set(prof.rest||[]),days=new Set([...logDays,...rest]),memo={};
  const streakAt=k=>{if(memo[k]!=null)return memo[k];let d=fromKey(k),n=0;while(days.has(dk(d))){n++;d.setDate(d.getDate()-1)}return memo[k]=n};
  const st=Object.fromEntries(STATS.map(s=>[s.k,0])),gain={},cnt={},dayXP={};let total=0,cash=0,fans=0;
- const seenWork=new Set(),dayN={};for(const e of log){const a=AC[e.a],k=dk(e.ts),m=mult(streakAt(k)),wk=(e.a==="release"||e.a==="quest")&&(e.note||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),dup=!!wk&&seenWork.has(e.a+":"+wk);if(wk)seenWork.add(e.a+":"+wk);const dc=k+e.a;dayN[dc]=(dayN[dc]||0)+1;const capped=a.ev&&dayN[dc]>3;const g=dup||capped?0:Math.round(a.x*m);gain[e.id]={g,m,dup};st[a.s]+=g;total+=g;dayXP[k]=(dayXP[k]||0)+g;cnt[e.a]=(cnt[e.a]||0)+1;if(a.m){fans++;cash+=Number(e.amt)||0}}
+ const seenWork=new Set(),dayN={};for(const e of log){const a=AC[e.a],k=dk(e.ts),m=mult(streakAt(k)),wk=["release","quest","funded","delivered"].includes(e.a)&&(e.note||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),dup=!!wk&&seenWork.has(e.a+":"+wk);if(wk)seenWork.add(e.a+":"+wk);const dc=k+e.a;dayN[dc]=(dayN[dc]||0)+1;const capped=a.ev&&dayN[dc]>3;const g=dup||capped?0:Math.round(a.x*m);gain[e.id]={g,m,dup};st[a.s]+=g;total+=g;dayXP[k]=(dayXP[k]||0)+g;cnt[e.a]=(cnt[e.a]||0)+1;if(a.m){fans++;cash+=Number(e.amt)||0}else if(a.cash)cash+=Number(e.amt)||0}
  const weeks={};for(const e of log){const w=dk(monday(e.ts));(weeks[w]=weeks[w]||[]).push(e.a)}
  let fullWeek=false;
  for(const w in weeks){let all=true;for(const q of (isCreator(prof)?QUESTS:QUESTS_EV)){const c=weeks[w].filter(a=>q.a.includes(a)).length;if(c>=q.n){st[q.s]+=q.x;total+=q.x}else all=false}if(all)fullWeek=true}
@@ -936,7 +967,7 @@ function render(){
  $("xpnow").textContent=fmt(S.total);$("xpnext").textContent=fmt(hi);
  $("xpto").textContent=fmt(hi-S.total)+" XP to Level "+(L+1);
  const m=mult(S.cur);
- $("chips").innerHTML=`<span class="chip g">${rankOf(L)}</span>`+(S.cur?`<span class="chip${m>1?" g":""}">${S.cur}-day streak${m>1?" · ×"+m+" XP":""}</span>`:`<span class="chip">Start a streak today</span>`)+(S.fans?`<span class="chip">${S.fans} paying fan${S.fans>1?"s":""}</span>`:"")+(S.cash?`<span class="chip">${money(S.cash)} earned</span>`:"");
+ $("chips").innerHTML=`<span class="chip g">${rankOf(L)}</span>`+(campOverdue()?`<span class="chip bad">Banner delivery overdue</span>`:"")+(S.cur?`<span class="chip${m>1?" g":""}">${S.cur}-day streak${m>1?" · ×"+m+" XP":""}</span>`:`<span class="chip">Start a streak today</span>`)+(S.fans?`<span class="chip">${S.fans} paying fan${S.fans>1?"s":""}</span>`:"")+(S.cash?`<span class="chip">${money(S.cash)} earned</span>`:"");
  if(lastLevel!=null&&L>lastLevel){toast("LEVEL UP! Level "+L,true);$("band").classList.remove("flash");void $("band").offsetWidth;$("band").classList.add("flash");setTimeout(()=>openShare(true),1400)}
  lastLevel=L;
  const rel=S.cnt.release||0,dr=S.cnt.draft||0,goal=rel<5?5:rel<10?10:Math.ceil((rel+1)/10)*10;
@@ -968,7 +999,7 @@ function render(){
  const ws=monday(Date.now()),we=new Date(ws);we.setDate(we.getDate()+6);
  const f=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
  $("wk").textContent=f(ws)+" to "+f(we);
- renderStory();$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
+ campTick();renderCamp();renderStory();$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
 
  const lives=(S.cnt.live||0)+(S.cnt.livesale||0);
  const day=S.first?Math.min(90,Math.floor((Date.now()-S.first)/864e5)+1):0;
@@ -1099,7 +1130,7 @@ const prow=p=>`<div class="pr" data-p><div class="full"><label>Title</label><inp
 
 function saveProfile(){
  const v=id=>$(id).value.trim();
- prof={...prof,name:v("e-n")||"Creator",handle:v("e-h"),crafts:[...document.querySelectorAll("[data-craft]:checked")].map(i=>i.dataset.craft),bio:v("e-b"),tipLink:v("e-t"),tips:v("e-a").split(/[,\s]+/).map(x=>x.replace(/[^0-9.]/g,"")).filter(Boolean).slice(0,3),
+ prof={...prof,name:v("e-n")||"Traveler",handle:v("e-h"),crafts:[...document.querySelectorAll("[data-craft]:checked")].map(i=>i.dataset.craft),bio:v("e-b"),tipLink:v("e-t"),tips:v("e-a").split(/[,\s]+/).map(x=>x.replace(/[^0-9.]/g,"")).filter(Boolean).slice(0,3),
   products:[...document.querySelectorAll("[data-p]")].map(r=>{const o={};r.querySelectorAll("[data-f]").forEach(i=>o[i.dataset.f]=i.value.trim());return o}).filter(p=>p.t)};
  cache();
  if(mode==="cloud")profDoc.set(prof).catch(()=>toast("Couldn't sync the page, kept on this phone"));
@@ -1386,6 +1417,31 @@ function renderStory(){
  const sq=prof.sq||{};
  $("story-q").innerHTML=STORYQ.map(Q=>{const st=sq[Q.id]||{},steps=st.steps||[],done=!!st.done,acc=!!st.acc,n=steps.filter(Boolean).length;return `<div class="sq${done?" done":""}"><small class="sqk">Quest giver: ${Q.giver} · ${Q.cls} · ${Q.diff} · ${Q.dur}</small><h3>${esc(Q.t)}</h3><p class="sqi">“${esc(Q.intro)}”</p>${acc?`<ol class="sqs">${Q.steps.map((t,i)=>`<li><label><input type="checkbox" data-sqs="${Q.id}:${i}" ${steps[i]?"checked":""} ${done?"disabled":""}> ${esc(t)}</label></li>`).join("")}</ol>`:""}<div class="sqr"><span>+${Q.xp} XP · Title: ${esc(Q.title)}</span>${done?`<b>Complete · ${new Date(st.done).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b>`:acc?`<button class="btn gold sm" data-sqdone="${Q.id}" ${n<Q.steps.length?"disabled":""}>Complete quest</button>`:`<button class="btn gold sm" data-sqacc="${Q.id}">Accept quest</button>`}</div></div>`}).join("");
 }
+const CAMP_FEE=.05;
+function campOf(){return (prof.camps||[]).find(c=>!c.closed)}
+const cRaised=c=>(c.pledges||[]).reduce((a,p)=>a+(Number(p.a)||0),0);
+const dEnd=s=>{const d=new Date(s+"T23:59:59");return isNaN(d)?0:d.getTime()};
+const cMoney=n=>"$"+Math.round(n).toLocaleString("en-US");
+function campSave(c){const cs=[...(prof.camps||[])],i=cs.findIndex(x=>x.id===c.id);if(i>=0)cs[i]=c;else cs.push(c);prof={...prof,camps:cs};saveProf()}
+function campTick(){
+ const c=campOf();if(!c||!c.raisedAt)return;const now=Date.now(),r=cRaised(c);
+ if(!c.fundedAt&&now>dEnd(c.ends)){
+  if(r>=c.goal){c.fundedAt=dEnd(c.ends);pending.push({id:now.toString(36)+"f",a:"funded",ts:now,note:c.t,amt:Math.round(r*(1-CAMP_FEE))});cache();flush();campSave(c);toast(`Banner funded. ${cMoney(r)} raised. Now deliver.`,true)}
+  else{c.closed=now;c.lowered=now;campSave(c);toast("The banner was lowered. Every backer gets a full refund.")}
+ }
+}
+const campOverdue=()=>(prof.camps||[]).some(c=>c.fundedAt&&!c.deliveredAt&&Date.now()>dEnd(c.deliver));
+function renderCamp(){
+ const el=$("camp");if(!el)return;const c=campOf(),done=(prof.camps||[]).filter(x=>x.closed);
+ const past=done.length?`<p class="note">Past banners: ${done.map(x=>esc(x.t)+" ("+(x.deliveredAt?"delivered":x.lowered?"lowered, refunded":"closed")+")").join(" · ")}</p>`:"";
+ if(!c||!c.raisedAt){const d=c||{};el.innerHTML=`<div class="bnr"><div class="cbh"><small>All or nothing</small><h3>Raise your banner</h3><p>Set a goal and a deadline. If backers reach it, you get the money and deliver the work. If they don't, every backer is refunded in full.</p></div><form class="cbd" id="campF"><label for="c-t">What you're making</label><input id="c-t" placeholder="e.g. Illustrated hardcover of GLAMOUR" value="${esc(d.t||"")}"><div class="row2"><div><label for="c-g">Goal ($)</label><input id="c-g" inputmode="numeric" placeholder="5000" value="${esc(d.goal||"")}"></div><div><label for="c-e">Campaign ends</label><input id="c-e" type="date" value="${esc(d.ends||"")}"></div></div><div class="row2"><div><label for="c-d">Deliver by</label><input id="c-d" type="date" value="${esc(d.deliver||"")}"></div><div><label for="c-s">Stretch goal at 150%</label><input id="c-s" placeholder="e.g. Audiobook" value="${esc(d.stretch||"")}"></div></div><label>Reward tiers</label>${[0,1,2].map(i=>{const T=(d.tiers||[])[i]||{};return `<div class="row2" style="grid-template-columns:90px 1fr;margin-bottom:6px"><input id="c-ta${i}" inputmode="numeric" placeholder="$${[10,25,100][i]}" value="${esc(T.a||"")}" aria-label="Tier ${i+1} amount"><input id="c-tr${i}" placeholder="${["Digital edition + thanks","Signed copy","Name in the credits"][i]}" value="${esc(T.r||"")}" aria-label="Tier ${i+1} reward"></div>`}).join("")}<div class="acts2"><button type="button" class="btn gold" data-camp="raise">Raise the banner</button></div><p class="note">Rewards only, never ownership. You keep 95% of what's raised. Pledges are real money and never become Gold.</p>${past}</form></div>`;return}
+ const r=cRaised(c),pct=Math.min(r/c.goal,1.5),now=Date.now(),left=Math.max(0,Math.ceil((dEnd(c.ends)-now)/864e5)),bk=(c.pledges||[]).length,fp=Math.min(bk,100);
+ const status=c.fundedAt?(c.deliveredAt?`<span class="st ok">Delivered</span>`:now>dEnd(c.deliver)?`<span class="st bad">Delivery overdue</span>`:`<span class="st g">Funded · deliver by ${new Date(dEnd(c.deliver)).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>`):r>=c.goal?`<span class="st ok">Goal reached · ${left} days left</span>`:`<span class="st">Raising · ${left} days left</span>`;
+ el.innerHTML=`<div class="bnr"><div class="cbh" style="background:linear-gradient(160deg,${(KCOL&&Object.values(KCOL)[0])||"#5b1fa8"},#160620)"><small>${c.fundedAt?"Banner funded":"Banner raised"} · all or nothing</small><h3>${esc(c.t)}</h3><p>${esc(prof.name||"Traveler")}${c.stretch?" · Stretch goal: "+esc(c.stretch)+" at 150%":""}</p></div><div class="cbd">${status}<div class="bar"><i style="width:${(pct/1.5*100).toFixed(1)}%"></i>${c.stretch?`<b style="left:66.6%"></b>`:""}</div><div class="nums"><div><b>${cMoney(r)}</b><small>of ${cMoney(c.goal)}</small></div><div><b>${bk}</b><small>backers</small></div><div><b>${fp}</b><small>Founding Patrons</small></div></div>${c.stretch&&r>=c.goal*1.5?`<p class="note"><b>Stretch goal unlocked:</b> ${esc(c.stretch)}</p>`:""}${(c.tiers||[]).map((T,i)=>{const n=(c.pledges||[]).filter(p=>p.tier===i).length;return `<div class="tier"><span class="amt">$${esc(T.a)}</span><div><b>${esc(T.r)}</b><em>${n} backer${n===1?"":"s"}</em></div></div>`}).join("")}
+ ${!c.fundedAt?`<form id="pledgeF"><label>Log a pledge</label><div class="row2" style="grid-template-columns:90px 1fr"><input id="p-a" inputmode="numeric" placeholder="$" aria-label="Pledge amount"><input id="p-w" placeholder="Backer name" aria-label="Backer name"></div><select id="p-t" style="margin-top:6px" aria-label="Tier">${(c.tiers||[]).map((T,i)=>`<option value="${i}">$${esc(T.a)} · ${esc(T.r)}</option>`).join("")}<option value="-1">No reward, just support</option></select><div class="acts2"><button type="button" class="btn gold sm" data-camp="pledge">Add pledge</button><button type="button" class="btn alt sm" data-camp="lower">Lower the banner</button></div></form>`:c.deliveredAt?"":`<div class="acts2"><button type="button" class="btn gold" data-camp="deliver">Mark rewards delivered</button></div><p class="note">Delivering completes the quest (+250 XP). A missed delivery date shows on your character sheet until you deliver.</p>`}
+ ${bk?`<div style="margin-top:10px">${(c.pledges||[]).slice(-5).reverse().map(p=>`<div class="pl"><b>${esc(p.w||"A backer")}${p.n<=100?" ★":""}</b><span>${cMoney(p.a)}</span></div>`).join("")}</div>`:""}
+ <p class="note">${c.fundedAt?"Funded campaigns pay out 95% to you.":"If the goal isn't met by the deadline, the banner is lowered and every backer is refunded."} ★ marks a Founding Patron: the first 100 backers.</p>${past}</div></div>`;
+}
 function sqSave(id,patch){prof={...prof,sq:{...(prof.sq||{}),[id]:{...((prof.sq||{})[id]||{}),...patch}}};saveProf()}
 function renderShadows(){
  const ks=(prof.kryptonite||[]).filter(k=>SHADOWS[k]);
@@ -1421,7 +1477,7 @@ document.addEventListener("click",ev=>{
  else if(t.id==="shCopy")copyCap();
  else if(t.dataset.a==="deal"){closeLog();const K=kingdoms();if(!K.length){toast("Found a kingdom first: explore a domain");return}openRegion((K.find(k=>!dealsIn(k.R.id).length)||K[0]).R.id);setTimeout(()=>{const b=$("dlB");if(b){b.scrollIntoView({block:"center"});b.focus()}},250)}
  else if(t.dataset.deal)landDeal(t.dataset.deal);
- else if(t.dataset.a)add(t.dataset.a);
+ else if(t.dataset.a){if(t.dataset.a==="pledge"&&!(prof.titles||[]).includes("Founding Patron")){prof={...prof,titles:[...(prof.titles||[]),"Founding Patron"]};cache()}add(t.dataset.a)}
  else if(t.dataset.quick){$("ld").value=dk(Date.now());$("la").value="";$("ln").value="";add(t.dataset.quick)}
  else if(t.dataset.del)del(t.dataset.del);
  else if(t.id==="editBtn"){editForm();$("edit").style.display="block";$("e-n").focus()}
@@ -1444,6 +1500,16 @@ document.addEventListener("click",ev=>{
  else if(t.dataset.lhome)setLand(t.dataset.lhome,"home");
  else if(t.dataset.lsub)setSubj(t.dataset.lsub);
  else if(t.dataset.sqacc){sqSave(t.dataset.sqacc,{acc:Date.now(),steps:[]});toast("Quest accepted. Permythian will remember.")}
+ else if(t.dataset.camp){const k=t.dataset.camp,v=id=>($(id)?.value||"").trim(),num=id=>Number(v(id).replace(/[^0-9.]/g,""))||0;
+  if(k==="raise"){const tiers=[0,1,2].map(i=>({a:num("c-ta"+i),r:v("c-tr"+i)})).filter(T=>T.a&&T.r),c={id:(campOf()||{}).id||Date.now().toString(36),t:v("c-t"),goal:num("c-g"),ends:v("c-e"),deliver:v("c-d"),stretch:v("c-s"),tiers,pledges:[]};
+   if(!c.t||!c.goal||!c.ends||!c.deliver){toast("Add what you're making, a goal and both dates");return}
+   if(dEnd(c.ends)<Date.now()){toast("The campaign end date has to be in the future");return}
+   if(dEnd(c.deliver)<dEnd(c.ends)){toast("Delivery has to come after the campaign ends");return}
+   if(!tiers.length){toast("Add at least one reward tier");return}
+   c.raisedAt=Date.now();campSave(c);toast("Your banner is raised. Rally your backers.",true)}
+  else if(k==="pledge"){const c=campOf(),a=num("p-a");if(!a){toast("Enter the pledge amount");return}const ps=[...(c.pledges||[])];ps.push({id:Date.now().toString(36),ts:Date.now(),a,w:v("p-w"),tier:Number(v("p-t")),n:ps.length+1});campSave({...c,pledges:ps});toast(ps.length<=100?"Pledge added. A new Founding Patron.":"Pledge added")}
+  else if(k==="lower"){const c=campOf();if(!confirm("Lower this banner? The campaign ends and every backer is refunded."))return;campSave({...c,closed:Date.now(),lowered:Date.now()});toast("Banner lowered. Backers will be refunded.")}
+  else if(k==="deliver"){const c=campOf();campSave({...c,deliveredAt:Date.now(),closed:Date.now()});pending.push({id:Date.now().toString(36)+"d",a:"delivered",ts:Date.now(),note:c.t});cache();render();flush();toast("Rewards delivered. Quest complete.",true)}}
  else if(t.dataset.sqdone){const id=t.dataset.sqdone,Q=STORYQ.find(q=>q.id===id);if((prof.sq||{})[id]?.done)return;sqSave(id,{done:Date.now()});prof={...prof,titles:[...new Set([...(prof.titles||[]),Q.title])]};saveProf();pending.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),a:"quest",ts:Date.now(),note:Q.t});cache();render();flush();toast(`Quest complete. You are now ${Q.title}.`,true)}
  else if(t.dataset.kcol!==undefined){document.querySelectorAll("[data-kcol]").forEach(b=>b.classList.toggle("on",b===t));const c=t.dataset.kcol,p=$("kPrev");if(p)p.style.background=c?`linear-gradient(160deg,${c},#160620)`:t.style.background}
  else if(t.dataset.ksave){const id=t.dataset.ksave,sel=document.querySelector("[data-kcol].on"),nm=$("kN").value.trim().slice(0,40);prof={...prof,kingdoms:{...(prof.kingdoms||{}),[id]:{name:nm,color:sel?sel.dataset.kcol:""}}};$("lxScrim").classList.remove("on");saveProf();toast(`${kName(REGIONS.find(R=>R.id===id))} flies its banner`)}
