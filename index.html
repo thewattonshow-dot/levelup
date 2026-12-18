@@ -683,6 +683,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  <div class="ph"><h3 id="lt">What did you do?</h3><button class="x" id="close" aria-label="Close">×</button></div>
  <p class="sub" style="margin:4px 0 0">Tap one to earn XP. Streaks of 3, 7 and 30 days multiply it.</p>
  <div class="f2"><div><label for="ld">Date</label><input type="date" id="ld"></div><div><label for="la">Amount, self-reported</label><input type="number" id="la" inputmode="decimal" min="0" step="0.01" placeholder="$0.00"></div></div>
+ <label for="lr">Realm, for a launch</label><select id="lr"></select>
  <label for="ln">Note, or the work's title for a launch</label><input id="ln" maxlength="120" list="worklist" placeholder="e.g. Chapter 12 of GLAMOUR"><datalist id="worklist"></datalist>
  <div id="acts"></div>
 </div></div>
@@ -950,7 +951,7 @@ const CSTAGES=[[1,"The Awakening"],[3,"The Bonding"],[5,"The Growing"],[10,"The 
 const KRYPTO=["Perfectionism","Not enough time","Fear of selling","Staying consistent","Self-doubt","Starting, not launching"];
 const DEF={name:"",handle:"",crafts:[],origin:"",home:"",realm:[],guild:"",idents:[],classes:[],tribe:"",mentor:"",collab:"",brands:"",skills:[],voice:"",mission:"",audience:"",kryptonite:[],rest:[],claimed:[],onboarded:false,bio:"",tipLink:"",tips:[5,10,20],products:[]};
 const DEMO={projects:{"the listening wood":{id:"demo-listening-wood",t:"The Listening Wood"},"superfamous":{id:"demo-superfamous",t:"SUPERFAMOUS"}},name:"Gregory Watton",handle:"@gvwatton",title:"The Wingmaker",crafts:["Author","Songwriter","Screenwriter"],origin:"Veteran turned storyteller",home:"TikTok",realm:["TikTok","Instagram","Amazon KDP","Spotify"],guild:"We Media Creations",idents:["Creator","Guildmaster","Champion"],classes:["Scribe","Bard","Summoner"],skills:["Writing"],bio:"Veteran, lyricist and storyteller. Books, songs and FLY Apparel.",tips:[5,10,20],products:[{t:"Fall. Rise. Heal. Fly.",k:"Book",p:"15.99",u:""},{t:"The Listening Wood",k:"Book",p:"14.99",u:""},{t:"SUPERFAMOUS",k:"Book",p:"18.99",u:""},{t:"THE IMAGINARIES",k:"Hardcover",p:"",u:""}]};
-const demoLog=()=>{const D=864e5,n=Date.now(),mk=(a,dd,note,x)=>({id:"demo"+a+dd,a,ts:n-dd*D,note,...(x||{})});return [mk("draft",20,"Chapter 12 of GLAMOUR"),mk("release",18,"The Listening Wood",{pid:"demo-listening-wood"}),mk("post",15,"Cover reveal"),mk("live",12,"Writing session"),mk("post",9,"Behind the scenes"),mk("release",6,"SUPERFAMOUS",{pid:"demo-superfamous"}),mk("draft",3,"Lawful Sons, chapter 1"),mk("post",1,"Launch week")]};
+const demoLog=()=>{const D=864e5,n=Date.now(),mk=(a,dd,note,x)=>({id:"demo"+a+dd,a,ts:n-dd*D,note,...(x||{})});return [mk("draft",20,"Chapter 12 of GLAMOUR"),mk("release",18,"The Listening Wood",{pid:"demo-listening-wood",realm:"highlands"}),mk("post",15,"Cover reveal"),mk("live",12,"Writing session"),mk("post",9,"Behind the scenes"),mk("release",6,"SUPERFAMOUS",{pid:"demo-superfamous",realm:"highlands"}),mk("draft",3,"Lawful Sons, chapter 1"),mk("post",1,"Launch week")]};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1040,7 +1041,7 @@ function render(){
  const ws=monday(Date.now()),we=new Date(ws);we.setDate(we.getDate()+6);
  const f=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
  $("wk").textContent=f(ws)+" to "+f(we);
- campTick();renderCamp();raceTick();renderRace();renderStory();if($("demoBar"))$("demoBar").innerHTML=prof.demo?`<div class="demob"><div><b>Founder demo</b><small>Sample character and activity. Nothing here is real data or syncs anywhere.</small></div><button type="button" class="btn gold sm" id="demoExit">Start my own character</button></div>`:"";if($("worklist"))$("worklist").innerHTML=Object.values(prof.projects||{}).map(p=>`<option value="${esc(p.t)}">`).join("");$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
+ campTick();renderCamp();raceTick();renderRace();renderStory();if($("demoBar"))$("demoBar").innerHTML=prof.demo?`<div class="demob"><div><b>Founder demo</b><small>Sample character and activity. Nothing here is real data or syncs anywhere.</small></div><button type="button" class="btn gold sm" id="demoExit">Start my own character</button></div>`:"";if($("lr")&&!$("lr").options.length){const hr=(REALM.find(x=>x[0]===prof.home)||[])[3];$("lr").innerHTML=REGIONS.map(R=>`<option value="${R.id}"${R.id===(hr||"isles")?" selected":""}>${esc(R.n)}</option>`).join("")}if($("worklist"))$("worklist").innerHTML=Object.values(prof.projects||{}).map(p=>`<option value="${esc(p.t)}">`).join("");$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
 
  const lives=(S.cnt.live||0)+(S.cnt.livesale||0);
  const day=S.first?Math.min(90,Math.floor((Date.now()-S.first)/864e5)+1):0;
@@ -1153,7 +1154,7 @@ function wizStep(dir){
 }
 function completeWiz(){
  const d=W.d;if(!isCreator(d)){d.classes=[];d.crafts=[]}d.onboarded=true;if(!d.signedAt)d.signedAt=Date.now();d.claimed=[...(d.claimed||[])];
- (W.claims||[]).forEach((t,i)=>{if(d.claimed.includes(t))return;d.claimed.push(t);pending.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),a:"release",ts:Date.now(),note:t+" (claimed at setup)",pid:pidFor(t)})});
+ (W.claims||[]).forEach((t,i)=>{if(d.claimed.includes(t))return;d.claimed.push(t);pending.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),a:"release",ts:Date.now(),note:t+" (claimed at setup)",pid:pidFor(t),realm:(REALM.find(x=>x[0]===d.home)||[])[3]})});
  prof=d;$("wiz").classList.remove("on");W=null;saveProf();flush();scrollTo(0,0);toast("Signed. Your adventure begins");
 }
 function maybeWiz(){if(profReady&&!prof.onboarded&&!wizShown){wizShown=true;openWiz()}}
@@ -1184,7 +1185,7 @@ function add(a){
  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),a,ts};
  const amt=parseFloat($("la").value);if(AC[a].m&&amt>0)e.amt=Math.round(amt*100)/100;
  const n=$("ln").value.trim();if(n)e.note=n.slice(0,120);
- if(a==="release"){if(!n){toast("Name the work you launched, so it earns its reward once");$("ln").focus();return}e.pid=pidFor(n)}
+ if(a==="release"){if(!n){toast("Name the work you launched, so it earns its reward once");$("ln").focus();return}e.pid=pidFor(n);e.realm=$("lr").value||undefined}
  pending.push(e);cache();
  const before=lastLevel;render();const g=compute().gain[e.id];
  if(lastLevel===before)toast(g.g===0&&AC[a].ev?"Logged. Daily XP for this one is maxed: come back tomorrow":g.g===0&&g.dup?"Logged. This work already earned its reward":"+"+g.g+" XP "+SC[AC[a].s].n+(g.m>1?" (×"+g.m+" streak)":""));
@@ -1265,7 +1266,7 @@ function copyCap(){
 }
 let tt;
 function toast(msg,up){const t=$("toast");t.textContent=msg;t.className="toast on"+(up?" up":"");clearTimeout(tt);tt=setTimeout(()=>t.className="toast"+(up?" up":""),up?2800:1900)}
-function openLog(){$("ld").value=dk(Date.now());$("ld").max=dk(Date.now());$("la").value="";$("ln").value="";$("scrim").classList.add("on");setTimeout(()=>$("close").focus(),50)}
+function openLog(){{const hr=(REALM.find(x=>x[0]===prof.home)||[])[3]||(prof.realm||[]).map(n=>(REALM.find(x=>x[0]===n)||[])[3]).find(Boolean);if(hr&&$("lr"))$("lr").value=hr}$("ld").value=dk(Date.now());$("ld").max=dk(Date.now());$("la").value="";$("ln").value="";$("scrim").classList.add("on");setTimeout(()=>$("close").focus(),50)}
 function closeLog(){$("scrim").classList.remove("on")}
 $("acts").innerHTML=`<div class="grp"><h4><span class="mi" style="${tint("#7a3cff")}">${icon("community")}</span>Everyday play <small style="font-weight:600;opacity:.7">· anyone can</small></h4><div class="acts">${ACTS.filter(a=>a.ev).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`+STATS.map(s=>`<div class="grp"><h4><span class="mi" style="${tint(s.c)}">${icon(s.k)}</span>${s.n}</h4><div class="acts">${ACTS.filter(a=>a.s===s.k&&!a.hide&&!a.ev).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`).join("");
 
@@ -1362,12 +1363,12 @@ const CROWN='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 6 8l9 8 
 const KCOL=[["Royal","#6b2a9a"],["Crimson","#a3142f"],["Ember","#c2410c"],["Gold","#a87a0b"],["Emerald","#13704a"],["Ocean","#0e5a8a"],["Midnight","#1e2a6b"],["Obsidian","#2a2a33"]];
 const DRAGONS={coast:["Riptide","the Tide Wyrm"],valley:["Thornback","the Valley Wyrm"],arena:["Cinderjaw","the Arena Drake"],square:["Murmur","the Rumor Wyrm"],isles:["Echo","the Siren Drake"],highlands:["Vellum","the Ink Wyrm"],bazaar:["Goldhoard","the Bazaar Dragon"]};
 const dragonSvg=won=>`<span class="dg${won?" won":""}" aria-hidden="true"><span>\u{1F409}</span>${won?"<i>\u2694\uFE0F</i>":""}</span>`;
-const TRIALS={coast:["Share your work three times",3,e=>e.a==="post"],valley:["Launch one market-ready work",1,e=>e.a==="release"],arena:["Go live twice",2,e=>e.a==="live"||e.a==="livesale"],square:["Get fans talking three times",3,e=>e.a==="fans"||e.a==="return"],isles:["Launch an original song or work",1,e=>e.a==="release"],highlands:["Complete one manuscript or chapter draft",1,e=>e.a==="draft"],bazaar:["Make one sale",1,e=>e.a==="sale"||e.a==="livesale"]};
+const TRIALS={coast:["Share your work three times",3,e=>e.a==="post"],valley:["Launch one market-ready work",1,e=>e.a==="release"&&(!e.realm||e.realm==="valley")],arena:["Go live twice",2,e=>e.a==="live"||e.a==="livesale"],square:["Get fans talking three times",3,e=>e.a==="fans"||e.a==="return"],isles:["Launch an original song or work",1,e=>e.a==="release"&&(!e.realm||e.realm==="isles")],highlands:["Complete one manuscript or chapter draft",1,e=>e.a==="draft"],bazaar:["Make one sale",1,e=>e.a==="sale"||e.a==="livesale"]};
 const trialOf=id=>{const T=TRIALS[id];if(!T)return null;let n=0,at=0;for(const e of allLog()){if(T[2](e)){n++;if(n>=T[1]&&!at)at=e.ts}}return {t:T[0],need:T[1],n:Math.min(n,T[1]),at}};
 const lairState=id=>{const d=dealsIn(id).length,t=trialOf(id),aw=t&&t.at&&kingdoms().some(k=>k.R.id===id);return d&&aw?"favor":d?"conquered":aw?"awake":"asleep"};
 const LSTATE={asleep:"Asleep",awake:"Awake",conquered:"Conquered",favor:"Dragon's Favor"};
-const PULSE={coast:["shares",25],valley:["works launched",5],arena:["lives",10],square:["fan conversations",20],isles:["songs and works launched",5],highlands:["chapters and drafts",10],bazaar:["sales",10]};
-function pulseOf(id){const T=TRIALS[id],P=PULSE[id];if(!T||!P)return null;const G=compute().gain;let n=0,at=0;for(const e of allLog()){if(T[2](e)&&!(G[e.id]&&G[e.id].dup)){n++;if(n>=P[1]&&!at)at=e.ts}}return {n,goal:P[1],what:P[0],at}}
+const PULSE={coast:["shares",25],valley:["works launched",5],arena:["lives",10],square:["fan conversations",20],isles:["songs and works launched",5],highlands:["drafts and books launched",10],bazaar:["sales",10]};
+function pulseOf(id){const T=TRIALS[id],P=PULSE[id];if(!T||!P)return null;const G=compute().gain;let n=0,at=0;for(const e of allLog()){if((T[2](e)||(e.a==="release"&&e.realm===id))&&!(G[e.id]&&G[e.id].dup)){n++;if(n>=P[1]&&!at)at=e.ts}}return {n,goal:P[1],what:P[0],at}}
 function renderPulse(){const rows=REGIONS.map(R=>{const p=pulseOf(R.id);if(!p)return "";const st=STEWARDS[R.id]||[];return `<div class="pl${p.at?" woke":""}"><div class="plt"><b>${esc(R.n)}</b><span>${p.at?"Awakened":`${Math.min(p.n,p.goal)} / ${p.goal} ${esc(p.what)}`}</span></div><div class="plb"><i style="width:${Math.min(100,p.n/p.goal*100).toFixed(1)}%;background:${R.bg}"></i></div>${p.at?`<small>${esc(st[0]||"The steward")} raised the realm's banner on ${new Date(p.at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}.</small>`:""}</div>`}).join("");
  return `<h3 class="pulseh">World Pulse</h3><p class="rnote" style="margin-top:0">Everything you accomplish helps your world evolve. Each realm wakes when enough finished work reaches it, and its awakening is written into the Chronicle.</p><div class="pulse">${rows}</div><p class="rnote">Pilot: on this phone the Pulse counts your own work, once per work. When the shared Levelus service launches, every player's confirmed work feeds the same seven meters.</p>`}
 const dealsIn=id=>allLog().filter(e=>e.a==="deal"&&e.realm===id);
