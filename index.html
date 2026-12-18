@@ -472,7 +472,7 @@ textarea{min-height:76px;resize:vertical}
 .gprod a,.gprod span.b{font:800 13px Rubik,sans-serif;border-radius:10px;padding:9px 12px;background:var(--gold);color:#2a0800;text-decoration:none}
 .gprod span.b{background:var(--line);color:var(--mut)}
 .fanG{margin-top:8px}
-.bnr{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin:10px 0 18px}
+.bnr{border-radius:20px;overflow:hidden;padding:0!important;border:1px solid var(--line);background:var(--card);margin:10px 0 18px}
 .bnr .cbh{padding:18px 16px 16px;color:#fff;background:linear-gradient(160deg,#5b1fa8,#160620);position:relative}
 .bnr .cbh small{font:800 11px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdb913}
 .bnr .cbh h3{font:900 22px Georgia,serif;margin:4px 0 2px}
@@ -486,7 +486,7 @@ textarea{min-height:76px;resize:vertical}
 .bnr .nums small{color:var(--mut);font-size:12px}
 .bnr .st{display:inline-block;font:800 12px Rubik,sans-serif;border-radius:99px;padding:5px 10px;margin:8px 0;background:var(--line);color:var(--ink)}
 .bnr .st.ok{background:#1f9d55;color:#fff}.bnr .st.bad{background:#c0392b;color:#fff}.bnr .st.g{background:var(--gold);color:#2a0800}
-.bnr .tier{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.bnr .tier{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .bnr .tier .amt{font:900 16px Rubik,sans-serif;color:var(--co)}
 .bnr .tier small{color:var(--mut);display:block;font-size:13px}
 .bnr .tier em{display:block;font-style:normal;color:var(--mut);font-size:12px}
@@ -1407,6 +1407,7 @@ function chronicle(S,L){
  if(regs.length>=3)R.push({id:"explorer",ts:Date.now(),t:"Walker of Realms",tag:"Explorer",s:`${first} has traveled ${regs.length} of the seven realms: ${regs.map(G=>G.n).join(", ")}.`});
  for(const [rid,ts] of Object.entries(prof.crowns||{})){const k=kingdoms().find(x=>x.R.id===rid);if(k)R.push({id:"crown-"+rid,ts,t:"The Crowning of "+k.R.n,tag:"Kingdom",s:`${kName(k.R)}, ${first}'s kingdom on the ${k.R.n}, grew past ten thousand subjects and became a City. Permythian set a crown on the map where the fog used to be.`})}
  for(const Q of STORYQ){const st=(prof.sq||{})[Q.id];if(st&&st.done)R.push({id:"sq-"+Q.id,ts:st.done,t:Q.t,tag:"Story quest",s:`Permythian set ${first} a quest: return to a melody abandoned before its final note. ${first} took it up, wrote the rest, recorded it, and let it be heard. The realm remembers ${first} now as \u0001${Q.title}\u0002.`})}
+ for(const c of (prof.camps||[])){if(c.fundedAt){const ns=(c.pledges||[]).map(p=>p.w).filter(Boolean),nl=ns.length?(ns.length>1?ns.slice(0,-1).join(", ")+" and "+ns[ns.length-1]:ns[0]):"its backers";R.push({id:"banner-"+c.id,ts:c.fundedAt,t:"The Raising of the Banner",tag:"Crowdfunding",s:`${first} raised a banner for \u0001${c.t}\u0002 and asked the realm to rally. ${(c.pledges||[]).length} backers answered, ${nl} among them, and together they carried it past its goal. ${c.deliveredAt?"The promise was kept: every reward was delivered.":"Now the promise must be kept."}`})}}
  for(const k of (prof.kryptonite||[])){const x=shadowState(k);if(x&&x.at)R.push({id:"shadow-"+k,ts:x.at,t:"The Banishing of "+x.D[0],tag:"Shadow",s:`${x.D[0]}, ${x.D[1]}, had fed on ${first}'s ${k.toLowerCase()} for longer than anyone remembered. Then ${first} did what the Shadow said could not be done: ${x.D[2].charAt(0).toLowerCase()+x.D[2].slice(1)}. The Shadow is gone, and the road ahead is clear.`})}
  for(const G of REGIONS){const d=dealsIn(G.id);if(d.length){const D=DRAGONS[G.id];R.push({id:"dragon-"+G.id,ts:d[0].ts,t:"The Fall of "+D[0],tag:"Brand deal",s:`For as long as anyone could remember, ${D[0]}, ${D[1]}, guarded the lair of the ${G.n}. Then ${first} walked in and came out with \u0001${d[0].note||"a brand deal"}\u0002. The dragon guards nothing now.${trialOf(G.id)&&trialOf(G.id).at?" Because "+first+" had already passed its trial, the realm granted "+first+" Dragon's Favor.":""}`})}}
  for(const G of REGIONS){const t=trialOf(G.id),D=DRAGONS[G.id];if(t&&t.at&&kingdoms().some(k=>k.R.id===G.id))R.push({id:"wake-"+G.id,ts:t.at,t:"The Waking of "+D[0],tag:"Trial",s:`${D[0]}, ${D[1]}, had slept for an age in the ${G.n}. Then ${first} passed its trial: ${t.t.charAt(0).toLowerCase()+t.t.slice(1)}. The dragon opened one eye, and the doors of its lair swung open.`})}

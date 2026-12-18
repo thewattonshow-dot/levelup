@@ -1,4 +1,4 @@
-const C="levelus-29c4907d53",F=["./","./index.html","./realm-map-1024.jpg","./realm-map.jpg","./tavern.jpg","./permythian.jpg","./permythian-hall.jpg","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
+const C="levelus-5cf020e781",F=["./","./index.html","./realm-map-1024.jpg","./realm-map.jpg","./tavern.jpg","./permythian.jpg","./permythian-hall.jpg","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
