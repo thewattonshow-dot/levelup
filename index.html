@@ -86,7 +86,7 @@ button{cursor:pointer}
   <div class="xp"><div class="xpbar"><i id="xpfill"></i></div><div class="xprow"><span><b id="xpnow">0</b> / <span id="xpnext">100</span> XP</span><span id="xpto">100 XP to Level 2</span></div></div>
   <div class="chips" id="chips"></div>
   <button class="share" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>Share my level</button>
-  <p class="tag">Levelus is for creators ready to launch.</p>
+  <p class="tag">Together, We Level Up.</p>
  </div>
 </div>
 
@@ -785,11 +785,24 @@ const ACTS=[
  {id:"sale",s:"commerce",x:80,l:"Made a sale",m:1},
  {id:"livesale",s:"commerce",x:100,l:"Sold while live",m:1},
  {id:"deal",s:"commerce",x:200,l:"Landed a brand deal",d:"conquer a realm's dragon",m:1},
- {id:"quest",s:"craft",x:250,l:"Completed a story quest",hide:1}];
+ {id:"quest",s:"craft",x:250,l:"Completed a story quest",hide:1},
+ {id:"discover",s:"community",x:10,l:"Discovered a new creator",ev:1},
+ {id:"back",s:"commerce",x:40,l:"Backed a creator",d:"tip, subscription or purchase",ev:1},
+ {id:"recommend",s:"charisma",x:20,l:"Recommended a work",d:"shared it with a note",ev:1},
+ {id:"feedback",s:"community",x:15,l:"Gave helpful feedback",ev:1},
+ {id:"joinlive",s:"consistency",x:10,l:"Joined a live",ev:1},
+ {id:"learn",s:"craft",x:30,l:"Learned something",d:"lesson, tutorial or course",ev:1},
+ {id:"helped",s:"community",x:25,l:"Helped someone in a community",ev:1},
+ {id:"event",s:"community",x:20,l:"Attended an event",d:"show, premiere or meetup",ev:1}];
 const AC=Object.fromEntries(ACTS.map(a=>[a.id,a]));
 const RANKS=[[1,"Wanderer"],[6,"Initiate"],[11,"Apprentice"],[21,"Adventurer"],[31,"Artisan"],[41,"Expert"],[51,"Master"],[61,"Champion"],[71,"Legendary"],[81,"Mythic"],[91,"Ascendant"],[100,"Realm Shaper"]];
 const rankOf=L=>RANKS.filter(r=>L>=r[0]).pop()[1];
 const STORYQ=[{id:"unfinished-song",t:"The Unfinished Song",giver:"Permythian",cls:"Bard",diff:"Intermediate",dur:"Seven days",intro:"Somewhere within your inventory lies a melody abandoned before its final note. Return to it. Discover what it was trying to become.",steps:["Retrieve an unfinished song from your inventory","Complete the remaining lyrics","Record a demonstration","Share the recording privately or publicly","Reflect on what you accomplished"],xp:250,title:"Keeper of Forgotten Melodies"}];
+const QUESTS_EV=[
+ {l:"Discover three new creators",a:["discover"],n:3,x:100,s:"community"},
+ {l:"Back one creator",a:["back"],n:1,x:150,s:"commerce"},
+ {l:"Recommend two works",a:["recommend"],n:2,x:100,s:"charisma"},
+ {l:"Join a live or attend an event",a:["joinlive","event"],n:1,x:100,s:"consistency"}];
 const QUESTS=[
  {l:"Go live twice",a:["live","livesale"],n:2,x:150,s:"consistency"},
  {l:"Complete one chapter or song draft",a:["draft"],n:1,x:200,s:"craft"},
@@ -847,7 +860,7 @@ const IDENTS=[
  ["Guardian","Moderator","Protect and serve","Fair, effective stewardship","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
  ["Champion","Causes and service","Inspire and give back","Service quests and causes supported","M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-7.5zM10 21h4"]];
 const idIc=n=>{const c=IDENTS.find(x=>x[0]===n);return c?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${c[4]}"/></svg>`:""};
-const idsOf=p=>{const a=(p.idents||[]).filter(n=>IDENTS.some(x=>x[0]===n));return a.length?a:["Creator"]};
+const idsOf=p=>{const a=(p.idents||[]).filter(n=>IDENTS.some(x=>x[0]===n));return a.length?a:p.onboarded?["Creator"]:["Adventurer"]};
 const isCreator=p=>idsOf(p).includes("Creator");
 const ADV=[["Create a character",1],["Explore the Seven Realms",1],["Make friends",0],["Join guilds",0],["Complete quests",1],["Discover new entertainment",0],["Support emerging artists",0],["Attend virtual events",0],["Collect achievements",1],["Develop real-world skills",0],["Build a reputation",0],["Leave a personal chronicle",1]];
 const clsIc=n=>{const c=CLASSES.find(x=>x[0]===n);return c?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${c[2]}"/></svg>`:""};
@@ -866,7 +879,7 @@ function shadowState(k){const D=SHADOWS[k];if(!D)return null;const since=((prof.
 const COMPANIONS=[["Phoenix","Resilience","Celebrates a return after a break","\u{1F525}"],["Owl","Wisdom","Recommends things to learn","\u{1F989}"],["Fox","Ingenuity","Suggests creative alternatives","\u{1F98A}"],["Wolf","Loyalty","Helps coordinate the party","\u{1F43A}"],["Dragon","Ambition","Tracks your big goals","\u{1F409}"],["Raven","Mystery","Reveals lore and discoveries","\u{1FAB6}"],["Griffin","Courage","Introduces new challenges","\u{1F985}"],["Cat","Independence","Supports solo play","\u{1F408}"],["Hummingbird","Inspiration","Catches ideas before they fly","\u{1F33A}"],["Bluebird","Hope","Brings encouraging messages","\u{1F426}"],["Turtle","Patience","Keeps your progress sustainable","\u{1F422}"],["Butterfly","Transformation","Celebrates your growth","\u{1F98B}"]];
 const CSTAGES=[[1,"The Awakening"],[3,"The Bonding"],[5,"The Growing"],[10,"The Ascension"],[20,"The Transformation"],[35,"The Legendary Form"],[50,"The Eternal Companion"]];
 const KRYPTO=["Perfectionism","Not enough time","Fear of selling","Staying consistent","Self-doubt","Starting, not launching"];
-const DEF={name:"Gregory Watton",handle:"@gvwatton",crafts:["Author","Songwriter","Screenwriter"],origin:"Veteran turned storyteller",home:"TikTok",realm:["TikTok","Instagram","Amazon KDP"],guild:"The Order of the Golden Quill",idents:["Creator"],classes:["Maker","Scribe","Bard"],tribe:"",mentor:"",collab:"",brands:"",skills:["Writing"],voice:"",mission:"",audience:"",kryptonite:[],rest:[],claimed:[],onboarded:false,bio:"Veteran, lyricist and storyteller. Books, songs and FLY Apparel.",tipLink:"",tips:[5,10,20],products:[
+const DEF={name:"Gregory Watton",handle:"@gvwatton",crafts:["Author","Songwriter","Screenwriter"],origin:"Veteran turned storyteller",home:"TikTok",realm:["TikTok","Instagram","Amazon KDP"],guild:"The Order of the Golden Quill",idents:[],classes:["Maker","Scribe","Bard"],tribe:"",mentor:"",collab:"",brands:"",skills:["Writing"],voice:"",mission:"",audience:"",kryptonite:[],rest:[],claimed:[],onboarded:false,bio:"Veteran, lyricist and storyteller. Books, songs and FLY Apparel.",tipLink:"",tips:[5,10,20],products:[
  {t:"Fall. Rise. Heal. Fly.",k:"Book",p:"15.99",u:""},{t:"The Listening Wood",k:"Book",p:"14.99",u:""},
  {t:"SUPERFAMOUS",k:"Book",p:"18.99",u:""},{t:"THE IMAGINARIES",k:"Hardcover",p:"",u:""}]};
 
@@ -896,10 +909,10 @@ function compute(){
  const log=allLog(),logDays=new Set(log.map(e=>dk(e.ts))),rest=new Set(prof.rest||[]),days=new Set([...logDays,...rest]),memo={};
  const streakAt=k=>{if(memo[k]!=null)return memo[k];let d=fromKey(k),n=0;while(days.has(dk(d))){n++;d.setDate(d.getDate()-1)}return memo[k]=n};
  const st=Object.fromEntries(STATS.map(s=>[s.k,0])),gain={},cnt={},dayXP={};let total=0,cash=0,fans=0;
- const seenWork=new Set();for(const e of log){const a=AC[e.a],k=dk(e.ts),m=mult(streakAt(k)),wk=(e.a==="release"||e.a==="quest")&&(e.note||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),dup=!!wk&&seenWork.has(e.a+":"+wk);if(wk)seenWork.add(e.a+":"+wk);const g=dup?0:Math.round(a.x*m);gain[e.id]={g,m,dup};st[a.s]+=g;total+=g;dayXP[k]=(dayXP[k]||0)+g;cnt[e.a]=(cnt[e.a]||0)+1;if(a.m){fans++;cash+=Number(e.amt)||0}}
+ const seenWork=new Set(),dayN={};for(const e of log){const a=AC[e.a],k=dk(e.ts),m=mult(streakAt(k)),wk=(e.a==="release"||e.a==="quest")&&(e.note||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),dup=!!wk&&seenWork.has(e.a+":"+wk);if(wk)seenWork.add(e.a+":"+wk);const dc=k+e.a;dayN[dc]=(dayN[dc]||0)+1;const capped=a.ev&&dayN[dc]>3;const g=dup||capped?0:Math.round(a.x*m);gain[e.id]={g,m,dup};st[a.s]+=g;total+=g;dayXP[k]=(dayXP[k]||0)+g;cnt[e.a]=(cnt[e.a]||0)+1;if(a.m){fans++;cash+=Number(e.amt)||0}}
  const weeks={};for(const e of log){const w=dk(monday(e.ts));(weeks[w]=weeks[w]||[]).push(e.a)}
  let fullWeek=false;
- for(const w in weeks){let all=true;for(const q of QUESTS){const c=weeks[w].filter(a=>q.a.includes(a)).length;if(c>=q.n){st[q.s]+=q.x;total+=q.x}else all=false}if(all)fullWeek=true}
+ for(const w in weeks){let all=true;for(const q of (isCreator(prof)?QUESTS:QUESTS_EV)){const c=weeks[w].filter(a=>q.a.includes(a)).length;if(c>=q.n){st[q.s]+=q.x;total+=q.x}else all=false}if(all)fullWeek=true}
  const tk=dk(Date.now()),y=new Date();y.setDate(y.getDate()-1);
  const cur=days.has(tk)?streakAt(tk):days.has(dk(y))?streakAt(dk(y)):0;
  let best=0;days.forEach(k=>best=Math.max(best,streakAt(k)));
@@ -910,7 +923,7 @@ function compute(){
 
 function render(){
  const S=compute(),L=S.L,lo=T(L),hi=T(L+1),pct=(S.total-lo)/(hi-lo);
- $("nm").textContent=prof.name||"Creator";
+ $("nm").textContent=prof.name||"Traveler";
  $("ava").textContent=initials(prof.name);
  $("hdl").textContent=(prof.crafts||[]).join(" · ")||prof.handle||"";
  $("org").textContent=prof.origin||"";$("ttl").textContent=prof.title||"";$("ttl").style.display=prof.title?"":"none";
@@ -955,7 +968,7 @@ function render(){
  const ws=monday(Date.now()),we=new Date(ws);we.setDate(we.getDate()+6);
  const f=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
  $("wk").textContent=f(ws)+" to "+f(we);
- renderStory();$("quests").innerHTML=QUESTS.map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
+ renderStory();$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
 
  const lives=(S.cnt.live||0)+(S.cnt.livesale||0);
  const day=S.first?Math.min(90,Math.floor((Date.now()-S.first)/864e5)+1):0;
@@ -986,8 +999,8 @@ function renderSheet(S){
  const rl=prof.realm||[],home=prof.home||"";
  renderRealm();
  $("inv").innerHTML=works.length?works.map((p,i)=>`<div class="iw"><div class="cvm" style="background:${COVERS[i%COVERS.length]}"></div><div><b>${esc(p.t)}</b><small>${esc(p.k||"Work")}${p.p?" · $"+esc(p.p):""}${(prof.claimed||[]).includes(p.t)?" · claimed":""}</small></div>${labTag(p.h)}</div>`).join(""):`<div class="kvr"><div class="none">No market-ready works yet. Add them in Edit.</div></div>`;
- $("qmini").innerHTML=QUESTS.map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s];return `<div class="qm"><div>${q.l}</div><span>${c}/${q.n}</span><div class="bar"><i style="width:${c/q.n*100}%;background:${c>=q.n?"var(--gold)":s.c}"></i></div></div>`}).join("");
- $("party").innerHTML=`<div class="kvr"><small>Guild</small>${val(prof.guild,"Choose your guild")}</div><div class="kvr"><small>Tribe</small>${val(prof.tribe,"No tribe yet: tribes form as creators join")}</div><div class="kvr"><small>Mentor</small>${val(prof.mentor,"None yet")}</div><div class="kvr"><small>Collaborators</small>${val(prof.collab,"None yet")}</div><div class="kvr"><small>Paying fans</small><div>${S.fans}</div></div><div class="kvr"><small>Brand allies</small>${val(prof.brands,"None yet: brand deals unlock with your level")}</div>`;
+ $("qmini").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s];return `<div class="qm"><div>${q.l}</div><span>${c}/${q.n}</span><div class="bar"><i style="width:${c/q.n*100}%;background:${c>=q.n?"var(--gold)":s.c}"></i></div></div>`}).join("");
+ $("party").innerHTML=`<div class="kvr"><small>Guild</small>${val(prof.guild,"Choose your guild")}</div><div class="kvr"><small>Tribe</small>${val(prof.tribe,"No tribe yet: tribes form as players join")}</div><div class="kvr"><small>Mentor</small>${val(prof.mentor,"None yet")}</div><div class="kvr"><small>Collaborators</small>${val(prof.collab,"None yet")}</div><div class="kvr"><small>Paying fans</small><div>${S.fans}</div></div><div class="kvr"><small>Brand allies</small>${val(prof.brands,"None yet: brand deals unlock with your level")}</div>`;
  $("story").innerHTML=`<div class="kvr"><small>Voice: my style</small>${val(prof.voice,"How would you describe your style?")}</div><div class="kvr"><small>${qbOf(prof)[0]}</small>${val(prof.mission,qbOf(prof)[2])}</div><div class="kvr"><small>${qbOf(prof)[1]}</small>${val(prof.audience,qbOf(prof)[3])}</div><div class="kvr"><small>What slows me down</small>${val((prof.kryptonite||[]).join(", "),"Your kryptonite helps the DM pick quests that fit you")}</div>`;
 }
 
@@ -1013,7 +1026,7 @@ function openEdit(sec){
 }
 function saveEdit(){
  const v=id=>$(id).value.trim();let c={};
- if(edSec==="identity")c={name:v("ei-n")||"Creator",handle:v("ei-h"),origin:v("ei-o"),title:v("ei-t").slice(0,40),crafts:got("data-ecraft"),idents:(()=>{const g=got("data-eid"),old=idsOf(prof).filter(x=>g.includes(x)),r=[...old,...g.filter(x=>!old.includes(x))].slice(0,3);return r.length?r:["Creator"]})(),classes:(()=>{const g=got("data-ecls"),old=(prof.classes||[]).filter(x=>g.includes(x));return [...old,...g.filter(x=>!old.includes(x))].slice(0,3)})(),home:$("ei-home").value};
+ if(edSec==="identity")c={name:v("ei-n")||"Traveler",handle:v("ei-h"),origin:v("ei-o"),title:v("ei-t").slice(0,40),crafts:got("data-ecraft"),idents:(()=>{const g=got("data-eid"),old=idsOf(prof).filter(x=>g.includes(x)),r=[...old,...g.filter(x=>!old.includes(x))].slice(0,3);return r.length?r:["Creator"]})(),classes:(()=>{const g=got("data-ecls"),old=(prof.classes||[]).filter(x=>g.includes(x));return [...old,...g.filter(x=>!old.includes(x))].slice(0,3)})(),home:$("ei-home").value};
  if(edSec==="skills")c={skills:got("data-eskill")};
  if(edSec==="realm")c={realm:got("data-erealm")};
  if(edSec==="party")c={guild:$("ep-g").value,tribe:v("ep-t"),mentor:v("ep-m"),collab:v("ep-c"),brands:v("ep-b")};
@@ -1029,10 +1042,10 @@ const WSTEPS=[
   c:()=>{}},
  {stn:1,st:"The Book of Origins",t:"Write your origin",s:"Choose a name, your handle and the line that opens your story.",e:"Every story I keep begins with a name. Tell me yours, and I shall write it on the first page.",
   h:d=>`<label for="w-n">Name</label><input id="w-n" value="${esc(d.name)}" autocomplete="name"><label for="w-h">Handle</label><input id="w-h" value="${esc(d.handle)}" placeholder="@yourname"><label for="w-o">Origin, in one line</label><input id="w-o" value="${esc(d.origin)}" placeholder="e.g. Veteran turned storyteller"><label for="w-t">Your title (optional)</label><input id="w-t" maxlength="40" value="${esc(d.title||"")}" placeholder="e.g. The Wingmaker">`,
-  c:d=>{d.name=$("w-n").value.trim()||"Creator";d.handle=$("w-h").value.trim();d.origin=$("w-o").value.trim();d.title=$("w-t").value.trim().slice(0,40)}},
- {stn:1,st:"The Crossroads",t:"Choose your path",s:"Pick up to three. Your first is your main path, and you can change them any time.",e:"Every soul has a story. Tell me which road you walk today.",
-  h:d=>`<div class="pspeech"><p>Some come to create. Some come to discover. Some come to teach, while others come to learn. Some seek fortune. Others seek friendship. And some have yet to discover what it is they seek.</p><p>Whatever has brought you here, know this. There are no insignificant characters in Levelus. Every soul has a story. Every choice writes a chapter. Every journey has the potential to become a legend.</p><p class="ask">Now tell me, traveler… who will you become?</p></div><div class="clsg" id="idg">${IDENTS.map(([n,r,a])=>{const k=idsOf(d).indexOf(n),on=(d.idents||[]).length?k>=0:n==="Creator";return `<button type="button" class="clsc${on?" on":""}" data-wid="${n}" aria-pressed="${on}"><span class="ci">${idIc(n)}</span><b>${n}</b><small>${a}</small><em>${on?(k>0?k+1:"Main"):""}</em></button>`}).join("")}</div><label for="w-g" style="margin-top:16px">Your guild</label><select class="fsel" id="w-g">${opts(GUILDS,GUILDS.includes(d.guild)?d.guild:PGUILD[idsOf(d)[0]])}</select>`,
-  c:d=>{if(!(d.idents||[]).length)d.idents=["Creator"];d.guild=$("w-g").value}},
+  c:d=>{d.name=$("w-n").value.trim()||"Traveler";d.handle=$("w-h").value.trim();d.origin=$("w-o").value.trim();d.title=$("w-t").value.trim().slice(0,40)}},
+ {stn:1,st:"The Crossroads",t:"Choose your path",s:"Everyone who uses social media has a place here. Pick up to three; your first is your main path, and you can change them any time.",e:"Every soul has a story. Tell me which road you walk today.",
+  h:d=>`<div class="pspeech"><p>Some come to create. Some come to discover. Some come to teach, while others come to learn. Some seek fortune. Others seek friendship. And some have yet to discover what it is they seek.</p><p>Whatever has brought you here, know this. There are no insignificant characters in Levelus. Every soul has a story. Every choice writes a chapter. Every journey has the potential to become a legend.</p><p class="ask">Now tell me, traveler… who will you become?</p></div><div class="clsg" id="idg">${IDENTS.map(([n,r,a])=>{const k=(d.idents||[]).indexOf(n),on=k>=0;return `<button type="button" class="clsc${on?" on":""}" data-wid="${n}" aria-pressed="${on}"><span class="ci">${idIc(n)}</span><b>${n}</b><small>${a}</small><em>${on?(k>0?k+1:"Main"):""}</em></button>`}).join("")}</div><label for="w-g" style="margin-top:16px">Your guild</label><select class="fsel" id="w-g">${opts(GUILDS,GUILDS.includes(d.guild)?d.guild:PGUILD[idsOf(d)[0]])}</select>`,
+  c:(d,dir)=>{if(dir>0&&!(d.idents||[]).length){toast("Choose at least one path");return false}d.guild=$("w-g").value}},
  {cr:1,stn:1,st:"The Hall of Callings",t:"Choose your class",s:"Pick up to three. Your first pick is your main class; more makes you multiclass.",e:"Fourteen callings hang upon these walls. The greatest legends rarely answer only one.",
   h:d=>`<div class="clsg" id="clsg">${CLASSES.map(([n,ds])=>{const k=(d.classes||[]).indexOf(n);return `<button type="button" class="clsc${k>=0?" on":""}" data-wcls="${n}" aria-pressed="${k>=0}"><span class="ci">${clsIc(n)}</span><b>${n}</b><small>${ds}</small><em>${k>=0?(k?k+1:"Main"):""}</em></button>`}).join("")}</div>`,
   c:()=>{}},
@@ -1062,12 +1075,12 @@ function drawWiz(){
  $("wNext").textContent=W.i===WSTEPS.length-1?"Sign and begin":W.i===0?"Shall we begin?":"Next";$("wiz").scrollTop=0;
 }
 function wizStep(dir){
- WSTEPS[W.i].c(W.d);
+ if(WSTEPS[W.i].c(W.d,dir)===false)return;
  if(dir>0&&W.i===WSTEPS.length-1){completeWiz();return}
  let i=W.i+dir;while(i>0&&i<WSTEPS.length-1&&WSTEPS[i].cr&&!isCreator(W.d))i+=dir;W.i=Math.max(0,Math.min(WSTEPS.length-1,i));drawWiz();
 }
 function completeWiz(){
- const d=W.d;d.onboarded=true;if(!d.signedAt)d.signedAt=Date.now();d.claimed=[...(d.claimed||[])];
+ const d=W.d;if(!isCreator(d)){d.classes=[];d.crafts=[]}d.onboarded=true;if(!d.signedAt)d.signedAt=Date.now();d.claimed=[...(d.claimed||[])];
  (W.claims||[]).forEach((t,i)=>{if(d.claimed.includes(t))return;d.claimed.push(t);pending.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),a:"release",ts:Date.now(),note:t+" (claimed at setup)"})});
  prof=d;$("wiz").classList.remove("on");W=null;saveProf();flush();scrollTo(0,0);toast("Signed. Your adventure begins");
 }
@@ -1075,7 +1088,7 @@ function maybeWiz(){if(profReady&&!prof.onboarded&&!wizShown){wizShown=true;open
 
 function renderFan(){
  const tl=https(prof.tipLink);
- $("fan").innerHTML=`<div class="hd"><div class="av">${esc(initials(prof.name))}</div><div><h3>${esc(prof.name)}</h3><p>${esc(prof.handle)}</p></div></div><div class="bd"><p class="bio">${esc(prof.bio)}</p><div class="lbl">Leave a tip</div><div class="tips">${(prof.tips||[]).slice(0,3).map(a=>tl?`<a class="tip" href="${esc(tl)}" target="_blank" rel="noopener">$${esc(a)}</a>`:`<span class="tip off">$${esc(a)}<br>add tip link</span>`).join("")}</div>${(prof.posts||[]).length?`<div class="lbl" style="margin-top:20px">Latest posts</div><div class="ggrid fanG">${prof.posts.slice(0,6).map((p,i)=>tile(p,i,true)).join("")}</div>`:""}<div class="lbl" style="margin-top:20px">Market-ready work</div><div class="shelf">${(prof.products||[]).map((p,i)=>{const u=https(p.u);return `<div class="prod"><div class="cv" style="background:${COVERS[i%COVERS.length]}"><small>${esc(p.k||"Product")}</small><b>${esc(p.t)}</b><small>${esc(prof.name)}</small></div><div class="meta"><span>${esc(p.k)}</span>${p.p?`<b>$${esc(p.p)}</b>`:""}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Buy now</a>`:`<span class="b">Add a buy link</span>`}</div>`}).join("")}</div><div class="foot">Made on Levelus · for creators ready to launch</div></div>`;
+ $("fan").innerHTML=`<div class="hd"><div class="av">${esc(initials(prof.name))}</div><div><h3>${esc(prof.name)}</h3><p>${esc(prof.handle)}</p></div></div><div class="bd"><p class="bio">${esc(prof.bio)}</p><div class="lbl">Leave a tip</div><div class="tips">${(prof.tips||[]).slice(0,3).map(a=>tl?`<a class="tip" href="${esc(tl)}" target="_blank" rel="noopener">$${esc(a)}</a>`:`<span class="tip off">$${esc(a)}<br>add tip link</span>`).join("")}</div>${(prof.posts||[]).length?`<div class="lbl" style="margin-top:20px">Latest posts</div><div class="ggrid fanG">${prof.posts.slice(0,6).map((p,i)=>tile(p,i,true)).join("")}</div>`:""}<div class="lbl" style="margin-top:20px">Market-ready work</div><div class="shelf">${(prof.products||[]).map((p,i)=>{const u=https(p.u);return `<div class="prod"><div class="cv" style="background:${COVERS[i%COVERS.length]}"><small>${esc(p.k||"Product")}</small><b>${esc(p.t)}</b><small>${esc(prof.name)}</small></div><div class="meta"><span>${esc(p.k)}</span>${p.p?`<b>$${esc(p.p)}</b>`:""}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Buy now</a>`:`<span class="b">Add a buy link</span>`}</div>`}).join("")}</div><div class="foot">Made on Levelus · Together, We Level Up</div></div>`;
 }
 
 function editForm(){
@@ -1101,7 +1114,7 @@ function add(a){
  const n=$("ln").value.trim();if(n)e.note=n.slice(0,120);
  pending.push(e);cache();
  const before=lastLevel;render();const g=compute().gain[e.id];
- if(lastLevel===before)toast("+"+g.g+" XP "+SC[AC[a].s].n+(g.m>1?" (×"+g.m+" streak)":""));
+ if(lastLevel===before)toast(g.g===0&&AC[a].ev?"Logged. Daily XP for this one is maxed: come back tomorrow":g.g===0&&g.dup?"Logged. This work already earned its reward":"+"+g.g+" XP "+SC[AC[a].s].n+(g.m>1?" (×"+g.m+" streak)":""));
  closeLog();flush();
 }
 function flush(){
@@ -1132,7 +1145,7 @@ async function drawCard(fresh){
  x.textAlign="left";x.fillStyle="#fdf3e7";x.fillText("LEVEL",lx+82,150);x.fillStyle="#fdb913";x.fillText("US",lx+82+w1,150);x.font=`900 60px ${R}`;
  x.textAlign="center";
  if(fresh){x.fillStyle="#ff9a1f";x.shadowColor="rgba(255,138,31,.6)";x.shadowBlur=30;fit(x,"LEVEL UP!",960,124,900,R);x.fillText("LEVEL UP!",W/2,300);x.shadowBlur=0}
- else{x.fillStyle="rgba(255,255,255,.9)";x.font=`700 48px ${R}`;x.fillText("My creator character sheet",W/2,282)}
+ else{x.fillStyle="rgba(255,255,255,.9)";x.font=`700 48px ${R}`;x.fillText("My Levelus character sheet",W/2,282)}
  const cx=W/2,cy=620;
  x.lineWidth=36;x.strokeStyle="rgba(0,0,0,.28)";x.beginPath();x.arc(cx,cy,236,0,7);x.stroke();
  x.strokeStyle="#ff9a1f";x.lineCap="round";x.shadowColor="rgba(255,138,31,.7)";x.shadowBlur=36;x.beginPath();x.arc(cx,cy,236,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.02,D.pct));x.stroke();x.shadowBlur=0;
@@ -1140,7 +1153,7 @@ async function drawCard(fresh){
  x.fillStyle="#2a0800";x.font=`900 150px ${R}`;x.fillText(initials(prof.name),cx,cy+52);
  const pill=`LV ${D.L} · ${D.cls}`;x.font=`800 50px ${R}`;const pw=x.measureText(pill).width+80;
  rr(x,cx-pw/2,860,pw,88,44);x.fillStyle="#121218";x.fill();x.lineWidth=6;x.strokeStyle="#ff9a1f";x.stroke();x.fillStyle="#fff";x.fillText(pill,cx,921);
- x.fillStyle="#fff";fit(x,prof.name||"Creator",960,96,900,R);x.fillText(prof.name||"Creator",cx,1060);
+ x.fillStyle="#fff";fit(x,prof.name||"Traveler",960,96,900,R);x.fillText(prof.name||"Traveler",cx,1060);
  const cr=(prof.crafts||[]).join(" · ")||prof.handle||"";x.fillStyle="rgba(255,255,255,.85)";fit(x,cr,960,44,600,I);x.fillText(cr,cx,1124);
  rr(x,110,1172,860,46,23);x.fillStyle="rgba(0,0,0,.3)";x.fill();
  const fw=Math.max(46,860*D.pct);g=x.createLinearGradient(110,0,110+fw,0);g.addColorStop(0,"#ff6a00");g.addColorStop(1,"#ffc46b");rr(x,110,1172,fw,46,23);x.fillStyle=g;x.shadowColor="rgba(255,138,31,.6)";x.shadowBlur=24;x.fill();x.shadowBlur=0;
@@ -1151,7 +1164,7 @@ async function drawCard(fresh){
  const chips=[D.cur?`${D.cur}-day streak`:"Streak starts today",`${D.rel} work${D.rel===1?"":"s"} launched`,`${D.won} badge${D.won===1?"":"s"}`];
  x.font=`700 36px ${I}`;const cw=chips.map(t=>x.measureText(t).width+56),tot=cw.reduce((a,b)=>a+b,0)+20*(chips.length-1);let px=(W-tot)/2;
  chips.forEach((t,i)=>{rr(x,px,1772,cw[i],72,36);x.fillStyle=i===0&&D.cur?"#ff9a1f":"rgba(0,0,0,.3)";x.fill();x.fillStyle=i===0&&D.cur?"#2a0800":"#fff";x.textAlign="center";x.fillText(t,px+cw[i]/2,1820);px+=cw[i]+20});
- x.fillStyle="rgba(255,255,255,.75)";x.font=`600 34px ${I}`;x.textAlign="center";x.fillText("Levelus · for creators ready to launch",W/2,1890);
+ x.fillStyle="rgba(255,255,255,.75)";x.font=`600 34px ${I}`;x.textAlign="center";x.fillText("Levelus · Together, We Level Up",W/2,1890);
  return c;
 }
 async function openShare(fresh){
@@ -1181,7 +1194,7 @@ let tt;
 function toast(msg,up){const t=$("toast");t.textContent=msg;t.className="toast on"+(up?" up":"");clearTimeout(tt);tt=setTimeout(()=>t.className="toast"+(up?" up":""),up?2800:1900)}
 function openLog(){$("ld").value=dk(Date.now());$("ld").max=dk(Date.now());$("la").value="";$("ln").value="";$("scrim").classList.add("on");setTimeout(()=>$("close").focus(),50)}
 function closeLog(){$("scrim").classList.remove("on")}
-$("acts").innerHTML=STATS.map(s=>`<div class="grp"><h4><span class="mi" style="${tint(s.c)}">${icon(s.k)}</span>${s.n}</h4><div class="acts">${ACTS.filter(a=>a.s===s.k&&!a.hide).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`).join("");
+$("acts").innerHTML=`<div class="grp"><h4><span class="mi" style="${tint("#7a3cff")}">${icon("community")}</span>Everyday play <small style="font-weight:600;opacity:.7">· anyone can</small></h4><div class="acts">${ACTS.filter(a=>a.ev).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`+STATS.map(s=>`<div class="grp"><h4><span class="mi" style="${tint(s.c)}">${icon(s.k)}</span>${s.n}</h4><div class="acts">${ACTS.filter(a=>a.s===s.k&&!a.hide&&!a.ev).map(a=>`<button class="ab" data-a="${a.id}"><b>${a.l}</b><small>+${a.x} XP${a.d?` <span>· ${a.d}</span>`:""}</small></button>`).join("")}</div></div>`).join("");
 
 
 const GPLAT=["TikTok","YouTube","Instagram","Facebook","Twitch","X","Snapchat","Threads","Bluesky","LinkedIn","Reddit","Pinterest","Kick","Vimeo","Spotify","SoundCloud","Substack","Patreon"];
@@ -1419,7 +1432,7 @@ document.addEventListener("click",ev=>{
  else if(t.id==="rFull"){$("fmap").classList.add("on");const s=$("fmScroll");requestAnimationFrame(()=>{s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2})}
  else if(t.id==="fmClose")$("fmap").classList.remove("on");
  else if(t.dataset.wcomp&&W){const n=t.dataset.wcomp;W.d.companion=W.d.companion===n?"":n;document.querySelectorAll("[data-wcomp]").forEach(b=>{const on=b.dataset.wcomp===W.d.companion;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.querySelector("em").textContent=on?"Chosen":""})}
- else if(t.dataset.wid&&W){const n=t.dataset.wid,c=[...((W.d.idents||[]).length?W.d.idents:["Creator"])],k=c.indexOf(n);if(k>=0){if(c.length===1){toast("Choose at least one path");return}c.splice(k,1)}else if(c.length<3)c.push(n);else{toast("Up to three paths");return}W.d.idents=c;{const g=$("w-g");if(g&&!W.gTouched)g.value=PGUILD[c[0]]||g.value}document.querySelectorAll("[data-wid]").forEach(b=>{const j=c.indexOf(b.dataset.wid);b.classList.toggle("on",j>=0);b.setAttribute("aria-pressed",j>=0);b.querySelector("em").textContent=j>=0?(j?j+1:"Main"):""});$("wsteps").innerHTML=WSTEPS.filter(x=>!(x.cr&&!isCreator(W.d))).map(x=>`<i class="${WSTEPS.indexOf(x)<=W.i?"on":""}"></i>`).join("")}
+ else if(t.dataset.wid&&W){const n=t.dataset.wid,c=[...(W.d.idents||[])],k=c.indexOf(n);if(k>=0){c.splice(k,1)}else if(c.length<3)c.push(n);else{toast("Up to three paths");return}W.d.idents=c;{const g=$("w-g");if(g&&!W.gTouched&&c[0])g.value=PGUILD[c[0]]||g.value}document.querySelectorAll("[data-wid]").forEach(b=>{const j=c.indexOf(b.dataset.wid);b.classList.toggle("on",j>=0);b.setAttribute("aria-pressed",j>=0);b.querySelector("em").textContent=j>=0?(j?j+1:"Main"):""});$("wsteps").innerHTML=WSTEPS.filter(x=>!(x.cr&&!isCreator(W.d))).map(x=>`<i class="${WSTEPS.indexOf(x)<=W.i?"on":""}"></i>`).join("")}
  else if(t.dataset.wcls&&W){const n=t.dataset.wcls,c=[...(W.d.classes||[])],k=c.indexOf(n);if(k>=0)c.splice(k,1);else if(c.length<3)c.push(n);else{toast("Up to three classes");return}W.d.classes=c;document.querySelectorAll("[data-wcls]").forEach(b=>{const j=c.indexOf(b.dataset.wcls);b.classList.toggle("on",j>=0);b.setAttribute("aria-pressed",j>=0);b.querySelector("em").textContent=j>=0?(j?j+1:"Main"):""})}
  else if(t.id==="eldGo")openWiz();
  else if(t.dataset.chold){const id=t.dataset.chold,h=prof.held||[];prof={...prof,held:h.includes(id)?h.filter(x=>x!==id):[...h,id]};saveProf();toast(h.includes(id)?"Permythian may publish this story":"Held back. Permythian won't publish this story")}
