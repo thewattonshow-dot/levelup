@@ -352,6 +352,7 @@ h2 small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
   <div id="chron"></div>
   <div class="sh" id="s-log"><h2>Recent work</h2></div>
   <div class="feed" id="recent"></div>
+  <details class="privc" id="privc"><summary>Privacy and account</summary><div id="privBody"></div></details>
  </section>
 
 <style>
@@ -710,6 +711,18 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 <style>
 .wiz{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
 .wiz.on{display:flex}
+#signup .in{max-width:600px;margin:0 auto}
+#signup .wbody{padding:18px max(16px,env(safe-area-inset-left,0px)) 40px}
+#signup label{display:block;font-weight:700;margin:14px 0 6px}
+#signup input[type=date]{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#signup .sub2{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--card)}
+#signup .sub2 small{display:block;color:var(--mut);font-size:14px;margin-top:4px;line-height:1.45}
+.privc{margin:28px 0 10px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}.privc summary{cursor:pointer;font:800 15px Rubik,sans-serif}.privc .suck{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:600}.privc .suck input{width:22px;height:22px;flex:0 0 22px;accent-color:#ff7a00}
+#signup .suck{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+#signup .suck input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:#ff7a00}
+#signup .sushort{margin:6px 0 0 32px;font-size:14px;color:var(--mut)}#signup .sushort summary{cursor:pointer;color:var(--co);font-weight:700}
+#signup .suyn{display:flex;gap:8px;margin-top:10px}#signup .suyn button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Rubik,sans-serif;cursor:pointer}
+#signup .suyn button[aria-pressed=true]{background:#ff7a00;border-color:#ff7a00;color:#2a0800}
 .wtop{background:radial-gradient(120% 100% at 50% 0%,#4a1468,#2c0a3d 55%,#1a0424);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 22px}
 .wtop .in{max-width:600px;margin:0 auto}
 .wsteps{display:flex;gap:6px;margin-bottom:14px}
@@ -818,6 +831,29 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .sumc div:last-child{border:0}
 .sumc small{color:var(--mut);display:block;font-size:13px}
 </style>
+<div class="wiz" id="signup" role="dialog" aria-modal="true" aria-labelledby="suT">
+ <div class="wtop"><div class="in"><p class="wst">Levelus Keep · The Gates</p><h3 id="suT">Finish setting up</h3><p>Before the doors open, Permythian must ask a few things.</p></div></div>
+ <form class="wbody" id="suF" onsubmit="return false"><div class="in">
+  <label for="su-dob">Date of birth</label><input type="date" id="su-dob" autocomplete="bday">
+  <p class="note" style="margin-top:6px">You must be 18 or older to play Levelus. We use your birth date only to check your age, and we don't keep it.</p>
+  <div class="sub2"><b>Permythian is an AI.</b><small>Levelus's guide is an AI character. He stays in the story but never claims to be human, and if something you write suggests you're in crisis, he'll step out of the story and point you to real help.</small></div>
+  <label class="suck"><input type="checkbox" id="su-terms"><span>I agree to the Levelus Terms of Service, and I've read the Privacy Policy and the Consumer Health Data Privacy Notice.</span></label>
+  <details class="sushort"><summary>Read the short version</summary><ul>
+   <li>Levelus is a game layer over the platforms you already use. Your work stays where you publish it.</li>
+   <li>Nothing that matters can be bought. XP, levels, titles and Gold are earned, and Gold has no cash value.</li>
+   <li>Real money (tips, sales, pledges) runs through a payment processor. Levelus keeps a 5% fee.</li>
+   <li>Raise the Banner is rewards-only crowdfunding, and Banner Races have no buy-in.</li>
+   <li>Levelus isn't affiliated with TikTok, YouTube, Spotify or any platform on the map.</li>
+   <li>Your health details are never sold or used for ads. You can delete your account any time.</li>
+  </ul></details>
+  <div class="sub2"><b>Let Permythian read your reflections?</b><small>If you say yes, he uses what you write in quest reflections and your Inner Compass to suggest quests. If you say no, your writing stays private and he never reads it. You can change this later.</small><div class="suyn" role="group" aria-label="Let Permythian read your reflections"><button type="button" data-suref="1" aria-pressed="false">Yes</button><button type="button" data-suref="0" aria-pressed="false">No</button></div></div>
+  <label class="suck"><input type="checkbox" id="su-mkt"><span>Email me news and updates from Levelus. Unsubscribe any time.</span></label>
+  <button type="button" class="btn gold" id="suGo" style="width:100%;margin-top:16px">Enter Levelus Keep</button>
+  <p class="note" id="suErr" role="alert" style="color:#c0392b;font-weight:700;min-height:1em"></p>
+  <div style="text-align:center"><button type="button" class="ed" id="suDemo" style="border:0">Explore the founder demo instead</button></div>
+  <p class="note" style="text-align:center;margin-top:14px">Levelus · Together, We Level Up.</p>
+ </div></form>
+</div>
 <div class="wiz" id="wiz" role="dialog" aria-modal="true" aria-labelledby="wt">
  <div class="wtop"><div class="in"><div class="wsteps" id="wsteps"></div><p class="wst" id="wst"></p><h3 id="wt">Create your character</h3><p id="wsub"></p><p class="weld" id="weld"></p></div></div>
  <form class="wbody" id="wbody"></form>
@@ -1048,7 +1084,7 @@ function render(){
  const ws=monday(Date.now()),we=new Date(ws);we.setDate(we.getDate()+6);
  const f=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
  $("wk").textContent=f(ws)+" to "+f(we);
- campTick();renderCamp();raceTick();renderRace();ancTick(compute().L);renderStory();if($("demoBar"))$("demoBar").innerHTML=prof.demo?`<div class="demob"><div><b>Founder demo</b><small>Sample character and activity. Nothing here is real data or syncs anywhere.</small></div><button type="button" class="btn gold sm" id="demoExit">Start my own character</button></div>`:"";if($("lr")&&!$("lr").options.length){const hr=(REALM.find(x=>x[0]===prof.home)||[])[3];$("lr").innerHTML=REGIONS.map(R=>`<option value="${R.id}"${R.id===(hr||"isles")?" selected":""}>${esc(R.n)}</option>`).join("")}if($("worklist"))$("worklist").innerHTML=Object.values(prof.projects||{}).map(p=>`<option value="${esc(p.t)}">`).join("");$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
+ campTick();renderCamp();raceTick();renderRace();ancTick(compute().L);renderStory();if($("demoBar"))$("demoBar").innerHTML=prof.demo?`<div class="demob"><div><b>Founder demo</b><small>Sample character and activity. Nothing here is real data or syncs anywhere.</small></div><button type="button" class="btn gold sm" id="demoExit">Start my own character</button></div>`:"";if($("lr")&&!$("lr").options.length){const hr=(REALM.find(x=>x[0]===prof.home)||[])[3];$("lr").innerHTML=REGIONS.map(R=>`<option value="${R.id}"${R.id===(hr||"isles")?" selected":""}>${esc(R.n)}</option>`).join("")}if($("privBody")){const c=prof.consent||{};$("privBody").innerHTML=`<label class="suck"><input type="checkbox" data-pc="reflections" ${c.reflections?"checked":""}><span>Let Permythian read my reflections and Inner Compass to suggest quests</span></label><label class="suck"><input type="checkbox" data-pc="marketing" ${c.marketing?"checked":""}><span>Email me news and updates from Levelus</span></label><p class="note">${prof.terms&&prof.terms.at?`Terms of Service v${esc(prof.terms.v)} accepted ${new Date(prof.terms.at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}.`:prof.demo?"Founder demo: nothing here is saved to an account.":""}</p><button type="button" class="btn alt sm" id="wipeAll">Delete my character from this device</button>`}if($("worklist"))$("worklist").innerHTML=Object.values(prof.projects||{}).map(p=>`<option value="${esc(p.t)}">`).join("");$("quests").innerHTML=(isCreator(prof)?QUESTS:QUESTS_EV).map(q=>{const c=Math.min(q.n,S.thisWeek.filter(a=>q.a.includes(a)).length),s=SC[q.s],done=c>=q.n;return `<div class="q${done?" done":""}"><div class="ic" style="${tint(s.c)}">${icon(q.s)}</div><div><b>${q.l}</b><small>${done?"Complete. Bonus added.":c+" of "+q.n}</small></div><span class="rw">+${q.x} XP</span><div class="bar"><i style="width:${c/q.n*100}%;background:${done?"var(--gold)":s.c}"></i></div></div>`}).join("");
 
  const lives=(S.cnt.live||0)+(S.cnt.livesale||0);
  const day=S.first?Math.min(90,Math.floor((Date.now()-S.first)/864e5)+1):0;
@@ -1164,7 +1200,9 @@ function completeWiz(){
  (W.claims||[]).forEach((t,i)=>{if(d.claimed.includes(t))return;d.claimed.push(t);pending.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),a:"release",ts:Date.now(),note:t+" (claimed at setup)",pid:pidFor(t),realm:(REALM.find(x=>x[0]===d.home)||[])[3]})});
  prof=d;$("wiz").classList.remove("on");W=null;saveProf();flush();scrollTo(0,0);toast("Signed. Your adventure begins");
 }
-function maybeWiz(){if(profReady&&!prof.onboarded&&!wizShown){wizShown=true;openWiz()}}
+function maybeWiz(){if(!profReady)return;if(!prof.terms&&!prof.demo){$("signup").classList.add("on");return}if(!prof.onboarded&&!wizShown){wizShown=true;openWiz()}}
+let suRef=null;
+function suSubmit(){const v=$("su-dob").value,e=m=>{$("suErr").textContent=m};if(!v)return e("Enter your date of birth.");const b=new Date(v+"T12:00:00"),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))age--;if(isNaN(age)||age>120)return e("Check your date of birth.");if(age<18)return e("You must be 18 or older to play Levelus.");if(!$("su-terms").checked)return e("Please agree to the Terms of Service to continue.");if(suRef===null)return e("Choose Yes or No for Permythian reading your reflections.");e("");$("su-dob").value="";prof={...prof,adult:true,terms:{v:"0.1",at:Date.now()},consent:{reflections:suRef,marketing:$("su-mkt").checked,at:Date.now()}};$("signup").classList.remove("on");saveProf();if(!prof.onboarded&&!wizShown){wizShown=true;openWiz()}}
 
 function renderFan(){
  const tl=https(prof.tipLink);
@@ -1564,6 +1602,10 @@ document.addEventListener("click",ev=>{
  else if(t.id==="wNext")wizStep(1);
  else if(t.id==="wBack")wizStep(-1);
  else if(t.id==="wSkip"){$("wiz").classList.remove("on");W=null}
+ else if(t.id==="suGo")suSubmit();
+ else if(t.id==="wipeAll"){if(!confirm("Delete your character, progress and settings from this device? This can't be undone."))return;try{localStorage.removeItem("levelup.v1")}catch(e){}location.reload()}
+ else if(t.dataset.suref!=null){suRef=t.dataset.suref==="1";document.querySelectorAll("[data-suref]").forEach(b=>b.setAttribute("aria-pressed",String(b===t)))}
+ else if(t.id==="suDemo"){$("signup").classList.remove("on");$("wDemo").click()}
  else if(t.id==="wDemo"){prof={...structuredClone(DEF),...structuredClone(DEMO),onboarded:true,demo:true,signedAt:Date.now()};cloud=[];pending=demoLog();$("wiz").classList.remove("on");W=null;cache();render();scrollTo(0,0);toast("Founder demo: Gregory Watton, The Wingmaker")}
  else if(t.id==="demoExit"){prof=structuredClone(DEF);cloud=[];pending=[];cache();location.reload()}
  else if(t.id==="shareBtn")openShare(false);
@@ -1629,6 +1671,7 @@ $("gScrim").addEventListener("click",e=>{if(e.target.id==="gScrim")$("gScrim").c
 $("lxScrim").addEventListener("click",e=>{if(e.target.id==="lxScrim")$("lxScrim").classList.remove("on")});
 $("bset").addEventListener("change",()=>{if($("b-e"))bSave()});
 $("bset").addEventListener("input",e=>{if(e.target.id==="b-c")bSave()});
+document.addEventListener("change",ev=>{const x=ev.target;if(x&&x.dataset&&x.dataset.pc){prof={...prof,consent:{...(prof.consent||{}),[x.dataset.pc]:x.checked,at:Date.now()}};saveProf();toast(x.checked?"Turned on":"Turned off")}});
 document.addEventListener("change",e=>{if(e.target.id==="w-g"&&W)W.gTouched=true});
 addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.sqs){const [id,i]=t.dataset.sqs.split(":"),st=(prof.sq||{})[id]||{},steps=[...(st.steps||[])];steps[+i]=t.checked;sqSave(id,{steps})}});
 document.addEventListener("input",e=>{if(e.target.id==="kN"){const p=$("kPrevN");if(p)p.textContent=e.target.value.trim()||e.target.placeholder}});
